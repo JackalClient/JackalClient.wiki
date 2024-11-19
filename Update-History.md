@@ -1,4 +1,4 @@
-### Jackal Client Update History
+## Jackal Client Update History
 
 by: @Wormwaker
 
@@ -10,7 +10,7 @@ All Rights Reserved
 
 ------------------------------------------------
 v0.4c (DEVELOPING)
-2024/11/13
+2024/11/19
 
 1. 在 Config 选项卡加入：
 
@@ -45,7 +45,232 @@ v0.4c (DEVELOPING)
 	Top Tab Text Color: 顶部选项卡文本颜色
 	Module Hover Background Color: 鼠标悬停模块背景颜色
 	
-6. 
+6. 稍微修改了一下不死图腾的触发动画视频。
+7. 为 Gatekeeper 添加配置：
+
+	Comm File Check Cooldown (ms): 通信文件检查冷却 (毫秒)
+	
+8. 修复 Anti Debug 报错的问题。
+9. 修复 Anti360Ad 在系统权限下 %AppData% 路径错误的问题。
+10. 修复部分模块 Auto Console 在启用 Console 的情况下不会弹出控制台的问题。
+11. 为 AntiPopups 模块添加配置：
+
+	Chain LegitMouseClick Internal Delay (ms): 链式关闭过程中，合法鼠标点击按下和松开之间的延迟时间（毫秒）。
+	Chain Allow Move Window Out: 链式关闭过程中，是否允许把窗口直接移出屏幕。
+	Chain LegitMouseClick Internal Delay (ms): 链合法鼠标点击内部延迟 (毫秒)
+	Chain LegitMouseClick X Margin Min: 链合法鼠标点击横向偏移最小值
+	Chain LegitMouseClick X Margin Max: 链合法鼠标点击横向偏移最大值
+	Chain LegitMouseClick Y Margin Min: 链合法鼠标点击纵向偏移最小值
+	Chain LegitMouseClick Y Margin Max: 链合法鼠标点击纵向偏移最大值
+	
+	
+	将 BottomRight Judge Policy 的默认值改为 Size or Blacklist
+	
+12. 添加模块：Anti Webpage，发现浏览器网页标题中有奇怪的关键词后，进行操作。
+
+	Async：是否异步检查。
+	Check Cooldown: 检查的冷却时间（毫秒）
+	Target Window：目标窗口
+	
+		` Foreground: 检查前端窗口
+		` PointAt: 检查鼠标指向的窗口
+		
+	Only On Browser: 如果目标窗口不是浏览器，就不进行判定
+	
+	Operation: 操作。
+		` Off
+		` Close Page: 按下 Ctrl+W 关闭网页
+		` Close Window: 关闭窗口
+		
+	Ctrl+W Internal Delay (ms): Ctrl+W 中W键按下和松开之间的间隔时间（毫秒）
+	
+	Title Keywords 1 Enabled: 标题关键词列表1是否启用
+	Title Keywords 1: 标题关键词列表1
+	Title Keywords 2 Enabled: 标题关键词列表2是否启用
+	Title Keywords 2: 标题关键词列表2
+	Title Keywords 3 Enabled: 标题关键词列表3是否启用
+	Title Keywords 3: 标题关键词列表3
+	Title Keywords Custom Enabled: 标题关键词列表自定义是否启用
+	Title Keywords Custom: 标题关键词列表自定义
+	
+	Notify Mode: 通知模式
+		` Notify
+		` Chatter: 弹幕
+		
+	Chatter Color: 弹幕颜色
+	
+
+13. 对于配置中的颜色值（以分号分隔），现在你可以使用下面的预设了：
+
+		black
+		white
+		red
+		green
+		blue
+		yellow
+		cyan
+		magenta
+		gray
+		grey
+		orange
+		purple 
+		brown
+		pink
+		lightgray
+		lightgrey
+		darkgray
+		darkgrey
+		gold
+		silver
+		violet
+		navy
+		teal
+		maroon
+		olive
+		lime
+		aqua
+
+14. 为 Anti360Ad 模块添加配置：
+
+	对下面三个广告进程的移除操作
+	MultiTip.exe
+	sesvcr.exe
+	360SpeedldHealth.exe
+	
+	Kill 360 Ad Processes: 杀死 360 广告进程
+	Remove 360 Suspended Ball: 移除 360 悬浮球（需要管理员权限的）
+	
+15. 添加模块：Kill360AdProc，就是上面的杀死 360 广告进程。你可以设置一个快捷键实现便捷操作。最好的方法是打开 Anti Popups，且启用对广告进程的自动击杀。
+
+16. 添加使用驱动的模块： AntiProcCreate，启用后将因为打印机缺纸（即使你没有打印机，但是就是缺纸），阻止进程创建。
+	添加了一个驱动程序：Kernel1.sys
+	
+17. 为使用驱动程序的模块添加了一个新的图标 driver.png
+18. MouseTrails 和 NoAnimation 模块的异步打开后，无法关闭模块。所以改成下面的配置：
+
+	Async When Enabling: 默认开启
+	Async When Disabling: 默认关闭
+	
+19. Config 选项卡里添加：
+
+	Force Driver Modules Admin: 强制那些要用驱动的模块需要管理员权限。按理说如果驱动已经加载成功，向驱动通信不需要管理员权限。但是驱动在启动客户端前就加载成功的机率很小。
+	
+	Check Client Privileges Status: 是否定期检查客户端的权限状态。按理说这是不需要开启的，因为进程权限从启动开始就是定好的。除了特殊情况。
+	
+	Check Client Privileges Cooldown (ms): 这个检查的冷却时间（毫秒）。
+	Disallow Driver ProcessKill (Suggest)：杀进程不允许用驱动法 (推荐)。这意味着如果关闭该选项，则会在杀进程的时候把驱动法放在最后一步，后果自行承担。驱动法只能在有管理员权限的情况下使用，而且将自动加载驱动。
+	
+	为了防止误触模块，做了如下两个修改：
+	(1) 修改 Block Unsafe Modules 为 Unsafe Modules:
+	
+	` Deny
+	` Shift + Click: 按住 Shift 单击才能启用。
+	` Allow
+	
+	(2) 修改 Block Driver Modules 为 Driver-Used Modules:
+	
+	` Deny
+	` Shift + Click: 按住 Shift 单击才能启用。
+	` Allow
+	
+20. 添加模块：Calc （计算器）
+21. 添加模块：DiskMissing，可以制造磁盘消失的假象。
+
+	Keep: 保持发送信号（推荐）。如果不保持发送，刷新一下磁盘就出来了。
+	Signal Cooldown (ms): 发送信号的冷却时间（毫秒）
+	Missing Drives: 丢失的驱动器。
+		` System Drive: 系统盘。
+		` All: 所有磁盘。
+		` Custom: 自定义。
+		
+	Custom Missing Drives: 自定义的驱动器列表，你需要用分号分隔盘符字母。例如：C;D;E
+
+22. 为模块 Volume 添加配置：
+
+	Limit System Volume: 是否限制系统音量到下面的区间：
+	System Volume Min
+	System Volume Max
+	
+23. 添加使用驱动的模块：Elevator，使用驱动程序提升目标进程权限。
+	使用了驱动 Kernel1.sys
+	
+	Process Name (Empty For Any)
+	Process Id (Zero For Any)
+	Max Process Count
+	
+24. 为 System 模块添加配置：
+
+	System Privilege Check Method： 检查是否有系统权限时使用的手段。
+	
+		` Membership: 检查成员资格
+		` Whoami: 调用 whoami.exe
+		
+25. 新增模块 Force Terminator：使用驱动程序强制终止目标进程。
+	使用了驱动 Kernel1.sys
+	
+	Async: 是否异步
+	Close Menu: 是否关闭 ClickGUI
+	Process Name (Empty For Any)
+	Process Id (Zero For Any)
+	Max Process Count
+	Confirm Before Termination: 是否在终止每个进程前弹窗确认，你可以选是、否和取消。
+	
+26. 为 KeyDisabler 添加一个新模式：Ctrl, Win, Alt
+27. 为 MouseDisabler 添加配置：
+
+	Allow Move: 是否允许移动。
+	ALLOW NO KEYBIND: 是否允许不绑定按键（不要开启）。
+	
+28. 添加模块：MachineLock，用于锁机。
+
+	Title
+	Subtitle
+	Background Color
+	Title Color
+	Subtitle Color
+	Password Color
+	Title Font Size
+	Subtitle Font Size
+	Password Font Size
+	Mute: 开启静音
+	Disable IMC: 禁用输入法
+	Keep Active: 保持激活状态
+	Force Topmost: 保持置顶
+	Hide Taskbar: 隐藏任务栏
+	
+	Mouse Lock: 鼠标钩子设定
+	
+		` Off
+		` Allow Move: 只允许移动
+		` Disable All: 禁用鼠标
+		
+	Keyboard Lock (Ctrl, Win, Alt): 禁用键盘的 Ctrl, Win, Alt 【注意：防不了高权力键 Ctrl+Alt+Delete】
+	Disable Client Other Control: 禁用客户端其他的控制（例如打开 GUI）
+	Disable Client Other HUD: 禁用客户端其他的HUD
+	
+	Emergency Escape Method: 紧急退出方法
+	
+		` Off
+		` Esc (Press 20 seconds): 长按 Esc 二十秒
+		` Custom Hotkey (Notice Keyboard Lock): 自定义一个快捷键（请注意快捷键要避开键盘锁）
+		
+	Custom Escape Hotkey：自定义的快捷键
+	
+	Exit Condition：退出条件
+	
+		` Password：密码正确
+		` Wait Duration：等待一段时间
+		
+	Password (Must Alpha or Num)：密码（只能包含字母和数字）
+	
+	Wait Duration (min)：如果是等待模式，则等待多少分钟
+	AUTO ENABLE WHEN CLIENT LAUNCHED：启动客户端后，自动启用这个模块（比较危险，请谨慎考虑）
+	
+29. 为 不安全模块 和 联网模块 都添加了新的图标。
+30. 把 搜索Search 搬到了顶部选项卡了。不过 Ctrl+F 快捷键仍然保留。
+31. 添加模块：Kill360，杀死 360 相关进程。需要驱动程序。
+32. 添加模块：NoPowerOptions，隐藏开始菜单的电源选项。
+33. 对于 CrackPassword 模块保存上一次已破解的密码，现在存储的是密文而不是明文，提高安全性。
 	
 ------------------------------------------------
 v0.4b
