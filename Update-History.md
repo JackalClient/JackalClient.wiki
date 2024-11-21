@@ -1,4 +1,4 @@
-## Jackal Client Update History
+### Jackal Client Update History
 
 by: @Wormwaker
 
@@ -221,7 +221,7 @@ v0.4c (DEVELOPING)
 	Allow Move: 是否允许移动。
 	ALLOW NO KEYBIND: 是否允许不绑定按键（不要开启）。
 	
-28. 添加模块：MachineLock，用于锁机。
+28. 添加模块：MachineLock，用于锁机。请谨慎使用。
 
 	Title
 	Subtitle
@@ -268,10 +268,51 @@ v0.4c (DEVELOPING)
 	
 29. 为 不安全模块 和 联网模块 都添加了新的图标。
 30. 把 搜索Search 搬到了顶部选项卡了。不过 Ctrl+F 快捷键仍然保留。
-31. 添加模块：Kill360，杀死 360 相关进程。需要驱动程序。
+31. 添加模块：Kill360，杀死 360 相关进程。会用到驱动程序。
 32. 添加模块：NoPowerOptions，隐藏开始菜单的电源选项。
 33. 对于 CrackPassword 模块保存上一次已破解的密码，现在存储的是密文而不是明文，提高安全性。
+34. 为以下模块添加关闭重定向功能：
+	Regedit, Taskmgr, Perfmon, Cmd
+35. 添加模块：Shell 命令行，可以在控制台输入命令。
+
+	Input Prompt Color: 输入提示颜色。
+	Input Prompt: 输入提示。
+		>
+		$>
+		$
+		>>>
+		JC >
+		Custom: 自定义
+		
+	Custom Input Prompt: 自定义输入提示。
+	Input Color: 输入的命令的颜色。
+	Chatter Color: /chatter 命令发出的弹幕的颜色。
+	Title Color: /title 命令发出的标题的颜色。
+	Echo Command: 是否输出一遍输入的命令。
+	Command Max Length: 命令最大长度。	
 	
+36. 增加了几种新的颜色预设。
+37. 将 TimeDisplay 模块的配置 Half Hour Notify 改为 Half Hour Notification，且可以选择以下选项：
+
+	` Off
+	` Notify
+	` Chatter
+	` WinToast
+	` Title
+	
+38. 添加模块：Title，实现标题显示功能。注意：命令 /title 发出的标题的颜色请在 Shell 模块中设置。
+
+	Title Text
+	Title Color
+	Title Duration
+	Title Font Size: 字号。
+	Title Stay Time (0~1): 停留时间的一个系数。
+	Title Base Opacity (0~1): 基础不透明度。
+	Hide When Menu On: 打开菜单时是否不显示。
+	
+39. 修改了 GUI 选项和 HUD 选项的一些默认值。例如默认字体被改成了 HarmonyOS 的那个。
+	
+
 ------------------------------------------------
 v0.4b
 2024/11/13
