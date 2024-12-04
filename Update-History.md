@@ -1,4 +1,4 @@
-### Jackal Client Update History
+## Jackal Client Update History
 
 by: @Wormwaker
 
@@ -9,8 +9,216 @@ CopyRight(C) 2025 - Wormwake Tech
 All Rights Reserved
 
 ------------------------------------------------
-v0.4c (DEVELOPING)
-2024/11/19
+v0.5a (DEVELOPING)
+2024/11/30
+
+1. 为 AntiPopups 模块添加配置：
+
+	Others Judge Policy: 其他位置的判定政策。
+	
+		` Title: 只看标题是否含关键词。
+		` Blacklist: 只看在不在黑名单。
+		` Title or Blacklist: 上述其中一种就触发。
+		
+	删除：Use Additional Blacklist
+	
+2. 为 Close Enhance 添加配置：
+
+	Method
+	
+		` EndSession: 发送终止会话消息
+		` KillProcess: 直接终止进程
+		
+3. 为 KillMalware, KillEveryone 模块添加配置：
+
+	Method: 方法。
+	
+		` Driver: 使用驱动。
+		` Normal: 平常方法
+		
+4. 现在 Keystrokes 和 Keystrokes2 都可以调整颜色样式了（文本颜色和轮廓颜色）。
+5. 发现 SetWindowDisplayAffinity 和 图腾动画不兼容。受影响的模块有：AntiCapture, BlackCapture。经过修改，这两个模块在启用的时候如果 AutoTotem 启用，则会启用失败。
+6. 为启动器添加了图标。
+7. 修改启动器的蓝奏云解析为动态解析。将会使用一个在线获取的直链解析接口列表，防止某一个失效。
+8. 将 ProcessKill 的 Kill Name 改为 Kill Names (Sep with Semicolon)，意味着可以同时指定杀多个进程了，只要在 Kill PID 那里填0就可以了。
+9. 将启动器里的所有含中文的 MessageBox 改为宽字符串格式，避免在非GBK系统上变成乱码。
+
+------------------------------------------------
+v0.4d
+2024/11/28
+
+1. 加载驱动前将会检查是否有管理员权限。如果没有则发出错误提示。
+2. 为模块列表添加了信息额外显示，在HUD中添加了配置：
+
+	Arraylist Info Gap: 列表信息空隙
+	Arraylist Show Info: 列表显示信息
+	Arraylist Info Color: 列表信息颜色
+	
+3. Music 模块新增对绝对路径的支持，以及对路径有效性的检查。
+4. 颜色值现在支持填入十六进制色号了，例如 #000000
+5. 启用了启动器的系统DPI缩放
+6. 为 Config 选项卡添加：
+
+	Network Check Website: 联网检查的网站URL，默认为百度。
+	Network Module Force Online: 有些联网模块是否强制要求联网
+	Elevate and Retry Admin Modules: 如果没有管理员权限时启用需要管理员权限的模块，是否自动提权后重试
+		
+		` Off: 禁用。
+		` Standard: 标准提权。
+		` UAC Bypass: 绕过提权。
+		
+	Client Executable Name Force Check: 客户端程序名称强制检查。如果名称不是 JackalClient.exe，就会立即退出。
+	
+	Work-in-progress Module: 是否允许启用未完成的模块。这个最好还是不要启用了，以免出事情。
+		
+		` Allow
+		` Shift + Click
+		` Deny
+	
+7. 修复 Livestream 模块中 Chatter Remote Execution (Riskful) 无效的问题。
+8. 为 Livestream 添加配置：
+
+	Title Color: 如果弹幕以标题形式显示，则标题的颜色预设。
+	Title Font Size: 如果弹幕以标题形式显示，则标题的字号。
+	
+9. 现在 GUI 所有的圆角可以开关了：Round Corners
+
+10. 现在开关菜单的快捷键可以自定义了：
+
+	Menu Toggle Key 1: 默认为 RCtrl 
+	Menu Toggle Key 2: 默认为 RShift
+	
+11. 修复了 Clipboard ESP 的编码错误问题。
+12. 为 Clipboard ESP, Security ESP 添加自定义位置。
+13. 新增模块： RubbishClean 清理系统垃圾：
+
+	Async: 异步
+	Auto Console: 是否自动启用控制台。
+	
+14. 为 NoPowerOptions 添加新的键值 NoClose
+15. 添加模块： NoConsoleAltF4, 禁用旧版控制台的 Alt+F4 关闭。
+16. 修复 ListHijacks 的 AutoConsole 无效的问题。
+17. 为 MachineLock 锁机模块添加配置：
+
+	Pause Keystrokes2: 暂停按键显示II的更新，以免密码泄露。
+	Disable KeyLogger: 关闭键盘记录模块，以免密码泄露。
+	
+18. 为 GUI 选项添加：
+
+	Remove Spaces in Module Names: 汉化未开启时，移除模块名称中的空格。
+	Module Name Case Style: 模块名称大小写风格
+	
+		` Normal
+		` Upper Case
+		` Lower Case
+		` Annoying Case: 大小写随机混着来
+		
+	Better Topmost: 更好的置顶，防止置顶出问题导致 HUD 在失去焦点后显示不出来
+		
+19. 由于 24H2 下 DisableHR 貌似会触发蓝屏，该模块现已被移除。
+20. 为 MachineLock 锁机添加配置：
+
+	Title Display: 展示标题
+	Subtitle Display: 展示副标题
+	Disable Logoff: 禁用注销
+	
+21. 将 Title 模块的 Title Font Size 字号移除，改为：
+
+	Title Size:
+	
+		` Auto: 根据显示的字符串自动决定尺寸
+		` Fixed: 固定尺寸
+		
+	Fixed Title Size: 固定尺寸的值
+	Auto Title Size Scale: 自动模式的缩放比例。
+
+22. 将 Title 模块的 Title Text 移除，改为：
+
+	Title Text Mode: 文本模式。
+	
+		` Fixed: 固定文本。
+		` Clipboard Text: 如果剪贴板格式为文本，则为这个文本。
+		` List Random Element: 从列表随机选取。
+		` List Loop: 列表循环播放。
+		
+	Fixed Title Text: 固定文本。
+	Title Text List: 标题文本列表，你需要用英文分号分隔。
+	List Current Index: 临时值，表示当前列表的索引。
+	Check Topmost: 每次出现标题后再次给客户端窗口置顶并设置焦点。
+	
+23. 为 Shell 命令行模块添加配置：
+
+	Exclusive Mode: 独占模式。打开后，HUD 和 GUI 会自动隐藏，直到命令行输入 break 或 exitshell 或 quitshell 命令。
+	
+	Theme: 主题。
+	
+		` Default: 默认
+		` Cmd: 假冒命令提示符
+		` PowerShell: 假冒 PowerShell
+		` VS2022 Dev PowerShell: 假冒 VS 2022 开发者工具命令行
+		` Metasploit: 假冒 Metasploit，包含炫酷的随机彩色字符画。
+	
+	
+24. 为 Hidden 模块添加配置：
+
+	Hide Console: 隐藏控制台。以前是一定会隐藏的。
+	Disable Client Keybind When Hidden: 隐藏后，是否禁用客户端一切快捷键。这个配置原来是属于 Config 选项卡的，现在搬过来。
+	
+25. 添加客户端命令：
+
+	exclusive: 切换命令行独占模式。
+	admin: 启用管理员。
+	system: 启用系统权限。
+	ti/trustedinstaller: 启用ti权限。
+	killshell/terminateshell: 强制退出命令行 (使用 TerminateThread)
+	chat: 【有BUG，先不要用：无法正常获取环境变量】用 Dashscope AI 与AI对话。注意：没有上下文。
+	
+	现在可以识别一些基础的cmd命令，可以直接输入了。例如：tasklist, help
+	
+26. 由于 ListDrivers 模块会导致崩溃，现已加入正在维修的模块列表。
+27. 修复了 Crosshair 的一个键名错误。
+28. 修改 KillAV 模块为驱动模式，添加配置：
+
+	Method: 方法。
+	
+		` Driver: 使用驱动。
+		` Normal: 平常方法，当然是不可能可以的。
+		
+29. 添加模块：KillHuorong，使用驱动程序杀死火绒进程。
+30. 修复模块 RootProgram 通知里的一个字符串类型错误。
+31. 为 Ruler 模块添加配置：
+
+	Line Color: 线条颜色
+	Line Width: 线条宽度
+	Info Font Size: 信息字号。
+	
+32. 添加模块： TitleChanger，根据规则自动修改前端窗口标题。
+
+	Keep: 是否保持。如果关闭，开启一瞬间只操作一次就关闭。
+	Check Cooldown: 检查冷却时间 (毫秒)
+	
+	Target: 目标窗口
+	
+		` Foreground: 前端窗口
+		` PointAt: 鼠标指向的窗口
+	
+	Pattern: 修改后的样式。
+	
+		` Clear: 清空
+		` Fixed: 固定
+		` Random: 随机标题
+		` Timestamp: 时间戳
+		` Word Replace: 替换指定词汇
+		
+	Fixed Title: 固定的标题。
+	Word Replace Old: 词语替换的旧词
+	Word Replace New: 词语替换的新词
+	
+33. 为未完成模块添加了新的图标 wip.png。
+
+------------------------------------------------
+v0.4c
+2024/11/22
 
 1. 在 Config 选项卡加入：
 
@@ -288,6 +496,7 @@ v0.4c (DEVELOPING)
 	Input Color: 输入的命令的颜色。
 	Chatter Color: /chatter 命令发出的弹幕的颜色。
 	Title Color: /title 命令发出的标题的颜色。
+	Title Font Size: /title 命令发出的标题的字号。
 	Echo Command: 是否输出一遍输入的命令。
 	Command Max Length: 命令最大长度。	
 	
@@ -300,6 +509,9 @@ v0.4c (DEVELOPING)
 	` WinToast
 	` Title
 	
+	添加选项： Half Hour Title Font Size，设置标题字号（如果上面这个选项选 Title）
+			 Half Hour Title Color: 设置标题颜色预设（如果上面这个选项选 Title）
+	
 38. 添加模块：Title，实现标题显示功能。注意：命令 /title 发出的标题的颜色请在 Shell 模块中设置。
 
 	Title Text
@@ -311,7 +523,27 @@ v0.4c (DEVELOPING)
 	Hide When Menu On: 打开菜单时是否不显示。
 	
 39. 修改了 GUI 选项和 HUD 选项的一些默认值。例如默认字体被改成了 HarmonyOS 的那个。
+40. 删除 Privilege Requirement Icon，改为 Requirement Icon:
+	` On
+	` Off
+41. 将上述需求图标的绘制放在文本绘制之前，避免遮挡文本
+42. 修复打开菜单后部分 HUD 暂停更新的问题。
+43. 修复部分网络模块 CURL 忘记关 VERBOSE 进而输出多余内容的问题。
+44. 将 TimeDisplay 模块的 Rainbow 选项改为 Color，可以选颜色预设。
+45. 为 Totem 不死图腾模块添加冷却时间：Cooldown (ms)，防止刷屏导致卡死。
+46. 改良了对于 ComboBox 的配置读取逻辑：如果从文件读的 ComboBox 的选项列表和默认的不一样，那么应该采用默认的（表示默认值的列表更新了）。
+47. 将联网检查改为异步。
+48. 为 Console 控制台模块添加配置：
 	
+	Font Size: 字号。
+	Font Name: 字体名称。有些字体效果不是很好，可以自行测试。目前列表："新宋体", "宋体", "黑体", "楷体", "等线",
+						"Candara", "Consolas", "Lucida Console", "Segoe UI", "Tahoma"
+	
+49. 所有注册表API操作全部暂时关闭了重定向。这样能解决一些问题。
+50. 为 TimeDisplay 添加配置：
+
+	Online Time: 是否开启在线时间。在网络断开的时候，该选项会自动关闭。
+	Online Time Update Cooldown (ms): 在线时间更新冷却（毫秒）。不需要很频繁。
 
 ------------------------------------------------
 v0.4b
