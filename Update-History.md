@@ -9,8 +9,552 @@ CopyRight(C) 2025 - Wormwake Tech
 All Rights Reserved
 
 ------------------------------------------------
-v0.5a (DEVELOPING)
-2024/11/30
+v0.5c
+2025/2/10
+
+1. 添加了 KeySound 缺少的 Category Space Sound 配置。
+2. 添加模块：SuperCmd，快捷启动高权限CMD。
+
+	Mode: 模式。
+		
+		` Admin
+		` Admin UAC Bypass
+		` System
+		` Trusted Installer
+		
+	Enable Privileges: 是否启用各项特权。
+	No Wow64 Redirection: 取消系统自带的重定向。
+	SetPrivileges Waiting Start Timeout (ms): 设置特权等待超时时间 (毫秒)
+	
+3. 将 GUI 选项卡中的 Show FPS 改为 HUD 选项卡下的 FPS Display:
+	
+		` Off
+		` Menu On
+		` Menu Off
+		` Always
+		
+4. HUD 选项卡加入：
+
+	FPS Font Size： 帧频率字号
+	FPS Color: 帧频率颜色
+	FPS Opacity (0~1): 帧频率不透明度 (0~1)
+	FPS X Rate: 帧频率X比例
+	FPS Y Rate: 帧频率Y比例
+	
+	Client Watermark Display: 客户端水印显示
+	Client Watermark Style: 客户端水印风格
+	Client Watermark Main Color: 客户端水印主颜色
+	Client Watermark Font Size: 客户端水印字号
+	Client Watermark Case Style: 客户端水印大小写风格
+	Client Watermark X Rate: 客户端水印X比例
+	Client Watermark Y Rate: 客户端水印Y比例
+	Client Watermark Opacity Min (0~1): 客户端水印不透明度最小值 (0~1)
+	Client Watermark Opacity Max (0~1): 客户端水印不透明度最大值 (0~1)
+	
+	大幅度修改了模块列表HUD的背景显示，并添加自定义的轮廓线设定：
+	
+	Arraylist Background：列表背景
+	Arraylist Background Color：列表背景颜色
+	Arraylist Background Color Darkness (0~1)：列表背景颜色暗度 (0~1)
+	Arraylist Background Outline Color：列表背景描边颜色
+	Arraylist Background Outline：列表背景描边
+	Arraylist Background Round Corners：列表背景圆角
+	Arraylist Background Opacity Min (0~1)：列表背景不透明度最小值 (0~1)
+	Arraylist Background Opacity Max (0~1)：列表背景不透明度最大值 (0~1)
+	Arraylist Background Opacity Period (ms)：列表背景不透明度周期 (毫秒)
+	
+	
+5. 修正了对非 ASCII 字符的检查，不止中文字符了。
+6. GUI 选项卡加入：
+
+	Change Focus Simulated Click Gap Min (ms)：转移焦点模拟点击间隔时间最小值 (毫秒)
+	Change Focus Simulated Click Gap Max (ms)：转移焦点模拟点击间隔时间最大值 (毫秒)
+	
+	Bottom-Left Tip: 是否显示左下角提示
+	Bottom-Left Tip Font Size: 左下角提示字号
+	
+7. 为模块 Watermark 添加配置：
+
+	Opacity Min (0~1): 不透明度最小值 (0~1)
+	Opacity Max (0~1): 不透明度最大值 (0~1)
+	Text Color: 文本颜色
+	Text Whiteness (0~1): 文本变白程度 (0~1)
+	
+8. 为模块 Toggle Key 添加配置：
+
+	Minecraft Window Check: 检查是否为MC窗口。
+	
+9. 为 AutoClicker 模块添加配置：
+
+	在每次按键的时候，会播放指定的音效
+	
+	Left Sound: 左键音效
+	Right Sound: 右键音效
+	Extra Key Sound: 额外键音效
+	
+10. 添加模块： MacroRecorder（宏录制）
+
+	Output Format: 输出文件格式。
+	
+		` Jackal Macro: 标准宏。
+		` Jackal Batch: 以命令的方式存储，占用更多空间。
+		
+	Notify File Path: 是否通知文件路径。
+	Notify Actions (Chatter)：是否以弹幕形式通知键鼠操作（除了鼠标移动）
+	Notify Mouse Pos (Chatter)：是否以弹幕形式通知鼠标坐标变化
+	Record Window Assertions：是否记录窗口断言。当前端窗口变化时，就会记录窗口的标题类名和进程名。
+	First Perspective Mouse Offset: 是否开启第一人称视角鼠标偏移
+	First Perspective Mouse Offset Scale X: 第一人称视角鼠标偏移 X 缩放
+	First Perspective Mouse Offset Scale Y: 第一人称视角鼠标偏移 Y 缩放
+	
+11. 添加模块： MacroPlayer（宏播放）
+
+	Start Delay (ms)：开启该模块后，开始执行宏的延迟（毫秒）。
+	Close Menu: 开启该模块后，是否关闭 GUI。
+	Macro Path: 宏的路径。优先从 output/Macros 目录寻找。
+	Notify：是否开启通知（比如说报错）。
+    Perform Window Assertions: 是否执行窗口断言语句。如果是，若当前窗口与目标窗口不一致，就会中断宏播放。
+    
+12. 添加模块： Flight （飞行模式），意味着断网。
+13. 为模块 Minecraft 添加配置：
+
+	Hide When In Minecraft：如果在MC窗口中，就隐藏
+	
+14. 添加模块： Actionbar
+15. 添加模块： TimeManager (时间管理大师)
+
+	Async: 是否开启异步操作。
+	Mode: 管理模式。
+	
+		` Freeze: 时停。
+		` Set Once: 单次设置时间。
+		` Offset Once: 单次偏移时间。
+		` Offset Toggle: 偏移时间，关闭后还原。
+		` Online Sync Once: 单次联网同步时间。
+		` Online Sync Keep: 持续联网同步时间。
+		` Set Accelerated: 设置时间后保持变速，关闭后还原。
+		` Offset Accelerated: 偏移时间后保持变速，关闭后还原。
+		
+	Online Sync Cooldown (ms): Online Sync Keep 模式联网同步冷却 （毫秒）。
+	Acceleration Speed：变速模式的速率，1.0为正常速度。
+	
+	Sync Method (Disabling Freeze);同步方式 (禁用冻结时)
+		
+		` Off
+		` Memory: 内存中用变量保存
+		` Web: 联网时间。
+		
+	Sync Method (Disabling Set);同步方式 (禁用时间点模式时)
+	
+		` Off
+		` Memory: 内存中用变量保存
+		` Web: 联网时间。
+		
+	Sync Method (Disabling Offset);同步方式 (当禁用偏移模式时)
+	
+		` Off
+		` Config: 用配置还原回去。
+		` Web: 联网时间。
+		
+	Set Year: 指定年份
+	Set Month: 指定月份
+	Set Day: 指定日
+	Set Hour: 指定时
+	Set Minute: 指定分
+	Set Second: 指定秒
+	Offset Year: 偏移年
+	Offset Month: 偏移月
+	Offset Day: 偏移日
+	Offset Hour: 偏移小时
+	Offset Minute: 偏移分钟
+	Offset Second: 偏移秒钟
+	
+16. 修复 TabStatus 等没有默认值的配置项点进去疯狂报错的问题。
+17. 更新了按键组合检测函数 IsKeyBindTriggered 的实现
+18. 修复 Keystrokes2 鼠标按键被按下时文本的颜色未反色的问题。
+19. 新增模块：AutoFocus 自动聚焦窗口。
+
+	Mode
+	
+		` PointAt: 自动聚焦鼠标指向的窗口，无需点击。
+		` Foreground Locked: 启用该模块后，会锁定聚焦前端窗口，直到模块关闭。
+		
+	Notify
+	
+		` Off
+		` Notify
+		` Chatter
+		` Actionbar
+		
+	Disable When Menu On: 打开GUI后关闭模块。
+	Disable When Quit: 退出客户端时关闭模块。
+	Check Cooldown (ms): 更新冷却（毫秒）。
+	Restore Window While Focusing：聚焦窗口时还原窗口。
+	
+20. 在 Config 选项卡添加配置：
+
+	Support High DPI: 支持高 DPI。
+	
+21. 添加了一些命令，请在命令.txt中查看。
+22. 为以下键码填写了名称：
+
+	手柄按键（VK_GAMEPAD_XXX）
+	词典笔？？(VK_OEM_FJ_XXX)
+	导航？ (VK_NAVIGATION_XXX)
+	
+23. 为 WindowTags 模块添加配置：
+
+	Opacity Min (0~1): 不透明度最小值 (0~1)
+	Opacity Max (0~1): 不透明度最大值 (0~1)
+	
+	Aim Foreground Window Only(只瞄准前端窗口) 改为 
+		ComboBox 类型的键值： Target
+		
+			` PointAt
+			` Foreground
+			
+24. 修复 AutoClicker 的 Extra 额外按键自定义键码无效的问题。
+25. 为 PrivateWindow 添加配置：
+
+	Clear Overlay Windows When Disabling: 关闭时清空覆盖层窗口
+	
+26. 为 WindowMaster 添加配置：
+
+	调整了顺序，且添加了自定义按键：
+	
+	Privacy/U Keybind：设为/取消隐私窗口快捷键
+	Privacy Overlay/U Keybind：设为/取消隐私窗口(覆盖模式)快捷键
+	Kill Process Keybind：结束进程快捷键
+	EndTask Keybind：暴力结束任务快捷键
+	Freeze/U Keybind：冻结/解冻窗口快捷键
+	Process Freeze/U Keybind：冻结/解冻进程快捷键
+	Topmost/U Keybind：置顶/取消置顶快捷键
+	Hide/Show Keybind：隐藏/显示快捷键
+	Destroy Keybind：发送销毁消息快捷键
+	Update Keybind：更新窗口快捷键
+	Lock Update Keybind：锁定更新快捷键
+	EndSession Keybind：发送结束会话消息快捷键
+	Sink Keybind：沉没窗口快捷键
+	
+	HUD 分页机制：
+	
+	HUD Paging：HUD 分页
+	Multiple Pages：多页
+	Only Show Page 1：只显示第一页
+	
+	HUD Item Count Per Page：HUD 每页显示的项数量
+	HUD Next Page: HUD 下一页快捷键
+	HUD Prev Page: HUD 上一页快捷键
+	
+27. 汉化 WindowTags 的 HUD。
+28. 为 AutoSpeak 模块添加配置：
+
+	Speak Dialog (Auto Detect): 是否朗读经典对话框的文本。（将会自动检测）
+	Dialog Text Max Speak Length：对话框文本最大朗读长度
+	Skip Speaking Dialog Text Same As Previous：朗读时是否跳过和上一次相同的对话框文本
+	
+29. 添加新模块： BetterAnimation，可自定义系统窗口切换动画。有很多bug
+30. 将 SilenceFix 风格的 Metro Notify 中的模块启用禁用字样改为 “开启了”“关闭了”，符合原著。
+31. 添加新模块： TargetHUD，显示目标窗口HUD。拥有丝滑的动画
+32. 为模块 ProcessKill 添加配置：
+
+	Method: 指定杀进程方法。
+	
+		` Chain: 默认的链式调用。
+		` Normal: TerminateProcess。
+		` Thread Killer: 枚举线程逐个击杀。
+		` Thread Patcher: 线程补丁。
+		` Winsta
+		` Debugger: 注意，该方法需要客户端退出。退出后被针对的进程就会被系统结束掉。
+		` Job
+		` WMI
+		` Kernel
+		
+33. 修复 ProcessKill 只指定 PID 时不工作的问题。
+34. 修复管理员权限下的命令行窗口标题前缀乱码的问题。
+35. 添加各个单独方法的杀进程命令，详见 命令.txt
+36. 修复命令行展示窗口信息中的Z序段始终显示未知的问题。
+37. 为命令行添加了新风格：Kali Linux。快去试试吧
+38. 修复 WMI KillProcess 初始化失败的问题。
+39. 为 loader 添加新命令：
+
+	loader exitpatch [tid]
+	
+	给线程ID为tid的线程篡改地址使之调用 ExitProcess。必须是64位进程的线程。
+	
+	loader exitpatchkill [pid]
+	
+	给进程ID为pid的进程的所有线程施加上述操作。
+	
+40. 修改部分 GUI 的默认配置。
+    
+------------------------------------------------
+v0.5b
+2025/1/24
+
+1. 为 WindowTags 添加配置：
+
+	Give Way to Mouse: 给鼠标让道。如果鼠标经过，就会临时换个位置。
+	Show Handle Value: 显示窗口句柄的值。包括十六进制和十进制。
+	Show Position: 显示左上角和右下角坐标。
+	Show Size: 显示尺寸以及屏幕比例尺寸。
+	Show Z-Order Band: 展示窗口Z序段。
+	Special Z-Order Anti-Obstruction: 特殊Z序防遮挡（需要开启Show Z-Order Band），且仅在 UIAccess 关闭时生效。这种情况，比如说切换窗口的置顶等级很高，如果显示在左上角就会遮挡标签，于是将坐标改为灵活运动的，这样就不会遮挡了。
+	
+2. 在 GUI 选项卡添加配置：
+
+	Custom Image: 自定义图片设置。
+	
+		` Off
+		` Center: 居中
+		` Bottom-Left：左下角
+		` Bottom-Right：右下角
+		` Bottom-Center: 底部居中
+		
+	Custom Image Path: 路径。搜索顺序：默认 -> assets -> 主路径（启动器所在目录）
+	Custom Image Opacity (0~1): 不透明度（0到1的小数）
+	Custom Image Scale: 缩放（100为100%）
+	
+	Font Reload Policy (for Non-ASCII): 字体重载策略（针对非ASCII字符）。之前都是采用仅动态的方式，导致每次遇到大量新中文都会卡一下。现在推出可调节的模式，提供一个常用汉字数据库，客户端会预加载这个数据库，减少卡顿。如果选了Update Record，将会把额外的这些字符存储在 config/NonASCIIRecord.txt 里。
+	
+		` Deny: 始终不重载。非ASCII会变成@符号。
+		` Fixed Record, Dynamic: 固定记录，动态
+		` Fixed Record, Deny: 固定记录，拒绝
+		` Update Record, Dynamic: 更新记录，动态
+		` Update Record, Deny: 更新记录，拒绝
+		` Dynamic: 动态（一开始不加载任何扩展字符，等到每次用的时候重载，是最卡的选项）
+		
+	Font Non-ASCII Character Record: 记录类型。
+		
+		` Basic: 基础。大约有八百个字符。
+		` Extended: 扩展。估计有三千多个字符。消耗更多的内存。
+	
+3. 添加模块：Minecraft, 可以显示一些MC的画面元素。
+
+	Hand Enabled: 启用手部
+	Hand Scale: 手部缩放
+	Hand Texture Name: 手部贴图名称
+	Hand X Addition: 手部X额外增加
+	Hand Y Addition: 手部Y额外增加
+	Hand Move X Range: 手部移动X范围
+	Hand Move Y Range: 手部移动Y范围
+	Hand Opacity (0~1): 手部不透明度 (0~1)
+	Hand Rotation Base (Degrees): 手部旋转基础值（度）
+	Hand Rotation Turn Coefficient (0~1): 手部旋转变向系数 (0~1)
+	Hand Left Click Action: 手部左键行为
+	Hand Right Click Action: 手部右键行为
+	Hand Left Click Action Duration (ms): 手部左键行为持续时间（毫秒）
+	Hand Wield Action Rotation Changes (Degrees): 手部挥动动作旋转角度变化（度）
+	Hand Block Action Rotation Changes (Degrees): 手部格挡动作旋转角度变化（度）
+	
+4. 将默认配置单独存储到 config/default 下，防止因 DefaultSettings.dll 无法加载导致无法进入客户端。
+5. 给 Keystrokes2 模块添加配置：
+
+	X Rate: 横坐标占屏幕的比例。
+	Alignment:  对齐方式。
+	
+		` Center
+		` Left
+		` Right
+		
+6. 为 Config 选项卡添加配置：
+
+	Transfer Focus Before Open GUI: 打开 GUI 前尝试转移焦点到任务栏。注意 UIPI 隔离机制，目标窗口如果权限太高就没法争夺焦点。
+	
+7. 对 BridgeAssist 做出调整：
+
+	· Check Window 启用时，如果窗口不符且 Sneak 模式下 Shift 仍然被按住，会自动释放 Shift
+	
+8. 大幅度升级 AutoClicker 连点器模块，将左键、右键和额外键分开来，独立设置CPS（范围）、触发方式。
+9. 现在命令中输入模块名称，单词可以采用以下写法：
+
+	· 挤在一起：/autoclicker
+	· 下划线分隔：/auto_clicker
+	· 减号分隔：/auto-clicker
+	
+10. 修复直播间模块 Live Stream 在打开违规词检测时遇到弹幕就抛出异常并关闭的问题。
+11. 为 LiveStream 模块添加配置：
+
+	Chatter Sound: 新弹幕音效。
+	Chatter Speaker: 念弹幕设定。
+	
+		` Off
+		` Username & Text: 例如：“Bilibili用户说主播太强了”
+		` Only Text: 仅文本
+		
+	Chatter Speaker Async: 是否异步念弹幕。
+	
+12. 添加模块：Speaker（讲述人）
+
+	Async: 是否异步
+	Text: 要读的内容。一般情况下只能读中文和英文。取决于你的电脑讲述人的语言安装情况。
+	
+13. 为 CloseEnhance 模块的 Method 添加一种方式： EndTask。
+	将动态获取 EndTask 地址并调用，这将强制结束窗口进程，而且绕过 PPL 机制，请万分小心。
+	
+14. 添加模块：Auto Speak（自动讲述）。
+
+	Main Mode: 主模式。
+	
+		` Periodic: 周期性。
+		` Random: 随机区间。
+		` Smart: 智能模式。
+		
+	Periodic Interval (ms): 周期模式的间歇时长（毫秒）
+	Random Min Interval (ms): 随机模式的最小间歇时长（毫秒）。
+	Random Max Interval (ms): 随机模式的最大间歇时长（毫秒）。
+	Smart Mode Gap (ms): 智能模式每次说完后的间歇时长（毫秒）。
+	
+	Speak Title: 自动念标题文字。
+	Speak Chatter: 自动念弹幕。
+	
+	
+15. 添加模块：Auto Danmaku，用于自动解析B站弹幕 XML 文件并自动播放弹幕。
+
+	注：高级弹幕还没做。
+
+	File Selection Mode: 弹幕文件选择模式。
+		` Single File: 单一文件，播放完毕后模块关闭。
+		` Single File Loop: 单一文件循环播放。
+		` Folder Random Select: 文件夹中随机播放。
+		` Folder Sequential Select: 文件夹中顺序播放，播放完毕后模块关闭。
+		` Folder Loop Select: 文件夹中循环播放。
+		
+	Path: 文件或文件夹的路径。
+	File Selection Max Attempts: 文件选用最大尝试次数。如果解析失败超过这个值，模块就会被关闭。
+	Recursive Selection in Folder: 上述文件选择的文件夹中是否采用递归查找。
+	List Current Index: 列表中播放的当前下标。
+	File Gap Duration (ms): 文件之间的等待时间（毫秒）。
+	Correct /n to NewLine: 将弹幕中的 /n 纠正为换行符。
+	Notify Danmaku File Name: 通知弹幕文件名。
+	Show Advanced Danmaku: 显示高级弹幕。
+	Show Top Danmaku: 显示置顶弹幕。
+	Show Bottom Danmaku: 显示置底弹幕。
+	Show Reverse Danmaku: 显示反向弹幕。
+	Advanced Danmaku Global Opacity (0~1): 高级弹幕全局不透明度（0~1）。
+	Danmaku Font Size Mode： 弹幕的字号调整模式。
+		` Fixed: 固定值，采用 HUD 选项里的 Chatter Font Size
+		` Auto: 自动根据 HUD 选项里的 Chatter Font Size 以及弹幕自身的字号调整合适的大小。
+		` Manual: 手动调整。值等于弹幕自身的字号乘以 Danmaku Font Size Manual Scale。
+		
+	Danmaku Font Size Manual Scale
+	Horizontal Reverse: 横向翻转。
+	Vertical Reverse：纵向翻转。顶变底，底变顶。
+	White Danmaku Color: 原先为白色的弹幕现在用什么颜色。
+	White Danmaku Color Frozen：白色弹幕颜色是否冻结。如果启用，颜色将变为这种预设在当前时间戳的第一帧。配合彩虹非常好看。
+	Lazy Danmaku Pushing: 启用后，每次更新函数调用时，最多推出一条弹幕。
+	
+16. 修复 DLL 加载失败和缺失后的问题，会弹窗提示。加入本地默认配置，可以选择读取默认配置而不是 DLL。
+17. 为 HUD 选项卡添加配置：
+
+	Chatter Outline：弹幕轮廓
+	
+		` Off
+		` Shadow: 阴影（右下）
+		` Stroke: 描边
+		
+	Notify Metro Style：地铁型通知（右下角冒出来的那种）的风格。你可以修改了。
+	
+		` Old: 之前的风格
+		` Vape
+		` SilenceFix
+		` LiquidBounce NextGen
+		
+18. 实装模块： Process ESP，探测进程及变化，并进行通知。
+
+	Check Cooldown (ms): 检查冷却时间。建议设为 0，不然会有疏漏。而且进程列表的刷新是由客户端配置决定的，即 Config 选项卡里的 Process List Update Freq (Hz) ，表示进程列表更新频率（赫兹）。
+
+	New Process Notify Mode: 新进程通知模式。
+	
+		` Off
+		` Notify: 通知
+		` Chatter: 弹幕
+		` Title: 标题
+		
+	Exited Process Notify Mode: 退出的进程通知模式。
+	
+		` Off
+		` Notify: 通知
+		` Chatter: 弹幕
+		` Title: 标题
+		
+	New Process Notify Whitelist Enabled: 新增进程通知白名单是否启用
+	Exited Process Notify Whitelist Enabled: 进程通知白名单是否启用
+	New Process Notify Whitelist (Regex Sep With Semicolon): 新增进程通知白名单 (用分号分隔的正则表达式)
+	Exited Process Notify Whitelist (Regex Sep With Semicolon): 退出进程通知白名单 (用分号分隔的正则表达式)
+	New Process Notify Blacklist Enabled: 新增进程通知黑名单是否启用
+	Exited Process Notify Blacklist Enabled: 进程通知黑名单是否启用
+	New Process Notify Blacklist (Regex Sep With Semicolon): 新增进程通知黑名单 (用分号分隔的正则表达式)
+	Exited Process Notify Blacklist (Regex Sep With Semicolon): 退出进程通知黑名单 (用分号分隔的正则表达式)
+
+	
+19. 将 Config 选项卡内的联网检测配置 Network Online Status Change Notify 改为 Network Online Status Change Notify Mode，类型为 ComboBox:
+
+	` Off
+	` Notify
+	` Chatter
+	` Title
+	` WinToast
+	
+20. 将 Transfer Focus Before Open GUI 选项改为 Change Focus Before Open GUI，类型为 ComboBox:
+
+	` Off
+	` Simulated Click: 对任务栏左上角进行模拟点击。
+	` FocusWindow: 基本的夺取焦点
+	
+	经测试，可以成功绕过 Windows UIPI 限制。
+	客户端在具有系统权限时，不会也无需触发这个绕过。
+	
+21. 为命令行添加了很多命令，添加代词系统，具体请见命令.txt
+22. 为 Keystrokes2 添加配置：
+
+	Hide Mouse Buttons：隐藏鼠标按键。
+	Hide F13-F24: 隐藏 F13 到 F24，因为遇到过 F22 莫名其妙被按住的问题。
+	Toggle KeyReaction Module: 自动切换下面讲到的 KeyReaction 模块。
+	
+23. 添加一个设定：如果 GUI 中的更好的置顶（Better Topmost）启用，按下 Win+D 快捷键后客户端会自动获得焦点以免置顶了却被最小化。
+24. 修正 IPHorror 的外国判定。
+25. 添加模块：KeyReaction，实现部分按键反应。
+
+	Auto Release F22 When WeChat Running: 微信运行时自动释放F22键（微信BUG，影响用户使用，特别是在绑定游戏按键的时候）
+	
+	Key-releasing Notify Mode: 按键释放通知模式
+	
+		` Off
+		` Notify
+		` Chatter
+		` Title
+		
+26. 添加新的顶部选项卡：Profiles (档案)。现在配置可以独立保存了，将多个配置文件合并为一个，每一个代表一份档案，可以在这个顶部选项卡选择档案使用。你可以重命名和删除特定的档案。
+
+27. 为 Auto Clicker 连点器增加配置：
+
+	Only Window Center：仅窗口客户区中心才能触发或持续连点
+	Only Window Center Radius：仅窗口客户区中心半径
+	Only Trigger While Moving: 仅移动时（按下AWSD其中一个）触发
+	Click Shake Max Radius: 点击抖动最大距离
+	
+	中断键用于防止某些按键下的连点误操作：
+	Interrupt Key 1： 中断键 1
+	Interrupt Key 2： 中断键 2
+	Interrupt Key 3： 中断键 3
+	Interrupt Key 4： 中断键 4
+	
+	Pause Shake While Not Moving: 未移动时暂停抖动 (防止挖方块不准)
+	
+	Window Message Cancel Left Up： 窗口消息取消左键抬起
+	Window Message Cancel Right Up： 窗口消息取消右键抬起
+	Window Message Cancel Extra Up: 窗口消息取消其他键抬起
+	
+	Left Blatant Mode： 左键暴力模式
+	Right Blatant Mode： 右键暴力模式
+	Extra Key Blatant Mode：额外键暴力模式
+	
+28. 添加模块：ChestStealer，这里不展开描述。
+
+------------------------------------------------
+v0.5a
+2024/12/29
 
 1. 为 AntiPopups 模块添加配置：
 
@@ -42,6 +586,205 @@ v0.5a (DEVELOPING)
 7. 修改启动器的蓝奏云解析为动态解析。将会使用一个在线获取的直链解析接口列表，防止某一个失效。
 8. 将 ProcessKill 的 Kill Name 改为 Kill Names (Sep with Semicolon)，意味着可以同时指定杀多个进程了，只要在 Kill PID 那里填0就可以了。
 9. 将启动器里的所有含中文的 MessageBox 改为宽字符串格式，避免在非GBK系统上变成乱码。
+10. 修复了搜索界面按回车报错的问题。
+11. 把很多模块的 Process Name 改成支持多个进程名了。满足其中一个进程名即可符合条件。
+12. 在 GUI 选项里添加：
+
+	Module Text Color (Enabled)：启用的模块的文本的颜色。可以填写R;G;B或#开头的十六进制颜色码或者颜色预设名。
+	
+	Menu Enable Sound: 菜单打开时的音效。
+	Menu Disable Sound: 菜单关闭时的音效。
+	
+	Menu Toggle Animation: 菜单切换的动画效果。
+	
+		` Off: 关闭。
+		` Fade: 淡入淡出。
+		` Slide (Top): 从顶部渐入
+		` Slide (Bottom): 从底部渐入
+		` Slide (Left): 从左侧渐入
+		` Slide (Right): 从右侧渐入
+		` Enlarge: 放大
+		` Shrink: 缩小
+		
+	Menu Toggle Animation Duration (ms): 这个动画效果的持续时间（毫秒）。
+	Close When No Focus: 无焦点时自动关闭。
+	Arrow Key Move Speed: 箭头键控制GUI移动的速度。
+	Tab Name Case Style: 列名称的大小写风格。
+	
+		` Normal
+		` Upper Case
+		` Lower Case
+		` Annoying Case
+		
+	Tab Name Alignment: 列名称的对齐方式
+	
+		` Center
+		` Left
+		` Right
+		
+	Tab Width Mode: 列宽度模式
+	
+		` Auto: 自动根据模块名称最大宽度设定
+		` Fixed: 固定值
+	
+	Tab Width Minimum (Auto): 列宽度最小值 (自动模式)
+	Tab Width Maximum (Auto): 列宽度最大值 (自动模式)
+	Tab Width Addition (Auto): 列宽度补偿 (自动模式)
+	Tab Width (Fixed): 列宽度 (固定值)
+	
+	Description Color: 简介颜色。
+	Descrption Opacity (0~1): 简介不透明度。
+	Description Position: 简介显示位置。
+	
+		` Bottom: 底部（默认）。
+		` Follow: 跟随鼠标。
+	
+	
+13. 修复非 Modules 的选项卡的配置里的 Combobox 不能及时更新新修改的选项列表的问题。
+14. 在 HUD 选项里添加：
+
+	Sound (Enable)
+	Sound (Disable)
+	
+	为启用和禁用模块添加了音效：rise_enable, rise_disable, quickmacro_enable, quickmacro_disable, sigma_enable, sigma_disable，可以自行选择。
+	
+	Notify Module Toggle: 通知模块切换状态的模式。
+	
+		` Off
+		` Keybind: 仅按快捷键的通知。
+		` Classic: 按快捷键的通知，在GUI操作的只播放音效。
+		` Always: 总是通知。
+		
+15. 添加模块：CrashKey，为特定键盘设备添加一个系统支持的蓝屏快捷键（按两次 RCtrl + ScrollLock）
+
+	Keyboard Device: 为哪种键盘设备启用该快捷键。
+	
+		` All: 三种都启用。
+		` PS/2
+		` USB
+		` Hyper-V
+		
+16. 添加模块：KeySound，为任意的键或者快捷键自定义不同的按键声音。
+	
+	Alloc Mode: 如何分配按键音效。
+	
+		` All: 所有按键同一个音效。
+		` Keyboard All: 所有键盘按键同一个音效。
+		` Mouse All: 所有鼠标按钮同一个音效。
+		` Category: 按类别分配音效。
+		` Custom: 自定义。你需要指定一个配置文件并按格式填写。
+		
+	Detect Mode: 按键检测模式。
+	
+		` Raw Input: 原始输入（将会创建透明窗口）
+		` GetKeyState: 基本的按键状态获取，不灵敏，所以不推荐。
+	
+	Debug Notification: 调试用的通知
+	
+		` Off
+		` File Path
+		` Key Name
+		
+	All Mode Sound: “所有”模式音效
+	Keyboard All Mode Sound: “键盘所有”模式音效
+	Mouse All Mode Sound: “鼠标所有”模式音效
+	Category Left Click Sound: 类别“左键”音效
+	Category Right Click Sound: 类别“右键”音效
+	Category Other Mouse Sound: 类别“其他鼠标键”音效
+	Category Control Sound: 类别“控制键”音效
+	Category Letter Sound: 类别“字母”音效
+	Category Num Sound: 类别“数字”音效
+	Category Punct Sound: 类别“标点”音效
+	Category Esc Sound: 类别“Esc”音效
+	Category Enter Sound: 类别“回车”音效
+	Category Back Sound: 类别“退格”音效
+	Category Arrow Sound: 类别“箭头”音效
+	Category Lock Sound: 类别“锁定”音效
+	Category FN Sound: 类别“FN功能键”音效
+	Category Other Keyboard Sound: 类别“其他键盘键”音效
+	
+	Sound Selection: 以上填写的路径是什么意思。
+	
+		` Single File: 填写的是音频路径，直接播放。
+		` Folder Random Select: 填写的是文件夹路径，从中随机选择一个音频播放。
+		` Folder Map Select: 填写的是文件夹路径，从中映射一个音频播放。所谓映射，指相同的键总会播放同一个音频。
+		
+	Recursive Selection in Folder: 在上述填写文件夹路径时，枚举里面的音频文件是否采用递归。也就是是否读取所有子文件夹里面的音频。
+		
+	Custom Mode Config File: “自定义”模式配置文件路径。路径考虑方式：常规路径->从客户端文件夹开始的相对路径->从assets文件夹开始的相对路径。具体格式请参照给定示例里面的注释填写。当KeySound模块被启用时，如果选用Custom模式，这个配置就会被读取并解析。所以如果你修改了这个文件，请务必关闭后重新启用该模块。
+
+17. 尝试修复 Keystrokes2 对按下按键检测不灵敏的问题。没成功，，
+18. 由于两千多行的客户端默认配置json让编译器内存爆炸了，不得不新建一个 DefaultSettings.dll 存储配置文件，客户端将在读取配置函数中加载该DLL。
+19. 修复 GetKeyFromNameOrCode 函数对非字母键名解析失败的问题。
+20. 为模块配置中添加↑、↓、Home等快捷键：
+	
+	未在编辑时，表示上下滚动
+	在编辑 ComboBox 时，表示上下切换选项
+	在编辑数值时，则表示按比例调节
+	
+21. 在编辑数值时，如果按下 Shift + Delete，现在将会变成 0 而不是清空。
+22. 搜索界面加入 ↑、↓ 快捷键滚动。
+23. 将音效相关的客户端设置另分一个顶部选项卡“Sound”。
+24. 汉化顶部选项卡。
+25. 添加模块：GUI Styler，可以应用一种GUI预设。预设也存在 DefaultSettings.dll 里面。目前还不是很还原。
+
+	 Style Preset: 预设。
+	 
+		` Default: 默认
+		` Vape: 维普
+		` LiquidBounce
+		` LiquidBounce NextGen
+		` RavenXD
+		` Meteor
+		
+26. 预设颜色添加：DarkGreen 深绿色, Aqua 淡蓝色
+27. 为 ClickGUI 添加上下左右箭头的移动键，以免模块出屏幕按不到。重启客户端将会重置相机位置。
+28. 修复了一些不透明度算法的问题。
+29. 修复了 Title 模块的 Title Text Mode 选为 List Loop 时索引不改变的bug。
+30. 修复了模块配置打开后滚轮滑动值未清零导致配置项不显示的bug。
+31. 修复了 KeySound 打开后原来的滚轮输入检测失效的bug。
+32. 修复配置在默认配置删除任意ComboBox后抛出异常的严重异常bug。
+33. 将 Title 模块的 Check Topmost 改为只设置窗口置顶，添加 Auto Focus 配置项（这个才是设置焦点）
+34. 将 GUI 选项中的 Enabled Module Color 重命名为 Module Background Color (Enabled)
+35. 为 Hidden 模块添加配置：
+
+	Auto Hide Client When GUI Closed: GUI 关闭时自动隐藏客户端。意味着无法显示 HUD。如果你的显卡有问题导致黑屏，可以采用这一方案。但是你需要提前把配置 Disable Client Keybind When Hidden 关闭，否则无法用快捷键开启 GUI。
+36. Vape 模块的颜色预设现在全都支持了。
+37. 修复 RegOpenKeyEx 报错误0的问题。
+38. 将 HUD 选项中的 Enabled 重命名为 HUD Enabled，从而修复了HUD配置界面中错位的问题。
+39. 添加若干命令，详情请见命令.txt
+40. 为 Hidden 添加配置：
+
+	Disable Tray Tip: 禁用启用该模块的托盘提示，而不是禁用所有托盘提示。
+	
+41. 在 Config 选项卡中添加：
+
+	Display Client on Which Monitor: 将客户端窗口显示在哪块显示屏上。默认是0。如果索引错误，将会报错重置。
+	Output Configs Saving: 是否在保存配置的时候输出。默认值调成 false.
+	
+42. 修复了不能保存 Shell 开启状态的 bug.
+43. 添加模块：DisableIMC，单次禁用输入法。（NoIMC是保持禁用）
+44. 为 PrivateWindow 隐私窗口添加新窗口，你可以在配置中设置开关：
+
+	Steam: Steam 游戏平台的窗口。
+	Bilibili Desktop: B站桌面客户端。
+	
+45. 为 PrivateWindow 添加配置：
+
+	Policy: 对窗口的政策。比如说，QQ弹了一个子窗口，如果开了这个模式，这个子窗口就会被检测然后应用隐私保护。如果不开，这个子窗口就不受保护，除非你重开这个模块。
+	
+		` Set Once: 仅在启用模块后为符合的窗口设置隐私保护。
+		` Simple Check: 持续简单检查，只检查前端窗口和鼠标悬停的窗口，如果不在已处理清单中就再处理一下。
+		` Complete Check: 持续检查，每次检查时开线程枚举所有窗口，如果不在已处理清单中就再处理一下。
+		` Blatant Apply: 每次检查的时候对每个窗口都处理一遍。
+		
+	Keep Checking Cooldown (ms): 持续检查的冷却时间（毫秒）。
+	Record Window When Failed: 如果失败，也记录窗口。如果你的Policy不是Set Once，就最好开启这个。
+	
+	Edge Overlay Mode: 对于 Edge 浏览器如果无法注入，则使用覆盖层窗口模式进行遮挡。
+	
+46. 将 UpdateProcessList, GetWindowTitle, GetWindowClassName 等函数改为 Unicode 宽字符串版本 再转为 UTF-8，可以修掉很多潜在的bug.
+
 
 ------------------------------------------------
 v0.4d
