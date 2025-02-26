@@ -35,33 +35,33 @@ v0.5c
 		
 4. HUD 选项卡加入：
 
-	FPS Font Size： 帧频率字号
-	FPS Color: 帧频率颜色
-	FPS Opacity (0~1): 帧频率不透明度 (0~1)
-	FPS X Rate: 帧频率X比例
-	FPS Y Rate: 帧频率Y比例
+	`FPS Font Size： 帧频率字号`
+	`FPS Color: 帧频率颜色`
+	`FPS Opacity (0~1): 帧频率不透明度 (0~1)`
+	`FPS X Rate: 帧频率X比例`
+	`FPS Y Rate: 帧频率Y比例`
 	
-	Client Watermark Display: 客户端水印显示
-	Client Watermark Style: 客户端水印风格
-	Client Watermark Main Color: 客户端水印主颜色
-	Client Watermark Font Size: 客户端水印字号
-	Client Watermark Case Style: 客户端水印大小写风格
-	Client Watermark X Rate: 客户端水印X比例
-	Client Watermark Y Rate: 客户端水印Y比例
-	Client Watermark Opacity Min (0~1): 客户端水印不透明度最小值 (0~1)
-	Client Watermark Opacity Max (0~1): 客户端水印不透明度最大值 (0~1)
+	`Client Watermark Display: 客户端水印显示`
+	`Client Watermark Style: 客户端水印风格`
+	`Client Watermark Main Color: 客户端水印主颜色`
+	`Client Watermark Font Size: 客户端水印字号`
+	`Client Watermark Case Style: 客户端水印大小写风格`
+	`Client Watermark X Rate: 客户端水印X比例`
+	`Client Watermark Y Rate: 客户端水印Y比例`
+	`Client Watermark Opacity Min (0~1): 客户端水印不透明度最小值 (0~1)`
+	`Client Watermark Opacity Max (0~1): 客户端水印不透明度最大值 (0~1)`
 	
 	大幅度修改了模块列表HUD的背景显示，并添加自定义的轮廓线设定：
 	
-	Arraylist Background：列表背景
-	Arraylist Background Color：列表背景颜色
-	Arraylist Background Color Darkness (0~1)：列表背景颜色暗度 (0~1)
-	Arraylist Background Outline Color：列表背景描边颜色
-	Arraylist Background Outline：列表背景描边
-	Arraylist Background Round Corners：列表背景圆角
-	Arraylist Background Opacity Min (0~1)：列表背景不透明度最小值 (0~1)
-	Arraylist Background Opacity Max (0~1)：列表背景不透明度最大值 (0~1)
-	Arraylist Background Opacity Period (ms)：列表背景不透明度周期 (毫秒)
+	`Arraylist Background：列表背景`
+	`Arraylist Background Color：列表背景颜色`
+	`Arraylist Background Color Darkness (0~1)：列表背景颜色暗度 (0~1)`
+	`Arraylist Background Outline Color：列表背景描边颜色`
+	`Arraylist Background Outline：列表背景描边`
+	`Arraylist Background Round Corners：列表背景圆角`
+	`Arraylist Background Opacity Min (0~1)：列表背景不透明度最小值 (0~1)`
+	`Arraylist Background Opacity Max (0~1)：列表背景不透明度最大值 (0~1)`
+	`Arraylist Background Opacity Period (ms)：列表背景不透明度周期 (毫秒)`
 	
 	
 5. 修正了对非 ASCII 字符的检查，不止中文字符了。
