@@ -9,6 +9,603 @@ CopyRight(C) 2025 - Wormwake Tech
 All Rights Reserved
 
 ------------------------------------------------
+v0.6d (DEVELOPING)
+2025/4/13
+
+1. 添加命令：
+
+	/notify
+	/tchatter
+	/bchatter
+	/rchatter
+	
+2. 修复通知、WindowTags、TargetHUD 中的百分号显示问题。
+3. 添加若干内置变量。
+4. 在 Shader 模块 (bloom模式) 开启后，LiveStream 的观众头像亮度将会降低。
+5. 为 AntiPopups 模块添加配置：
+
+	Blacklist Processes (Sep With Semicolon): 进程黑名单（可将广告进程名放入，用分号分隔）
+	Whitelist Processes Enabled: 是否启用进程白名单。
+    Whitelist Processes (Sep With Semicolon): 进程白名单，用分号分隔。
+    
+6. 为 Live Stream 添加配置：
+
+	Chatter User Whitelist Enabled: 弹幕用户启用白名单
+	Chatter User Whitelist (Sep With Semicolon): 弹幕用户白名单 (用分号分隔)
+	Chatter User Blacklist Enabled: 弹幕用户启用黑名单
+	Chatter User Blacklist (Sep With Semicolon): 弹幕用户黑名单 (用分号分隔)
+	Chatter Speaker User Whitelist Enabled: 弹幕讲述用户启用白名单
+	Chatter Speaker User Whitelist (Sep With Semicolon): 弹幕讲述用户白名单 (用分号分隔)
+	Chatter Speaker User Blacklist Enabled: 弹幕讲述用户启用黑名单
+	Chatter Speaker User Blacklist (Sep With Semicolon): 弹幕讲述用户黑名单 (用分号分隔)
+	Chatter Horizontal Reverse: 弹幕横向翻转。
+	
+	Actionbar Color: actionbar 弹幕颜色。
+	
+	为 Chatter Display 添加可选项：Actionbar
+	
+7. 现在启用 Screenshot 截图后，GUIBlur 会自动关闭。
+
+------------------------------------------------
+v0.6c
+2025/4/11
+
+1. 添加命令：
+
+	/help
+	/input
+	/assert
+	/clipboard
+	/listtasks
+	/autostart
+	/set
+	/file
+	/grep
+	/webjson
+	/formatjson
+	/interpret
+	/perform
+	/livestreaminfo
+	/rinject
+	/rinject2
+	/speakqueue
+	/initassoc
+	
+2. 修复对话框中文乱码问题。
+3. 修改在线时间获取，源改为 Taobao, Time.is 和 Suning
+4. 修复 Cmstp Uacbypass
+5. 添加一些内置变量
+6. 添加模块 AutoStart，开机自启。
+
+	Async: 是否异步操作。
+	Check Cooldown (ms): 检查冷却时间（毫秒）
+	Method: 手段。
+	
+		` Registry: 注册表项。
+		` Service: 服务。
+		` Scheduled Task: 计划任务。
+		
+	Registry Value Name: 注册表值名称
+	Service Description: 服务描述
+	Service Display Name: 服务显示名称
+	Service Stopping Timeout (s): 停止服务的超时时间 (秒)
+	Scheduled Task Name: 计划任务名称
+	Extra Arguments: 额外参数。
+
+7. 添加服务和计划任务相关函数。
+8. 添加模块 ListTasks, 枚举所有计划任务信息。
+9. 为 LiveStream 直播间添加配置，现在可以监控在线观众以及获取其他基本直播间信息 了：
+
+	HUD
+	HUD X Rate
+	HUD Y Rate
+	HUD Information Font Size: HUD 信息字号。
+	HUD Show Basic Information: HUD 是否显示直播间基本信息。
+	HUD Online Audience Update Cooldown (ms): HUD 在线观众更新冷却时间 (毫秒)
+	HUD Online Audience Max Count: HUD 在线观众最大显示数量
+	HUD Online Audience Nickname Font Size: HUD 在线观众昵称字号
+	HUD Online Audience Face: 是否显示 HUD 在线观众头像
+	HUD Online Audience Line Gap: HUD 在线观众行距
+	HUD Online Audience Background: HUD 是否绘制在线观众背景
+	HUD Online Audience Background Opacity (0~1): HUD 在线观众背景不透明度 (0~1)
+	Chatter Console Output: 弹幕是否在控制台输出。
+	Chatter Console Output Timestamp: 弹幕控制台输出时间戳
+	Chatter Console Output Wealth & Medal: 弹幕控制台输出财富值和灯牌
+	Chatter Speaker Skip Emoji: 弹幕讲述跳过表情（以中括号括起来的）
+	
+	Chatter Translator: 弹幕自动翻译。
+	
+		` Off
+		` Chinese
+		` English
+		` Exchange: 英汉互译。
+	
+10. 修复 FileManager 在不显示隐藏文件和系统文件时留出多余位子的问题。
+11. 为 Shell 添加配置：
+
+	Batch File Error Level: 批处理文件错误等级。这表示对待错误的态度。
+	
+		` Ignore: 全部忽略。
+		` Only Exception: 仅抛出异常（包括 /assert 断言失败）时终止执行批处理文件。
+		` All Errors: 如果一条命令失败，就会直接终止执行批处理文件。
+		
+12. 为 Speaker 添加配置：
+
+	Notify Error：是否通知错误。如果调用频率过高，很有可能触发“忙”的错误。
+	Multiple Text Arrangement: 多文本安排。
+	
+		` Off: 默认安排，调用太多后可能会导致大量报错。
+		` Queue: 队列，但是时效性不好。（已改为默认值）
+		` Available: 如果在讲述中调用，则会直接被取消。
+		
+	Method: 手段。后续可能会增加。
+	
+		` SAPI: 默认讲述人。使用 COM 接口。
+	
+13. 升级 raylib 版本： v4.5 -> v5.5，支持JPG图像导入。
+14. 完善 loader，添加新功能。
+15. 为 Bili Fans 添加新配置：
+
+	Threshold Max: 最大阈值。如果单次差值大于这个值，将会取消通知。
+	
+16. 为 Arraylist 添加新配置：
+
+	Global Position: 全局位置。模块列表将与之对齐。
+	
+		` Screen: 屏幕。（默认值）
+		` Foreground: 前端窗口。
+		` PointAt: 鼠标指向的窗口。
+		
+17. 添加新模块：Bili Feed，给出B站视频推荐。
+
+	Async
+	Auto Console
+	Connect Timeout (s)
+	Limit: 最大推荐数量
+	Style: 呈现风格。
+	
+		` Simple
+		` List
+		` Fancy：没做
+	
+18. 修复 /uninject 系列卸载DLL命令多余检查DLL路径的问题。
+19. 将编码转换函数 ANSI2UTF8 和 UTF82ANSI 的默认编码改为 CP_ACP, 以防止默认编码为非 简体中文(936) 的计算机出现编码转换错误。
+20. 修复日志输出路径编码错误问题。
+21. 为托盘添加菜单项：
+
+	Open Shell: 打开命令行。
+	
+22. /bilivideo 命令的参数现已支持完整链接。
+23. HUD 选项卡添加配置：
+
+	Chatter Row Decision：如何决定弹幕的行号。
+	
+		` Auto
+		` Random
+		
+	Notify Translator: 在汉化启用后，对于未收录进字典的英文通知，进行自动在线翻译。
+	
+		` Off
+		` Latency: 在显示后延迟调用进行翻译
+		` Ready: 翻译完毕后再弹出来。
+		
+24. 添加模块： Messenger，通知收到的特定窗口消息。
+
+	Show Parameter Details: 是否显示参数的详细信息。将会自动解析。
+	Blacklist (Sep With Semicolon): 消息黑名单 (用分号分隔)
+	Whitelist (Sep With Semicolon): 消息白名单 (用分号分隔)
+	Blacklist Enabled: 黑名单启用
+	Whitelist Enabled: 白名单启用
+	
+------------------------------------------------
+v0.6b
+2025/3/31
+
+1. 颜色值现在已经支持十六色输入了，格式为&数字。例如 &15 代表亮白色。
+2. 修复 HUD 选项里部分值如果为小数就转而采用默认值的问题。
+3. 添加命令：
+
+	/echo
+	/variables
+	/load
+	/unload
+	/close
+	/destroy
+	/hud
+	/customhud
+	/scanstrings
+	/webpage
+	/bilinickname
+	/bilinicknames
+	/biliprofile
+	/bilihot
+	/bilivideo
+	/bilivideocover
+	
+4. 加入模块：FileManager 文件管理器。添加新的顶部选项卡 "Apps"，文件管理器在这里查看。
+	模拟了一个文件资源管理器，拥有众多功能。
+	
+5. 为 Shell 添加配置：
+
+	Using Builtin Variables：启用内置变量。例如 %year%。
+	
+6. 添加新模块：CustomHUD，自定义HUD元素。可以使用 /customhud 命令进行各方面操作。
+7. 将命令中CMD命令兼容的调用改成宽字符串，以修复编码问题。
+8. 添加模块： Bili Fans，监控B站粉丝数量，如果有变化会触发通知。
+
+	Async: 是否异步。
+	User IDs (Sep With Semicolon): 用户UID，请用分号分隔。
+	Update Cooldown (s): 更新冷却，单位秒。
+	Connect Timeout (s): 连接超时时长，单位秒。
+	HUD
+	Hide HUD When Menu On
+	Action On Failure: 请求失败时的行为。
+	
+		` Ignore: 忽略
+		` Pause Temporarily: 暂时暂停
+		` Disable Module: 关闭模块
+		
+	Pause Duration (s): 暂停时长（秒）
+	HUD Color
+	HUD User Index (Sep With Semicolon): HUD 展示的用户的索引（用分号分隔），索引是看上面的 User IDs 的下标。
+	HUD Font Size
+	HUD Line Gap
+	HUD Opacity (0~1)
+	HUD Format: HUD 格式。
+	Notify Mode: 通知模式。
+	Notify Fans Increase: 通知涨粉
+	Notify Fans Decrease: 通知掉粉
+	HUD X Rate
+	HUD Y Rate
+	
+9. 修复托盘提示无效的问题。
+10. 添加模块：Bili Hot，显示指定数量的B站热搜。
+
+	Async: 是否异步。
+	Auto Console: 是否自动打开控制台。
+	Connect Timeout (s): 连接超时时间。
+	Limit: 上限条数。
+	Interface: 接口。
+	
+		` Standard: 标准。
+		` Mobile: 移动端。
+		
+	Show Heat Score (Standard): 使用标准接口时是否显示热度值。
+	Show Top (Mobile): 使用移动端接口时是否显示登顶热搜。
+
+11. 为 Bili Profile 添加对昵称的获取和输出。 （使用前端方法）
+12. 完善 loader.exe
+13. 新增了一些彩蛋内容，内容自己找。如果不在四月一日，请输入 /aprilfool 命令。
+14. 为 HUD 选项卡添加配置：
+
+	Notify Translator：通知翻译器。根据 GUI 选项是否开汉化(Chinese)进行翻译，如果检测是英文则翻译成中文
+	
+		` Off
+		` Ready: 翻译就绪后才显示通知。
+		` Latency: 显示层面进行翻译。
+
+------------------------------------------------
+v0.6a
+2025/3/20
+
+1. 为 UAC Bypass 添加配置：
+
+	Cmstp Window Search Timeout (ms): Cmstp 窗口搜索超时时间 (毫秒)
+	Close Menu: 是否关闭 GUI。
+	
+2. 修复 UAC Bypass 中 Computerdefault 和 Fodhelper 模式修改注册表出错的问题。
+3. 将 HUD 选项卡中的 Arraylist 有关的选项全部搬到新模块 Arraylist 中，并修改部分默认值。
+4. 添加某神秘测试模块。
+5. 添加下面的命令。具体用法请见 COMMANDS.TXT
+
+	/ver
+	/profile
+	/config
+	/binds
+	/bind
+	/bindenable
+	/binddisable
+	/keys
+	/locate
+	/showie
+	/sudo
+	/sudobypass
+	/sudobypassex
+	/legitexec
+	/parentspoofexec
+	/cmd
+	/cmds
+	/execcmd
+	/newcmd
+	/runps
+	/execps
+	/runpsbase64
+	/execpsbase64
+	/killcmd
+	/killps
+	/msbanners
+	/str
+	/string
+	/timestamp
+	/windows
+	/selectwindow
+	/procs
+	/selectproc
+	/calc
+	/calculate
+	/calccopy
+	/getcalc
+	/translate
+	/translatecopy
+	/translateto
+	/translatetocopy
+	/translateloop
+	/translateloopcopy
+	
+6. 修正 /enable /disable /toggle 命令后模块名称的解析，支持不带空格、改为减号分隔等写法。
+7. 修正 Uninstaller 对 360极速版最后一个弹窗的模拟点击纵坐标。
+8. 为 Uninstaller 添加配置：
+
+	Mode: 模式。
+	
+		` Auto: 全自动（如果一步未成功就无法实现功能）
+		` Manual: 手动（只负责帮你打开卸载程序）
+		
+	Uninstall Start Method：卸载程序启动方式。
+	
+		` Execute: 最普通的执行。
+		` Parent Spoof: 父进程欺骗。
+		` Cmd Legit: 启动一个命令提示符，模拟用户粘贴运行。
+		` Explorer Legit: 启动指定位置的资源管理器，并模拟回车。
+		` Injection: 通过向系统某些进程注入shellcode运行。
+
+9. 为 Shell 添加配置：
+
+	Close Menu: 关闭 GUI。
+	
+10. 为 Console 添加配置：
+
+	Dark Mode: 是否开启系统暗色模式。
+	
+		` Auto: 自动。
+		` Off
+		` On
+		
+	Advanced Background Style: 高级背景样式。
+	
+		` Off
+		` Mica: 云母。
+		` Acrylic: 亚克力。
+		` Test: 测试。
+		
+11. 添加新模块：GUI Blur，支持在打开 ClickGUI 后对背景的模糊效果。
+
+	Dark Mode: 是否开启系统暗色模式。
+	
+		` Auto: 自动。
+		` Off
+		` On
+		
+	Fixed: 用另一个 API 进行修复（推荐）
+		
+	Style: 样式。
+	
+		` Off
+		` Mica: 云母。
+		` Acrylic: 亚克力。
+		` Test: 测试。
+		
+12. 略微调整 Uninstaller 模块对数字的卸载的某几个坐标。
+13. 添加多个 Metasploit 样式的字符画。
+14. 为 Vape 模块添加新的图标：Jackal
+15. 修复 Shell 输出当前目录时编码错误的问题。
+16. 为 BridgeAssist 添加自定义按键 Sneak Key, Place Key.
+17. 添加多个命令行参数，请详见 COMMANDS.TXT
+18. 为 Key Reaction 添加新配置：
+
+	Key Reaction Data Enabled: 是否开启按键反应数据。
+	Key Reaction Data JSON Array：按键反应数据。格式是一个JSON列表:
+	
+		例如自动疾跑：[{"TriggerKeys":"W", "Released": false, "Reaction":"Click", "DestKeys":"LCtrl", "Delay":50}]
+		
+		每个 JSON 可以指定下面的参数：
+		
+			string TriggerKeys: 触发的按键（一个或多个，用逗号或分号分隔）
+			boolean Released:  是否要求触发按键释放。
+			string Reaction: 触发的反应类型。
+			
+				` Press: 按下。
+				` Release: 释放。
+				` Click: 按下并释放。
+				` ReleaseAll: 释放键盘所有按键。
+			
+			string DestKeys: 目标按键（一个或多个，用逗号或分号分隔）
+			int   Delay: 目标按键按下时的间隔时间（毫秒）。
+			string Command: 额外执行一条命令。
+			string Message: 额外生成一条提示消息。
+			
+19. 修复了 Window Master 内默认按键冲突的问题。
+20. 为 Typewriter 打字机添加配置：
+
+	Keep Disabling IMC: 保持禁用输入法，以免中文输入法对打字的干扰。
+	Init/Stop Hotkey: 初始化/停止快捷键（默认 LAlt+1）
+	Pause/Resume Hotkey: 暂停/继续快捷键（默认 LAlt+2）
+	HUD Progress Style: 进度条 HUD 风格
+		
+		` Off
+		` Bottom Big
+		` Mouse Percentage
+		` Rainbow Giant
+		
+	HUD Window Highlight: 窗口高亮 HUD
+	
+21.	Typewriter 现在如果打字内容中含有 \r 字符，将会直接忽略，以免遇到 CRLF 多出一个空行。
+22. Typewriter 修复了无法打出 Tab 的问题。
+23. 添加模块 BiliVideoCover，提取视频封面。
+
+	Async: 是否异步。
+	Auto Console: 是否自动启用控制台。
+	Keep: 保持模式。如果剪贴板有变化，就会自动判断并处理。
+	Mode: 模式。
+		
+		` Clipboard Forward: 直接用浏览器转到那张封面图片。
+		` Clipboard Output Link: 输出链接。
+		` Clipboard Download Image: 下载封面图片至 output\Cover 文件夹下，文件名为视频aid或bid。
+
+24. 添加模块 BiliVideo，输出视频各种信息。
+
+	Async: 是否异步。
+	Auto Console: 是否自动启用控制台。
+	AID/BID/Link: 可以填写视频的 AID，BID 或 链接（不可以是短链接）
+	
+	
+25. 修复了模块配置 GUI 的一些 BUG。例如模块配置 GUI 交互错位的问题。
+
+------------------------------------------------
+v0.5d
+2025/2/21
+
+1. 为 HUD 选项卡添加配置：
+
+	Arraylist Opacity Min (0~1)：列表不透明度最小值 (0~1)
+	Arraylist Opacity Max (0~1)：列表不透明度最大值 (0~1)
+	Arraylist Opacity Period (ms)：列表不透明度周期（毫秒）
+	
+	将 Show Arraylist 重命名为 Arraylist Enabled
+
+2. 为 GUI 选项 Menu Toggle Animation 添加新的动画类型：
+
+	Enlarge II：迂回的放大曲线
+	
+3. 为 ClipboardTweaks 添加新的配置：
+
+	Character Obfuscation: 字符混淆。
+	
+		` Off
+		` Normal
+		` Advanced
+		` Ultimate
+		
+	Chinese Traditionalization: 简体转繁体。
+	
+	Add Spaces Mode: 添加空格模式
+		
+		` Off
+		` Single
+		` Double
+		` Pair
+		` Wave
+		` Smaller Random
+		` Bigger Random
+		
+	Cut Line Mode: 切分行模式
+	
+		` Off
+		` Punctuation: 按标点（要换行的标点后换行）
+		` Fixed Length: 固定长度换行
+		` Random Length: 随机长度换行
+		` Wave Left: 左对齐的波浪型
+		
+	Cut Line Extra Tail: 切分行额外尾巴（会在换行前加上）
+	Cut Line Fixed Length: 切分行固定长度
+	
+	Cut Line Random Length Min：换行随机长度最小值。注意，Wave Left 模式也会使用这个设定。
+	Cut Line Random Length Max：换行随机长度最大值。注意，Wave Left 模式也会使用这个设定。
+	
+	
+4. 添加新模块：Tcp Killer，自动终止指定进程的 TCP 连接。
+
+	Mode
+	
+		` Once: 启用后执行一次，然后关闭模块。
+		` Keep: 保持，每次冷却时间结束后执行一次。
+		
+	Keep Mode Cooldown (ms): 保持模式的冷却时间（毫秒）
+	Max Disconnection Count: 单次操作的最大断连数量。
+	
+	Filter Processes;过滤进程
+	Process Name (Empty For Any): 进程名，可用分号分隔，不填表示任意。
+	Process Id (Zero For Any)：进程ID，不填表示任意。
+	
+	Filter Ports;过滤端口号
+	Ports Whitelist (e.g. 4-10,80);端口白名单（例：4-10,80）
+	Ports Blacklist (e.g. 4-10,80);端口黑名单（例：4-10,80）
+	
+	Port Type;端口类型
+	
+		` Remote: 远程
+		` Local: 本地
+		
+	Exclude 127.0.0.1 & 0.0.0.0;排除 127.0.0.1 和 0.0.0.0
+	
+	Filter IPs;过滤 IP
+	IP Type;IP 类型
+	
+		` Remote: 远程
+		` Local: 本地
+		
+	IP Whitelist (Sep With Semicolon);IP 白名单（用分号分隔多个）
+	IP Blacklist (Sep With Semicolon);IP 黑名单（用分号分隔多个）
+	
+	Notify: 通知哪些内容。
+		
+		` Off
+		` Only Error
+		` Smart
+		` All
+		
+	Notify Mode: 通知的形式。
+	
+		` Notify
+		` Chatter
+		` Actionbar
+	
+	
+5. 为自毁模块的批处理文件添加参数判定（如果无参数则输出警告并退出），防止用户误触导致不必要的麻烦。
+6. 为 Live Stream 添加配置：
+
+	Chatter Remote Execution Privileges Policy
+	
+		` Everyone Admin: 全员管理员，无视 Whitelist 白名单。
+		` Admin & Normal: 白名单里面都是管理员，其他是默认分组。
+		` Only Admin: 白名单全是管理员，其余人不能执行任何命令。
+		` Everyone Normal: 任何人都是默认分组。
+		
+7. 加入下面的命令：
+
+	/cd
+	/click
+	/rclick
+	/mclick
+	/exists
+	/inject
+	/ntinject
+	/apcinject
+	/uninject
+	/ntuninject
+	/apcuninject
+	/remoterun
+	/injectex
+	
+8. 修复 /exe 命令无效的问题。
+9. 为 RemoteRun 添加配置：
+
+	Injection Architecture: 注入时采用的架构。
+		
+		` Auto: 自动判断。
+		` x64
+		` x86
+		
+10. 为 loader.exe 添加新的命令行参数：
+
+	injectexit <pid>
+	injectkill <pid> <pid2>
+	injectmsgbox <pid> <text> [title="Inject"] [style=64]
+	
+11. 完善关于界面。修复该界面快捷键无效的问题。
+12. 更新 README
+
+------------------------------------------------
 v0.5c
 2025/2/10
 
