@@ -1,23 +1,274 @@
-## Jackal Client Update History
+## Jackal Client
+## Update History
 
 by: @Wormwaker
 
 Bilibili: https://space.bilibili.com/3494361276877525
-Github: https://github.com/noexcept2005/JackalClient
+Github: https://github.com/noexcept2005/JackalClient (开源了一点点)
+
 
 CopyRight(C) 2025 - Wormwake Tech
 All Rights Reserved
 
 ------------------------------------------------
-v0.6d (DEVELOPING)
-2025/4/13
+v0.7a
+2025/10/1
+
+1. 为 GUI 添加配置：
+
+	Custom Font Path: 自定义字体路径。
+	
+	GUI Style (Restart to Apply): GUI 风格 (重启客户端以应用)
+	
+		` Fancy: 默认的
+		` Imgui: 新增的 IMGUI 界面
+		
+	Profile List Height Rate: 档案列表高度比例
+	Profile Show Invalid: 显示无效档案
+	Profile List Width：档案列表宽度
+	
+	ImGui Input Box Width: ImGui 输入框宽度
+	ImGui Move With Arrow Keys： ImGui 用箭头键移动
+	ImGui Resize With Ctrl+Arrow Keys：ImGui 用Ctrl+箭头键调整大小
+	
+	Tab Shadows: 栏目阴影
+	Tab Shadows Thickness: 栏目阴影宽度
+	Tab Shadows Opacity (0~1): 栏目阴影不透明度 (0~1)
+	
+2. 为 File Manager 添加配置：
+
+	Enable Night Module： 自动启用夜间模块。
+	
+3. 修复 Shader 模块的 Screen 屏幕模式。虽然很卡
+4. 修复 Background 模块的屏幕补偿。
+5. 添加新模块：ConsoleESP（控制台透视）
+6. 加入命令：
+
+	/bili comment
+	/bili dynamic
+	/hudregistry
+	/privatewindow
+	/bilisuggest
+	/danmakubuffer
+	/notifydict
+	
+7. 为 LiveStream 添加配置：
+
+	Chatter AI Response: 弹幕人工智能回复。
+	Chatter AI Response Prefix: 弹幕人工智能回应前缀
+	Chatter AI Response Chatter Color: 弹幕人工智能回应弹幕颜色
+	Chatter AI Response Chatter Type: 弹幕人工智能回应弹幕类型
+	Chatter AI Response Title Color: 弹幕人工智能回应标题颜色
+	Chatter AI Response Cooldown (ms): 弹幕人工智能回应冷却时间 (毫秒)
+	Chatter AI Response User Blacklist Enabled;弹幕人工智能回应用户黑名单是否启用
+	Chatter AI Response User Blacklist (Sep With Semicolon):弹幕人工智能回应用户黑名单，用分号分隔。 
+	
+	Chatter AI Response Prompt: 弹幕人工智能回复提示词
+	
+	Chatter File Output: 弹幕文件输出
+	Chatter File Output Format: 弹幕文件输出格式
+	
+		{{content}} 内容
+		{{nickname}} 发送者昵称
+		{{time}} 时间字符串
+		
+	Chatter File Output Path: 弹幕文件输出路径
+	
+	Audience Enter Preset： 观众进入时的文本预设
+	
+		` Enter: %s entered the room
+		` Welcome: Welcome %s
+		` Join: %s joined us
+		
+	Audience Leave Preset： 观众离开时的文本预设
+	
+		` Leave: %s left the room
+		` Depart: %s left us
+	
+8. 添加模块：AutoLiveChatter，自动直播间弹幕。
+
+	Send Time Mode: 发送时间模式。
+	
+		` Off
+		` Periodic: 周期性发送。
+		
+	Periodic Interval (ms): 周期性发送的周期。
+	Send Content Mode: 发送内容模式。
+	
+		` Fixed: 固定内容。
+		` List Random Element: 从列表中随机选择一个元素。
+		` List Loop: 列表循环选择。
+		` File Lines: 按文件每一行发送一个。
+		` Prefab: 使用预设。
+		
+	Prefab Type：预设类型。
+	
+		` Aphorism: 随机格言。
+		` Idiom Solataire：成语接龙。
+		
+	Fixed Content: 固定模式的文本。
+	List Content (Sep With Semicolon): 列表模式的文本，用分号分隔。
+	List Current Index: 列表模式当前的索引。
+	File Source Path: 文件模式源路径。
+	Room ID: 直播间ID，如果填写0，则会使用 LiveStream 模块的 RoomID。
+	
+	Clipboard Quick Send: 剪贴板快速发送模式。自动帮你把剪贴板文本内容发送至直播间。
+	
+		` Off: 关闭。
+		` Send: 发送剪贴板内容（如果是文本）。
+		` Copy and Send: 按下Ctrl+C复制后发送（如果是文本）。
+		` Select All, Copy and Send: 按下 Ctrl+A Ctrl+C 全选复制后发送（如果是文本）。
+		
+	Clipboard Quick Send Key: 快捷键。按下后触发剪贴板快速发送。
+	Clipboard Quick Send Prevent Repeat: 剪贴板快速发送防止重复发送
+	Clipboard Quick Send Confirm: 剪贴板快速发送是否使用确认。启用后，你必须在限时内再次按下快捷键才会发送。
+	Clipboard Quick Send Confirm Time (s): 上述确认的限时时间（秒）。
+	Clipboard Quick Send Apply Text Processor: 剪贴板快速发送是否应用 Clipboard Tweaks 剪贴板功能 模块的文本混淆。会在发送前应用。
+	
+	Chatter Split Cooldown Min (ms): 弹幕切片冷却最小值(毫秒)
+	Chatter Split Cooldown Max (ms): 弹幕切片冷却最大值(毫秒)
+	
+9. 为 Arraylist 模块添加配置：
+
+	Background Shadow：是否开启背景阴影
+	Background Shadow Color: 背景阴影颜色
+	Background Shadow Thickness:背景阴影厚度
+	
+10. B站评论区显示将会完整显示，在评论添加用户UID显示。
+11. 修复 WindowTags 的 FontSize 字号选项无效的问题。
+12. 添加模块： AudioVisualizer，音频可视化。
+
+	Global HUD Pulse Effects: 全局HUD脉冲效果
+	Global HUD Pulse Effects Intensity (0~1): 全局HUD脉冲效果力度 (0~1)
+	
+	Enable Better Lyrics Module: 启用更好的歌词模块。
+	
+	Bar Graph Enabled: 启用柱状图
+	Bar Width: 柱子宽度
+	Bar Max Height: 柱子最大高度
+	Bar Opacity (0~1): 柱子不透明度 (0~1)
+	Bar Color: 柱子颜色
+	
+13. 为 AI Settings 添加配置：
+
+	AI Role Prompt：人工智能角色提示词。你可以自行修改。
+	Command /chat Prompt Prefix: 命令 /chat 提示词前缀
+	
+14. 将部分配置中的 Speaker 改为 Speak
+15. 添加模块： HudEditor，编辑 HUD 元素属性。暂时还没做好。
+16. 为 Config 选项卡添加配置：
+
+	Check Module Toggle：检查模块是否启用的模式。
+	
+		 ` Off: 关闭。注意外界影响可能会影响模块状态，如果关闭可能会有问题
+		 ` Sync: 同步，可能会造成周期性卡顿。
+		 ` Async: 异步，不是很安全。
+		 
+17. 修复 AutoDanmaku 模块因为编码而无法启动问题。
+18. 为 WindowMaster 添加配置：
+
+	新功能：幻影窗口，将窗口设为半透明置顶且鼠标穿透
+
+	Phantom Window Opacity (0~1): 幻影窗口不透明度 (0~1)
+	Toggle Phantom Window Keybind: 切换幻影窗口按键绑定
+	
+19. 修复 /aphorism 命令。
+20. 更新了 JDSpeedhack.dll ，添加了 32 位 DLL。
+21. 为 Target HUD 添加配置：
+
+	HUD Shadow
+	HUD Shadow Thickness
+	HUD Shadow Color
+	
+22. 为 Target HUD 添加点击后的头像缩放以及变红动画。
+23. 为 Keystrokes 和 Keystrokes2 添加配置：
+
+	Round Corners: 圆角。
+	Shadow
+	Shadow Thickness
+	Shadow Color
+	Box Opacity (0~1)
+
+24. 为 Keystrokes 添加配置：
+
+	Box Gap
+	
+25. 为 Window Highlight 添加配置：
+
+	Dark Background: 是否为非目标窗口区域绘制暗色背景。
+	Dark Background Alpha (0~1)：暗背景不透明度 (0~1)
+	
+26. 为 HUD 添加配置：
+
+	Chatter Movement：弹幕运动方式。
+		
+		` Linear: 线性（默认）
+		` EaseInOutSine
+		
+27. 为 Macro Player 添加配置：
+	
+	Auto Loop: 自动循环（间隔 Start Delay）
+	
+28. 修复 /decrypt 在琵琶行解密中不去除多余标点和空格的问题。
+29. 修复 Profiles 选项卡下无效配置渲染留空的问题。
+30. 添加模块：Island，简单的灵动岛效果。
+31. 为 AI Settings 添加配置：
+
+	AI Type: 添加了 Deepseek。并设置为默认项。
+	Deepseek Model: 有一个选项：r3，免费！！这意味着所有用户均可以直接使用AI。这是好事啊。
+	
+	AI Temperature: 默认0.3   [0-1]
+	AI Top P: 默认0.8		[0-1]
+	
+
+------------------------------------------------
+v0.6d
+2025/5/21
 
 1. 添加命令：
 
+	/async
+	/cp
+	/pwd
+	/logout
+	/reboot
 	/notify
 	/tchatter
 	/bchatter
 	/rchatter
+	/wintoast
+	/traytip
+	/traywarn
+	/trayerror
+	/volume
+	/device
+	/tcptable
+	/tcptable2
+	/tcptable3
+	/ipaddress
+	/hexview
+	/hexviewproc
+	/hexviewfile
+	/quickrun
+	/music
+	/bili
+	/formatcomment
+	/qrcode
+	/screenshot
+	/fancytext
+	/ocr
+	/translateoffline
+	/uiaccess
+	/untrust
+	/formatmd
+	/formatmarkdown
+	/toggledownfall
+	/weather
+	/what
+	/aphorism
+	/ipaddressex
+	/iphorror
+	/iphorrorex
 	
 2. 修复通知、WindowTags、TargetHUD 中的百分号显示问题。
 3. 添加若干内置变量。
@@ -40,11 +291,421 @@ v0.6d (DEVELOPING)
 	Chatter Speaker User Blacklist (Sep With Semicolon): 弹幕讲述用户黑名单 (用分号分隔)
 	Chatter Horizontal Reverse: 弹幕横向翻转。
 	
+	Chatter Triggers Enabled：是否启用弹幕触发器
+	Chatter Triggers Using Regex：弹幕触发器是否使用正则表达式
+	Chatter Triggers Config Path：弹幕触发器配置路径
+	Chatter Trigger Disable Speaker：弹幕触发器禁用讲述
+	
 	Actionbar Color: actionbar 弹幕颜色。
+	
+	Notify Audience Face Download: 是否通知观众头像下载
+	Notify Audience Enter：通知观众进入
+	Notify Audience Enter Chatter Color：通知观众进入弹幕颜色
+	Notify Audience Leave：通知观众离开
+	Notify Audience Leave Chatter Color：通知观众离开弹幕颜色
+	
+	HUD Show Online Audience: HUD 是否显示在线观众。
+	HUD Online Audience Face Update Cooldown (d): HUD 在线观众头像更新冷却 (单位天)。超过这个值后，就会重新下载头像。
 	
 	为 Chatter Display 添加可选项：Actionbar
 	
 7. 现在启用 Screenshot 截图后，GUIBlur 会自动关闭。
+8. 添加模块： Anti Spy，反间谍。
+
+	Async: 是否异步检查。
+	Check Cooldown (ms): 检查的冷却时间 (毫秒)。
+	
+	Anti Microphone: 反麦克风。遇到音频输入设备后会执行操作。
+	
+		` Off
+		` Mute: 静音。
+		
+	Notify: 是否通知。
+	
+9. 添加模块：Hex Viewer，十六进制查看。需要用指令调用。
+10. 添加命名颜色：Yellow, Astrolfo
+11. 添加模块：QuickRun，需要用指令调用。
+12. 为 ProcessESP 添加配置：
+
+	New Process Parent Display: 展示新增进程的父进程
+	
+13. 为 AntiCapture 和 BlackCapture 添加 HUD 相关的配置。
+14. 为 Bili Fans 添加配置:
+
+	Custom Fans Increase Sound：自定义涨粉音效
+	Custom Fans Decrease Sound：自定义掉粉音效
+	
+15. 添加新模块：Bili Settings。表面上看是B站设定，其实按一下就可以扫码登录。Bili Notifier, Bili Console等模块会用到这里的 Cookies 等信息。
+
+	Black Capture When Login: 登录时开启黑屏捕获。
+	Close Menu When Login： 登录时关闭GUI。
+	Debug Output: 调试输出。内含隐私信息。
+	Login QR Code Scale: 登录二维码图片缩放比例。
+	
+	Cookies (DO NOT LEAK): Cookies 信息（千万不要泄露，不然可能会被盗号）
+	Cookies Json (DO NOT LEAK): Cookies 信息JSON形式（千万不要泄露，不然可能会被盗号）
+	REFRESH TOKEN: 刷新令牌（不要泄露）
+	
+
+16. 添加新模块：Bili Notifier，可以通知你B站的消息种类和数量。注意：需要先用 Bili Settings 登录才能使用。
+
+	Async: 异步模式。
+	Mode: 通知模式。
+	
+		` Off
+		` Notify
+		` Chatter
+		` Actionbar
+		` Title
+		` WinToast
+		
+	Query Cooldown (s): 查询冷却（秒）。
+	Connect Timeout (s): 连接超时时间（秒）。
+	Ignore Negative Changes: 忽略负值变化。
+	Notify Ats: 通知@我的消息。
+	Notify Chats: 通知私信消息。
+	Notify Likes：通知点赞消息。
+	Notify Comments：通知回复消息。
+	Notify Coins：通知投币消息。
+	Notify Danmaku：通知弹幕消息。
+	Notify Favorites：通知收藏消息。
+	Notify Uploader Helper Messages：通知UP主小助手消息。
+	Notify System Messages：通知系统消息。
+	PREVIOUS DATA: 上一次的缓存数据。无需修改。
+
+
+17. 添加新模块：Bili Console，B站交互式控制台，工程量巨大的一个模块。
+
+	Auto Console
+	Debug Output: 调试输出。
+	Draw Periodically: 是否周期性绘制。不推荐开启，因为绘制需要时间。
+	Draw Cooldown (ms): 绘制周期。
+	Update Periodically: 是否周期性刷新页面。按 F5 可以手动刷新。
+	Update Cooldown (ms): 刷新周期。
+	Use Chinese Number Format: 使用汉语数字格式。自动格式例如 114514 会变成 11.5万。如果关闭汉语格式，则为 114.5K
+	User Medal Wall Display: 是否显示用户粉丝勋章墙。
+	User Medal Wall X
+	User Medal Wall Y
+	Show User Space Notice: 显示用户空间公告
+	Show User Like Videos: 显示用户点赞的视频
+	Show User Coin Videos: 显示用户投币的视频
+	Show User Top Video: 显示用户置顶的视频
+	Show User Masterpieces: 显示用户代表作
+	Show User Favorite Folders: 显示用户收藏夹缩略信息
+	
+	Single Coin Quantity: 单次投币最大值。
+	Like When Coin: 投币时是否同时点赞。
+
+18. 修改 Bili Fans 使之可以通知客户端退出期间的粉丝变化。
+19. 修复音频设备切换时如果开启 Music 模块就崩溃的问题。
+20. 修复在 Vape 和 Arraylist 颜色同时设为 Rainbow++ 时，关闭 Vape 模块后的重影问题。
+21. 获取B站用户资料时，现在会先查询隐私设置了。
+22. 修改 AutoDanmaku 的示例文件为 danmaku_172423516.xml
+23. 添加对命令行输入错误的判断 (cin.fail) 及相关提示。例如输入了 Ctrl+Z。
+24. 修复 Crosshair 高级模式的 HUD 字号被设成行距的问题。
+25. 为 GUI 选项卡添加配置：
+
+	Disable DPI Scaling：禁用系统 DPI 缩放。	
+	ClickGUI Ctrl+Wheel Zoom: 是否启用在 ClickGUI 中按 Ctrl+滚轮 进行缩放。非常方便的快捷键。
+	Black Screen Problem Fix: 解决黑屏问题（实验性）。首先解决的是开启任务栏自动隐藏后的黑屏问题（属于N卡优化问题，翻转图形交换链里面的一个bug，会默认取消透明度）
+	Search Wheel Sensitivity：搜索界面的滚轮灵敏度。
+	Round Corners of Boolean Box: 布尔值的框是否开启圆角。
+	Tab Animation Delay Enabled: 启用栏目动画延迟
+	Tab Animation Delay: 栏目动画延迟
+	
+	将汉化 Chinese 改为 Language/语言。支持：
+	
+		` English
+		` 简体中文
+		` 繁體中文
+		` 繁體中文（香港）
+		` 繁體中文（臺灣）
+		` 繁體中文（日本）
+	
+26. 补了一些汉化。
+27. 完善 QuickRun 模块。
+28. 将一些缓存信息从配置搬到记录文件中，避免泄露。
+29. 添加模块： BetterLyrics，更好的桌面歌词。目前只支持网易云音乐。
+
+	Async
+	Delete Cache：完事后自动删除缓存。
+	Line Index: 识别后取的行索引（从0开始）
+	Skip If Includes Enabled：是否启用下面这项。
+	Skip If Includes：包含这些字符后跳过。
+	Skip If Similarity Greater Than: 当字符串相似度和之前的超过这个值时，忽略这一句。
+	Remove Letters: 是否移除英文字母。
+	Remove Extra Characters: 额外移除的字符。
+	Pause When Menu On
+	Window Title：桌面歌词窗口标题
+	Window Class Name：桌面歌词窗口类名
+	Exclude Non-lyrics Content: 是否排除非歌词内容。例如：“纯音乐，请欣赏”
+	X Offset：横坐标偏移
+	Y Offset：纵坐标偏移
+	Display Mode：展示模式。
+	
+		` Chatter
+		` Title
+		` Notify
+		` Actionbar
+		` WinToast
+		` Fancy
+		` Speaker
+		` Mixed: 以一定规律混合。
+	
+	Chatter Color
+	Chatter Type
+	Language Type
+	Capture Cooldown (ms): 捕获冷却时间（毫秒）。
+	Capture Mode: 捕获模式。
+	
+		` PrintWindow: 只对桌面歌词窗口进行捕获。识别率高。
+		` BitBlt (Screen): 屏幕捕获后截取桌面歌词窗口的那部分。不推荐。
+
+30. 添加模块：TesseractOCR，文字识别设定。你需要手动下载好它然后指定可执行程序的路径。
+
+	Executable Path: 可执行程序 tesseract.exe 的绝对路径。
+	Language Type：源图像默认语言类型。
+
+31. 删除了部分字体，添加 Google Sans 字体，并将 HarmonyOS 的非英文字体部分放进去。
+32. 添加新模块：FancyTexts，显示花哨的文字。 
+
+	Async
+	Hide When Menu On
+	Module Status Auto Switch: 是否根据情况自动切换模块状态。
+	Show Duration (ms)
+	Scale
+	Fixed Text
+	Cut Chinese Words: 如何对中文分词。
+		` Fake: 假的（两个一组）
+		` Bili Suggestion: 基于B站搜索建议的分词系统。
+		` API: 调用在线API。
+		
+	Color
+	Random Rotation: 加入随机旋转。
+	Fade In Duration (ms)
+	Fade Out Duration (ms)
+	Opacity Min (0~1)
+	Opacity Max (0~1)
+	Opacity Period (ms)
+	
+33. 为 AutoSpeak 添加配置：
+	
+	Speak Subtitle：是否念副标题
+
+34. 现在为屏幕中央的标题文字添加了副标题。为 Title 添加配置：
+
+	Title Subtitle Line Gap: 标题和副标题之间的行间隙
+	Fixed Subtitle Text: 副标题固定文字
+	Main Title Enabled: 主标题是否启用
+	Subtitle Enabled: 副标题是否启用
+	Fixed Subtitle Size: 副标题固定大小
+	Subtitle Color: 副标题颜色
+	
+	Console Output: 是否同步输出到控制台。
+	Module Status Auto Switch: 是否根据情况自动切换模块状态。
+
+35. 为 PrivacySpy 添加配置：
+
+	Scan Disk Privacy: 扫描磁盘上的隐私。就是之前的内容。
+	Confirm Before Scanning: 扫盘前是否确认。
+	Find Other Privacy: 寻找其他隐私。（新增，比较杂）
+	
+36. 为 WindowTags 添加配置：
+
+	Font Size: 文本字号。
+	
+37. 修改 Console 模块配置：
+
+	Disable QuickRun 改为 Disable Quick Run
+	
+	添加
+	Disable Insert Mode: 是否禁用插入模式。以前是默认开启的，导致插入前需要按一下 Insert 键，体验很不好。现在关闭该项即可。
+	Disable Mouse Input: 是否禁用鼠标输入。
+	
+38. 修复 WindowTags 部分懒加载信息不显示的问题。
+39. 为 Volume 添加配置：
+
+	Auto Mute：自动静音功能。
+		
+		` Off
+		` Once On Launch: 客户端启动时自动静音一次。
+		` Output Device Changed: 输出设备变化。
+		` Output Device Name Keyword When Changed: 输出设备变化时，名称关键词（包含或者不包含）。
+		
+	Auto Mute Output Device Name Keyword (Include): 自动静音输出设备名称关键词 (包含)
+	Auto Mute Output Device Name Keyword (Exclude): 自动静音输出设备名称关键词 (排除)
+	Auto Mute Notify: 自动静音通知模式。
+	
+		` Off
+		` Title
+		` Notify
+		` Chatter
+		` Actionbar
+		` WinToast
+		
+	Temp HUD Animation Duration (ms): 临时HUD动画时长 (毫秒)
+		
+40: 修改 Mute 模块配置：
+
+	Restore Volume 重命名为 Amount Mode Restore Volume
+	
+	添加配置：
+	
+	Mode: 模式。
+	
+		` Status: 静音状态
+		` Amount: 直接设置音量为 0
+		` Both: 都设置
+		
+41. 为 AutoTotem 添加配置：
+
+	AutoMute Triggered：自动静音时是否触发。
+	
+42. 修复了 /cmd 带参数时无法正常运行的问题。
+43. 为 Typewriter 添加配置：
+
+	Clipboard Tweaks Module Text Processor：是否启用剪贴板功能模块的文字处理。仅会在初始化时处理一次。
+	Accelerate Space Typing: 瞬间输入空格类字符。
+	Display On Send: 发送时展示要发送的内容。
+	
+		` Off
+		` Notify
+		` Chatter
+		` Title
+		` Actionbar
+		` Fancy
+		` WinToast
+		
+	Display Chatter Color
+	Display Chatter Type
+	
+44. 将对 Typewriter 的两个快捷键改为实时检测（而不是检测释放），以便更快地相应操作。快捷键有  1 秒的冷却时间。
+45. 修复了 Background 的滤镜。之前那个太不明显了。
+46. 为 ClipboardTweaks 的 Punctuation Changes 选项添加一个：Random，从中英文标点中选择。
+47. 为 Actionbar 模块添加配置：
+
+	Module Status Auto Switch: 是否根据情况自动切换模块状态。
+	
+48. 重命名 Weather 模块为 WeatherInfo 天气信息。
+49. 添加模块：AutoTranslate，自动识别文本并翻译展示。
+50. 添加模块：Ambience。
+51. 添加雨声和雷声音效。
+52. 添加模块：AI Settings，将之前的 Chat Ask 的 API Key 等配置移动到这里。
+53. /speak /input /chat /formatjson /formatcomment /translate /translatecopy /translateto /translatetocopy /translateloop /translateloopcopy 命令现在如果不填内容参数，则从剪贴板里读取内容。
+54. 修改 Vape 风格的通知的英文文本为 has been Enabled/Disabled!
+55. 为 HideTaskbar 添加配置： 
+	Notify
+56. 删除 Shell 模块的配置：Title Font Size
+57. 为 TimeDisplay 模块
+
+添加配置：
+	New Day Notification
+	
+		` Off
+		` Notify
+		` Chatter
+		` Title
+		` WinToast
+		` Actionbar
+		
+	New Day Title Color
+	New Day Title Font Size
+	
+修改部分半小时报时逻辑。
+
+为 Half Hour Notification 添加： Actionbar
+
+58. 修改字符串屏蔽词替换的星号数量为字符数量而不是字节数量。添加在线屏蔽词检测（虽然十分的低级），但是没有投入使用
+59. 修复了 GUI 部分动画不透明度没渐变的问题。
+60. 修复了 OpacityChanger 直接对客户端窗口进行透明度修改后被客户端 GUI 配置里的 Opacity (0~1) 调回去的问题。现在会直接同步。
+61. 为 Shell 添加配置：
+
+	Using Environment Variables：是否使用环境变量。你需要用百分号包裹环境变量使用。直接的文本替换，而且比内置变量优先级低。例如：%appdata%。大小写不敏感。
+	
+62. 为模块配置的上下未显示部分打上了箭头标记。
+63. 修改模块配置的布尔框的样式为滑块。
+64. 为 UACBypass 添加安全检查，以免一些麻烦的注册表项没有被删除导致系统出问题。
+
+	Safe Check
+	
+65. 为部分 Volume 模块的音量调节 HUD 添加动画。
+66. 修复用快捷键或指令触发恶意模块时，确认界面不直接显示出来的问题。
+67. 为 OpacityChanger 添加配置：
+
+	Temp HUD Animation Duration (ms): 临时HUD动画时长 (毫秒)
+	
+68. 新增颜色：Pink, Purple
+69. 新增模块：Tcp Monitor
+
+	Check Cooldown (ms): 检查冷却 (毫秒)
+	Filter Processes: 是否筛选进程
+	Process Name Whitelist (Empty For Any): 进程名白名单 (用空指代任何)
+	Process Id Whitelist (Zero For Any): 进程ID白名单 (用0指代任何)
+	Process Name Blacklist (Empty For Disabled): 进程名黑名单 (用空指代禁用)
+	Process Id Blacklist (Zero For Disabled): 进程ID黑名单 (用0指代禁用)
+	
+	Notify Mode: 通知模式
+	
+		` Notify
+		` Chatter
+		` Actionbar
+		
+	Chatter Color (New Connection): 弹幕颜色 (新连接)
+	Chatter Color (Closed Connection): 弹幕颜色 (关闭的连接)
+	Chatter Type: 弹幕类型
+	
+		` Scroll
+		` Top
+		` Bottom
+		` Reverse
+		` Horizontal
+		` Vertical
+		` Random
+	
+	
+	Filter Ports: 过滤端口号
+	Ports Whitelist (e.g. 4-10,80): 端口白名单（例：4-10,80）
+	Ports Blacklist (e.g. 4-10,80): 端口黑名单（例：4-10,80）
+	
+	Port Type: 端口类型
+	
+		` Remote: 远程
+		` Local: 本地
+		
+	Exclude 127.0.0.1 & 0.0.0.0;排除 127.0.0.1 和 0.0.0.0
+	
+	Filter IPs: 过滤 IP
+	IP Type: IP 类型
+	
+		` Remote: 远程
+		` Local: 本地
+		
+	IP Whitelist (Sep With Semicolon): IP 白名单（用分号分隔多个）
+	IP Blacklist (Sep With Semicolon): IP 黑名单（用分号分隔多个）
+	
+	
+	Show IP Addresses: 是否显示两个IP地址。
+	Query External IP Position：是否顺便查询一下对方IP地址的地理位置。
+	
+70. 为 Actionbar 模块添加配置：
+
+	Text Animation: 文本动画。
+	Text Animation Duration (ms): 文本动画时长 (毫秒)。
+	Draw Prev Text During Animation: 动画期间是否绘制上一次的文本。
+	
+	删除 No Fade Animation
+	
+71. 为 IPHorror 添加配置：
+
+	Log Destination Info：日志记录目的地相关信息。
+	Method: 方式。
+	
+		` V1: 初代版本。固定的文字进行插值。
+		` AI Generate: 由人工智能生成。质量取决于模型。需要提前在 AI Settings 模块中设置密钥。
+		
+72. 为 IPAddress 添加配置：
+
+	AI Generated Description of IP Position：由人工智能生成的对IP地址位置的描述。需要提前在 AI Settings 模块中设置密钥。
 
 ------------------------------------------------
 v0.6c
@@ -523,29 +1184,29 @@ v0.5d
 	Keep Mode Cooldown (ms): 保持模式的冷却时间（毫秒）
 	Max Disconnection Count: 单次操作的最大断连数量。
 	
-	Filter Processes;过滤进程
+	Filter Processes: 过滤进程
 	Process Name (Empty For Any): 进程名，可用分号分隔，不填表示任意。
 	Process Id (Zero For Any)：进程ID，不填表示任意。
 	
-	Filter Ports;过滤端口号
-	Ports Whitelist (e.g. 4-10,80);端口白名单（例：4-10,80）
-	Ports Blacklist (e.g. 4-10,80);端口黑名单（例：4-10,80）
+	Filter Ports: 过滤端口号
+	Ports Whitelist (e.g. 4-10,80): 端口白名单（例：4-10,80）
+	Ports Blacklist (e.g. 4-10,80): 端口黑名单（例：4-10,80）
 	
-	Port Type;端口类型
-	
-		` Remote: 远程
-		` Local: 本地
-		
-	Exclude 127.0.0.1 & 0.0.0.0;排除 127.0.0.1 和 0.0.0.0
-	
-	Filter IPs;过滤 IP
-	IP Type;IP 类型
+	Port Type: 端口类型
 	
 		` Remote: 远程
 		` Local: 本地
 		
-	IP Whitelist (Sep With Semicolon);IP 白名单（用分号分隔多个）
-	IP Blacklist (Sep With Semicolon);IP 黑名单（用分号分隔多个）
+	Exclude 127.0.0.1 & 0.0.0.0: 排除 127.0.0.1 和 0.0.0.0
+	
+	Filter IPs: 过滤 IP
+	IP Type: IP 类型
+	
+		` Remote: 远程
+		` Local: 本地
+		
+	IP Whitelist (Sep With Semicolon): IP 白名单（用分号分隔多个）
+	IP Blacklist (Sep With Semicolon): IP 黑名单（用分号分隔多个）
 	
 	Notify: 通知哪些内容。
 		
@@ -632,33 +1293,33 @@ v0.5c
 		
 4. HUD 选项卡加入：
 
-	`FPS Font Size： 帧频率字号`
-	`FPS Color: 帧频率颜色`
-	`FPS Opacity (0~1): 帧频率不透明度 (0~1)`
-	`FPS X Rate: 帧频率X比例`
-	`FPS Y Rate: 帧频率Y比例`
+	FPS Font Size： 帧频率字号
+	FPS Color: 帧频率颜色
+	FPS Opacity (0~1): 帧频率不透明度 (0~1)
+	FPS X Rate: 帧频率X比例
+	FPS Y Rate: 帧频率Y比例
 	
-	`Client Watermark Display: 客户端水印显示`
-	`Client Watermark Style: 客户端水印风格`
-	`Client Watermark Main Color: 客户端水印主颜色`
-	`Client Watermark Font Size: 客户端水印字号`
-	`Client Watermark Case Style: 客户端水印大小写风格`
-	`Client Watermark X Rate: 客户端水印X比例`
-	`Client Watermark Y Rate: 客户端水印Y比例`
-	`Client Watermark Opacity Min (0~1): 客户端水印不透明度最小值 (0~1)`
-	`Client Watermark Opacity Max (0~1): 客户端水印不透明度最大值 (0~1)`
+	Client Watermark Display: 客户端水印显示
+	Client Watermark Style: 客户端水印风格
+	Client Watermark Main Color: 客户端水印主颜色
+	Client Watermark Font Size: 客户端水印字号
+	Client Watermark Case Style: 客户端水印大小写风格
+	Client Watermark X Rate: 客户端水印X比例
+	Client Watermark Y Rate: 客户端水印Y比例
+	Client Watermark Opacity Min (0~1): 客户端水印不透明度最小值 (0~1)
+	Client Watermark Opacity Max (0~1): 客户端水印不透明度最大值 (0~1)
 	
 	大幅度修改了模块列表HUD的背景显示，并添加自定义的轮廓线设定：
 	
-	`Arraylist Background：列表背景`
-	`Arraylist Background Color：列表背景颜色`
-	`Arraylist Background Color Darkness (0~1)：列表背景颜色暗度 (0~1)`
-	`Arraylist Background Outline Color：列表背景描边颜色`
-	`Arraylist Background Outline：列表背景描边`
-	`Arraylist Background Round Corners：列表背景圆角`
-	`Arraylist Background Opacity Min (0~1)：列表背景不透明度最小值 (0~1)`
-	`Arraylist Background Opacity Max (0~1)：列表背景不透明度最大值 (0~1)`
-	`Arraylist Background Opacity Period (ms)：列表背景不透明度周期 (毫秒)`
+	Arraylist Background：列表背景
+	Arraylist Background Color：列表背景颜色
+	Arraylist Background Color Darkness (0~1)：列表背景颜色暗度 (0~1)
+	Arraylist Background Outline Color：列表背景描边颜色
+	Arraylist Background Outline：列表背景描边
+	Arraylist Background Round Corners：列表背景圆角
+	Arraylist Background Opacity Min (0~1)：列表背景不透明度最小值 (0~1)
+	Arraylist Background Opacity Max (0~1)：列表背景不透明度最大值 (0~1)
+	Arraylist Background Opacity Period (ms)：列表背景不透明度周期 (毫秒)
 	
 	
 5. 修正了对非 ASCII 字符的检查，不止中文字符了。
@@ -792,7 +1453,7 @@ v0.5c
 
 	Support High DPI: 支持高 DPI。
 	
-21. 添加了一些命令，请在命令.txt中查看。
+21. 添加了一些命令，请在COMMANDS.TXT中查看。
 22. 为以下键码填写了名称：
 
 	手柄按键（VK_GAMEPAD_XXX）
@@ -869,7 +1530,7 @@ v0.5c
 		
 33. 修复 ProcessKill 只指定 PID 时不工作的问题。
 34. 修复管理员权限下的命令行窗口标题前缀乱码的问题。
-35. 添加各个单独方法的杀进程命令，详见 命令.txt
+35. 添加各个单独方法的杀进程命令，详见 COMMANDS.TXT
 36. 修复命令行展示窗口信息中的Z序段始终显示未知的问题。
 37. 为命令行添加了新风格：Kali Linux。快去试试吧
 38. 修复 WMI KillProcess 初始化失败的问题。
@@ -1102,7 +1763,7 @@ v0.5b
 	经测试，可以成功绕过 Windows UIPI 限制。
 	客户端在具有系统权限时，不会也无需触发这个绕过。
 	
-21. 为命令行添加了很多命令，添加代词系统，具体请见命令.txt
+21. 为命令行添加了很多命令，添加代词系统，具体请见COMMANDS.TXT
 22. 为 Keystrokes2 添加配置：
 
 	Hide Mouse Buttons：隐藏鼠标按键。
@@ -1349,7 +2010,7 @@ v0.5a
 36. Vape 模块的颜色预设现在全都支持了。
 37. 修复 RegOpenKeyEx 报错误0的问题。
 38. 将 HUD 选项中的 Enabled 重命名为 HUD Enabled，从而修复了HUD配置界面中错位的问题。
-39. 添加若干命令，详情请见命令.txt
+39. 添加若干命令，详情请见COMMANDS.TXT
 40. 为 Hidden 添加配置：
 
 	Disable Tray Tip: 禁用启用该模块的托盘提示，而不是禁用所有托盘提示。
@@ -1381,7 +2042,6 @@ v0.5a
 	Edge Overlay Mode: 对于 Edge 浏览器如果无法注入，则使用覆盖层窗口模式进行遮挡。
 	
 46. 将 UpdateProcessList, GetWindowTitle, GetWindowClassName 等函数改为 Unicode 宽字符串版本 再转为 UTF-8，可以修掉很多潜在的bug.
-
 
 ------------------------------------------------
 v0.4d
