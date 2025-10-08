@@ -1,11 +1,10 @@
-## Jackal Client
-## Update History
+Jackal Client
+Update History
 
 by: @Wormwaker
 
 Bilibili: https://space.bilibili.com/3494361276877525
 Github: https://github.com/noexcept2005/JackalClient (开源了一点点)
-
 
 CopyRight(C) 2025 - Wormwake Tech
 All Rights Reserved
@@ -17,6 +16,13 @@ v0.7a
 1. 为 GUI 添加配置：
 
 	Custom Font Path: 自定义字体路径。
+	
+	Custom Image Moving Speed: 自定义图片运动速度
+	Custom Image Clip: 自定义图片裁剪
+	Custom Image Clip X Start Rate: 自定义图片裁剪横坐标起始比例
+	Custom Image Clip X End Rate: 自定义图片裁剪横坐标末尾比例
+	Custom Image Clip Y Start Rate: 自定义图片裁剪纵坐标起始比例
+	Custom Image Clip Y End Rate: 自定义图片裁剪纵坐标末尾比例
 	
 	GUI Style (Restart to Apply): GUI 风格 (重启客户端以应用)
 	
@@ -35,6 +41,9 @@ v0.7a
 	Tab Shadows Thickness: 栏目阴影宽度
 	Tab Shadows Opacity (0~1): 栏目阴影不透明度 (0~1)
 	
+	Module Option Key Color: 模块配置键的文本颜色。
+	Module Option Boolean Box Color: 模块配置布尔开关颜色
+	
 2. 为 File Manager 添加配置：
 
 	Enable Night Module： 自动启用夜间模块。
@@ -44,13 +53,24 @@ v0.7a
 5. 添加新模块：ConsoleESP（控制台透视）
 6. 加入命令：
 
+	/profile checkonline
+	/profile upload
+	/profile download
+	/profile useonline
 	/bili comment
 	/bili dynamic
+	/bili parse
 	/hudregistry
 	/privatewindow
 	/bilisuggest
 	/danmakubuffer
 	/notifydict
+	/textdatabase
+	/pastebin
+	/textures
+	/islandtip
+	/irc
+	/search
 	
 7. 为 LiveStream 添加配置：
 
@@ -134,6 +154,9 @@ v0.7a
 	Background Shadow Color: 背景阴影颜色
 	Background Shadow Thickness:背景阴影厚度
 	
+	Give Way to Mouse: 是否给鼠标让位子
+	Give Way to Mouse Distance: 最大让位距离。
+	
 10. B站评论区显示将会完整显示，在评论添加用户UID显示。
 11. 修复 WindowTags 的 FontSize 字号选项无效的问题。
 12. 添加模块： AudioVisualizer，音频可视化。
@@ -211,7 +234,62 @@ v0.7a
 	
 28. 修复 /decrypt 在琵琶行解密中不去除多余标点和空格的问题。
 29. 修复 Profiles 选项卡下无效配置渲染留空的问题。
-30. 添加模块：Island，简单的灵动岛效果。
+30. 添加模块：Island，简单的灵动岛效果。在 Audio Visualizer 启用时会随音频旋律震动。
+
+	Font Size: 字号
+	Width Addition：宽度额外添加值
+	Height Addition: 高度额外添加值
+	Easing Speed (0~1)	：缓动动画速率
+	Show Brand：显示客户端名称
+	Show User: 显示用户名
+	Local User: 使用本地账户名称而不是IRC用户名
+	Show FPS: 显示帧率
+	Show Time: 显示时间
+	Show Volume: 显示音量
+	Show Web: 显示联网状态
+	Show Game: 显示运行的游戏
+	Show Other: 显示其他信息
+	Outline Thickness：轮廓线宽度
+	Outline Darkness (0~1)：轮廓线黑暗程度
+	Round Corners：是否圆角
+	Roundness：圆角圆滑程度
+	Background：是否绘制背景
+	Background Darkness (0~1)：背景黑暗程度
+	Background Opacity (0~1)：背景不透明度
+	Shadow: 阴影
+	Shadow Thickness：阴影宽度
+	Use Normal Icon：使用普通的符号图标
+	Line Height Scale：行高度比例
+	Icon Opacity (0~1)：图片图标不透明度
+	Clip Strictly：将里面的内容严格裁剪在灵动岛区域内
+	Outline Color：轮廓颜色
+	Background Color: 背景颜色
+	Shadow Color：阴影颜色
+	Idle Text Color: 闲置时文本颜色
+	Notify Success Text Color: 通知成功文本颜色
+	Notify Error Text Color: 通知错误文本颜色
+	Notify Info Text Color: 通知信息文本颜色
+	Notify Warning Text Color: 通知警告文本颜色
+	Gradient Color: 是否启用渐变色
+	Fade Color: 是否启用淡入淡出颜色
+	Fade Duration (ms): 淡入淡出时长（毫秒）
+	Lyrics Animation Duration (ms): 歌词动画时长 (毫秒)
+	Give Way to Mouse: 给鼠标让道。
+	Give Way to Mouse Intensity: 给鼠标让道的强度。自己体会。
+	Background Image: 背景图片
+	Background Image Scale: 背景图片缩放
+	Background Image Path: 背景图片路径
+	Background Image Opacity (0~1): 背景图片不透明度 (0~1)
+	Background Image Moving Speed: 背景图片移动速度
+	Vibration Amplitude: 震动幅度
+	Vibration Frequency: 震动频率
+	Hide When Idle: 空闲时隐藏
+	Sync Notify Status: 同步通知状态
+	Sync Progress Status: 同步进度状态
+	Sync Title Status: 同步标题状态
+	Sync Actionbar Status: 同步行为栏状态
+	Y Rate: 纵坐标比例
+
 31. 为 AI Settings 添加配置：
 
 	AI Type: 添加了 Deepseek。并设置为默认项。
@@ -220,6 +298,49 @@ v0.7a
 	AI Temperature: 默认0.3   [0-1]
 	AI Top P: 默认0.8		[0-1]
 	
+32. 添加模块：IRC，基于在线文本数据库的在线聊天系统。
+
+	Message Fetch Interval (ms): 消息拉取延迟（毫秒）
+	Message Fetch Timeout (s)：消息拉取超时时间（秒）
+	Message Send Timeout (s)：消息发送超时时间（秒）
+	Old Messages Threshold (s)：将多少秒前的消息视为旧消息
+	Ignore Old Messages：接收时忽略旧消息
+	Cancel Sending When As Guest：如果检测到当前为访客身份，则取消发送消息
+	Cancel Repeated Message: 取消发送和上一句重复的消息
+	Auto Change Name When Name Missing：名称丢失时自动改为之前配置好的名称
+	Message Notify Type：消息通知类型。
+	Console Output：是否在控制台输出消息。
+	Fast Send With # Prefix Command：使用#开头的命令快捷发送消息。例如#hello!
+	Taboo Filter: 基于AI的敏感词屏蔽。
+	Text Database Update Method: 更新文本数据库的方法。
+	Message Length Limit Via GET: 使用GET方式发请求时，消息长度上限。如果超过这个值就不能发送。GET请求不能太长否则会被截断造成无法发送消息。
+	Debug Output：调试输出。
+	Speak Message: 把消息念出来。 
+	
+	
+33. 为 Shell 添加配置：
+
+	Allow Terminate Shell Thread：只有这个选项启用后，才能直接关闭命令行（杀线程）。杀线程是高危操作，堆栈不会被回收，程序会有问题。例如不能再次打开命令行（除非重新打开客户端）
+	
+34. 修改了部分 Arraylist 的默认配置值。
+35. 优化 Volume HUD 显示逻辑。提高其帧率。
+36. 为 BetterLyrics 的 Display Mode 显示模式添加一个 Island 灵动岛上显示。带动画。没有歌词时会采用歌名。
+37. 为 BetterLyrics 的 Exclude Non-lyrics Content 排除非歌词内容添加对特定前缀的检查（例如“作曲：”）
+38. 为部分 /bili 关于视频的命令添加了对短链的解析。并且全部支持AV号，BV号，长链接短链接。
+39. 为 Target Hud 添加配置：
+
+	Background Image: 背景图片
+	Background Image Path: 背景图片路径
+	Background Image Opacity (0~1): 背景图片不透明度 (0~1)
+	Background Image Moving Speed: 背景图片移动速度
+	
+40. 为 Target Hud 添加了裁剪，以免文本超出范围。
+41. 修改了布尔框的绘制。
+42. 修复了“重置”按钮的绘制。
+43. 为 Vape 添加配置：
+
+	Give Way to Mouse：给鼠标让道。
+44. 完善了其他顶部标签页的左下角按键提示。
 
 ------------------------------------------------
 v0.6d
