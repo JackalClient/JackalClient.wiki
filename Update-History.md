@@ -10,8 +10,155 @@ CopyRight(C) 2025 - Wormwake Tech
 All Rights Reserved
 
 ------------------------------------------------
+v0.7b
+2025/10/18
+
+1. 添加命令：
+
+	/generate
+	/mcprofile
+	/bili components
+	/bili live audience
+	/string2
+	/copystr
+	/chathistory
+	/chatstream
+	/chat0
+	/chatstream0
+	/multiline
+	/aitool
+	/agent
+
+2. 为 Mouse ESP 添加配置：
+
+	Visibility Check：可见性检查，鼠标隐藏时不会显示。
+	
+3. 为 Better Lyrics 添加配置：
+
+	Custom Language：自定义语言类型（取代之前的Language Type）
+	Language Type 被改成 Language，类型是 COMBOBOX，可以选择 Custom
+	
+		auto 被改成 Infer From Music Name: 根据歌名推断
+		添加选项：AI Decide: 根据前几句歌词用不同语言进行尝试，然后用人工智能决定最合适的语言。
+		
+	AI Decide Language Choices (Sep With Semicolon): 人工智能决定语言选择 (用分号分隔)
+	
+4. 添加模块：System Proxy，系统因特网代理设置
+
+	Proxy Server: 代理服务器地址（包括端口）。
+	Proxy Override: 代理绕过列表。
+	Options Sync Cooldown (ms)：选项同步冷却（毫秒）。同步指模块配置会和系统的同步。
+	Notify: 是否通知。
+	
+5. /config 命令现在支持操作除了模块配置的其他配置了，像GUI/HUD之类。例如：/config list hud
+6. 修复了模块配置中的 Ctrl + T 高级输入框不能修改除了字符串其他类型的数据的问题。
+7. 修复了IRC用户名在发消息前不更新的问题。
+8. 修复了 WindowTags 标签进程名纵坐标靠上的问题。
+9. 修复了 WindowTags 显示父进程名时的严重卡顿问题。
+10. 为 AI Settings 添加配置：
+
+	Command /chat Mode Without Arguments: /chat 命令在没有参数时的模式
+	
+		` Input Box: 弹出一个输入框让你输入要问的内容。支持多行文本。（默认）
+		` Clipboard: 从剪贴板读取你的问题。
+		
+	Command /chat Show Session: /chat 命令显示会话名
+	Command /chat Force Stream：强制/chat命令使用流式模式。流式模式是分块式发送，无需内容全部生成完毕再输出，这样更快。
+	
+11. 添加模块：Agent，人工智能代理。让AI帮你做一些事情。AI被允许使用命令操作你的电脑。你需要自己承担风险。你需要使用 /agent 命令运行它。
+
+	Current Instruction: 当前指令。用于控制任务流程。修改它以调控任务状态。
+	
+		` Run: 保持运行。
+		` Pause: 暂停。
+		` Stop: 停止。（和关闭Agent模块等效）
+		
+	Pause Task Hotkey：暂停任务快捷键。按下就能把上面的指令改为 Pause
+	
+	
+	Max Allowed Asks: 最大允许对话次数
+	Max Allowed File Operations：最大允许的文件操作次数
+	Max Allowed Commands: 最大允许执行的命令次数
+	Max Allowed Repeated Commands: 最大允许执行的重复命令次数
+	
+	Command Confirmation: 运行命令前的确认方式。
+	
+		` MessageBox: 始终弹出对话框让用户确认。
+		` AI Basic Check: 先让另一个会话的AI检查，如果有风险则弹出对话框让用户确认，如果无风险则执行。
+		` Always Allow: 始终允许。
+		` Console: 在控制台用输入确认。
+		
+	File Confirmation: 文件操作前的确认方式。选项同上。
+	MessageBox Confirm Timeout Enabled：对话框确认是否启用超时自动操作。
+	MessageBox Confirm Timeout (ms)：对话框确认超时自动操作的超时时间（毫秒）。
+	MessageBox Confirm Timeout Operation：对话框确认超时自动的操作。
+	
+		` Accept: 接受。
+		` Decline: 拒绝。
+		` Cancel: 取消整个代理任务。
+		
+	Output Real Ask: 是否输出你每次对AI的真实输入。
+	Correct JSON Format: 使用另一个AI纠正每次的JSON格式。
+	
+12. 修复 Mouse Teleport 忽视屏幕全局缩放的问题。
+13. 为 File Manager 添加配置：
+	
+	File Attributes Update Cooldown (ms)：文件属性刷新冷却（毫秒）
+	Directory Status Update Cooldown (ms)：目录状态刷新冷却（毫秒）
+	Check Directory Is Empty：检查目录是否为空（空目录的图标不一样）
+	
+	Async File Enum: 异步文件枚举，性能优化
+	File Enum Min Cooldown (ms): 文件枚举最小冷却 (毫秒)
+	File Enum Max Cooldown (ms): 文件枚举最大冷却 (毫秒)
+	Slow File Enum Item Size Threshold: 减慢枚举文件的项目文件阈值
+	Stop File Enum Item Size Threshold: 停止枚举文件的项目数量阈值
+	
+	枚举文件的冷却将会在两者之间，根据当前项目数量动态调整。
+	
+	Menu Background Color 1: 菜单背景颜色 1
+	Menu Background Color 2: 菜单背景颜色 2
+	Menu Background Darkness (0~1): 菜单背景黑暗程度 (0~1)
+	Menu Outline Color: 菜单轮廓颜色
+	Menu Shadow: 菜单阴影
+	Menu Shadow Thickness: 菜单阴影厚度
+	Menu Shadow Color: 菜单阴影颜色
+	Menu Font Size: 菜单字号
+	Menu Font Size: 菜单字号
+	Menu Line Gap: 菜单行距
+	Menu Easing Speed (0~1): 菜单缓动速率 (0~1)
+	Menu Animation Duration (ms): 菜单动画时长（毫秒）
+	Menu Mask Alpha (0~1): 菜单遮罩不透明度 (0~1)
+	Menu Basic Alpha (0~1): 菜单基础不透明度 (0~1)
+	
+	
+14. 修复 File Manager 因为函数 IsDirEmpty 和 GetFileAttributes 变得极为卡顿的重大问题。现引入缓存机制。
+15. 修复 File Manager 因为权限不足而无法获取部分文件的大小的问题。
+16. 移除 Better Lyrics 中的 Delete Cache。
+17. 为 GUI 选项添加配置：
+
+	Font Import Size：字体的导入大小。这个值调大会使文本更加清晰，但是会显著增大占用的内存。重启客户端生效。
+	
+18. 为 WeatherInfo 添加配置：
+
+	Use Custom QWeather ApiHost: 使用自定义和风天气Api主机。如果关闭，则会使用作者自己的。
+	Custom QWeather ApiHost: 自定义和风天气Api主机
+	
+	注意：由于旧接口将于 2026/1/1 失效，这里使用了新版接口，所以需要 ApiHost 这个东西。
+	
+19. 为 IPAddress 添加配置：
+
+	IP Location Query Source: IP位置查询源
+	
+		` Vore.top (默认)
+		` PearAPI
+		` IQIYI: 之前一直用的，现在炸了。
+		
+20. 修复了 /config set 命令实际无效的问题。
+21. 修复了 IPAddress, IPHorror, WeatherInfo 崩溃的问题。
+
+------------------------------------------------
 v0.7a
-2025/10/1
+2025/10/8
 
 1. 为 GUI 添加配置：
 
