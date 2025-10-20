@@ -11,7 +11,7 @@ All Rights Reserved
 
 ------------------------------------------------
 v0.7b
-2025/10/18
+2025/10/9
 
 1. 添加命令：
 
@@ -28,6 +28,11 @@ v0.7b
 	/multiline
 	/aitool
 	/agent
+	/jackaloutput
+	/msgboxtip
+	/msgbox
+	/biliuid
+	/ncm
 
 2. 为 Mouse ESP 添加配置：
 
@@ -42,6 +47,34 @@ v0.7b
 		添加选项：AI Decide: 根据前几句歌词用不同语言进行尝试，然后用人工智能决定最合适的语言。
 		
 	AI Decide Language Choices (Sep With Semicolon): 人工智能决定语言选择 (用分号分隔)
+	
+	
+	Music Player Preset: 音乐播放器预设。
+	
+		` Netease Music: 网易云音乐
+		` Kugou Music: 酷狗音乐
+		` QQ Music: QQ 音乐
+		
+	Translation: 自动翻译，会有延时，所以不建议开
+	
+		` Off
+		` Chinese
+		` English
+		` Japanese
+		
+	MessageBox Duration Coefficient: 对话框时长系数
+	MessageBox Set As Tool Window: 将对话框设为工具窗口。工具窗口是不会有任务栏图标的。
+	
+	MessageBox Mode: 对话框模式。
+	
+		` Foreground: 会抢夺焦点，但是肯定会置顶。
+		` Background: 不会抢夺焦点，但是对话框仅在客户端有焦点时才能置顶，不然就不会置顶（目前没有办法兼顾置顶和不抢夺焦点）
+	
+	Notify Music Change: 通知音乐变化
+	Kugou Use Taskbar Lyrics: 酷狗使用任务栏歌词
+	
+	Lyrics Auto Correct: 歌词自动纠正（实验性功能）
+	Lyrics Correction Min Similarity (0~1): 歌词纠正最小相似度 (0~1)
 	
 4. 添加模块：System Proxy，系统因特网代理设置
 
@@ -99,6 +132,7 @@ v0.7b
 		
 	Output Real Ask: 是否输出你每次对AI的真实输入。
 	Correct JSON Format: 使用另一个AI纠正每次的JSON格式。
+	Allow Tool Preparation Missing: 允许工具缺少准备
 	
 12. 修复 Mouse Teleport 忽视屏幕全局缩放的问题。
 13. 为 File Manager 添加配置：
@@ -106,6 +140,8 @@ v0.7b
 	File Attributes Update Cooldown (ms)：文件属性刷新冷却（毫秒）
 	Directory Status Update Cooldown (ms)：目录状态刷新冷却（毫秒）
 	Check Directory Is Empty：检查目录是否为空（空目录的图标不一样）
+	
+	UAC Bypass Method: UAC 绕过方法。
 	
 	Async File Enum: 异步文件枚举，性能优化
 	File Enum Min Cooldown (ms): 文件枚举最小冷却 (毫秒)
@@ -155,6 +191,70 @@ v0.7b
 		
 20. 修复了 /config set 命令实际无效的问题。
 21. 修复了 IPAddress, IPHorror, WeatherInfo 崩溃的问题。
+22. 将 IPHorror 模块中的Method改为：
+
+	` V1: 普通的数据组装（现已添加多种说法，增加了随机性）
+	` AI Normal: 风趣的AI风格
+	` AI Mesugaki: 杂鱼~
+	` AI Catgirl: 主人~
+	
+23. 禁用了 jitter_focus 着色器。（会导致绘制时崩溃）
+24. 修复了驱动模块无法启动的问题。
+25. 为驱动 Kernel1.sys 重新签名。
+26. 修改了 Keystrokes, Keystrokes2 等的几个配置项的默认值。
+27. 为 Spotlight 模块添加配置：
+
+	Mask Alpha (0~1): 遮罩不透明度 (0~1)
+	Circle Alpha (0~1): 圆圈不透明度 (0~1)
+	Mask Color: 遮罩颜色
+	Circle Color: 圆圈颜色
+	
+	Animation Duration (ms): 动画时长（毫秒）
+	Circle Radius: 圆圈半径
+	
+28. 修改 Fancy Text 的配置：
+
+	Cut Chinese Words 改为 Cut Words
+	
+29. 为 Fancy Text 的 Mixed 模式 添加 灵动岛 和 MessageBox 的样式。
+30. 为 HUD 的 Notify Style 添加 Fancy, MessageBox 项。
+31. 为 Better Lyrics 的 Display Mode 添加 MessageBox 项。
+32. 将 Config 中的 WinToast Overrides Notify When Hidden 删除，改为 HUD 中的 Override Notify When Hidden
+33. 为 HUD 选项添加配置：
+
+	Notify MessageBox Duration Coefficient：通知对话框时长系数，也就是对话框通知的时长是原来通知时长乘以多少。
+
+34. 添加模块：Dialog Physics，对话框物理。给登记过的对话框施加物理效果。
+
+	Constant Mode: 恒定模式
+	
+		` Fall: 下落。
+		` Float: 飘浮。
+		` Bounce: 无重力，但碰到屏幕边缘会反弹。
+		
+	Dialog Bounce Damping: 对话框弹跳阻尼
+	Collision: 碰撞
+	Basic Friction: 基础摩擦力
+	Initial Velocity: 初始速率
+	Initial Min Velocity: 初始最小速率
+	Initial Max Velocity: 初始最大速率
+	Initial Random Degree: 初始是否使用随机速率
+	Initial Custom Degree: 初始自定义速率
+	Step: 步长
+	Gravity: 重力
+
+35. 改良 Fancy Text 的渲染，添加了三种新布局；阻止元素超出屏幕范围
+36. 为 Fancy Text 添加配置：
+
+	Random Rotation Start Coefficient: 随机角度起始系数
+	Random Rotation End Coefficient: 随机角度结束系数
+	Parallax Intensity: 视差强度
+	Fog Opacity (0~1): 雾不透明度 (0~1)
+	Fog Color: 雾颜色
+	
+37. 给 TesseractOCR 识别函数添加了自动扫描路径（在Program Files /Program Files (x86)中自动查找）
+38. 添加模块：NoDwm，通过修改注册表禁用DWM。 
+39. 将 Island 的 Use Normal Icon 改为 Show Icon
 
 ------------------------------------------------
 v0.7a
@@ -227,7 +327,7 @@ v0.7a
 	Chatter AI Response Chatter Type: 弹幕人工智能回应弹幕类型
 	Chatter AI Response Title Color: 弹幕人工智能回应标题颜色
 	Chatter AI Response Cooldown (ms): 弹幕人工智能回应冷却时间 (毫秒)
-	Chatter AI Response User Blacklist Enabled;弹幕人工智能回应用户黑名单是否启用
+	Chatter AI Response User Blacklist Enabled: 弹幕人工智能回应用户黑名单是否启用
 	Chatter AI Response User Blacklist (Sep With Semicolon):弹幕人工智能回应用户黑名单，用分号分隔。 
 	
 	Chatter AI Response Prompt: 弹幕人工智能回复提示词
@@ -940,7 +1040,7 @@ v0.6d
 		` Remote: 远程
 		` Local: 本地
 		
-	Exclude 127.0.0.1 & 0.0.0.0;排除 127.0.0.1 和 0.0.0.0
+	Exclude 127.0.0.1 & 0.0.0.0: 排除 127.0.0.1 和 0.0.0.0
 	
 	Filter IPs: 过滤 IP
 	IP Type: IP 类型
@@ -1664,19 +1764,19 @@ v0.5c
 	Online Sync Cooldown (ms): Online Sync Keep 模式联网同步冷却 （毫秒）。
 	Acceleration Speed：变速模式的速率，1.0为正常速度。
 	
-	Sync Method (Disabling Freeze);同步方式 (禁用冻结时)
+	Sync Method (Disabling Freeze): 同步方式 (禁用冻结时)
 		
 		` Off
 		` Memory: 内存中用变量保存
 		` Web: 联网时间。
 		
-	Sync Method (Disabling Set);同步方式 (禁用时间点模式时)
+	Sync Method (Disabling Set): 同步方式 (禁用时间点模式时)
 	
 		` Off
 		` Memory: 内存中用变量保存
 		` Web: 联网时间。
 		
-	Sync Method (Disabling Offset);同步方式 (当禁用偏移模式时)
+	Sync Method (Disabling Offset): 同步方式 (当禁用偏移模式时)
 	
 		` Off
 		` Config: 用配置还原回去。
@@ -2116,7 +2216,7 @@ v0.5a
 11. 把很多模块的 Process Name 改成支持多个进程名了。满足其中一个进程名即可符合条件。
 12. 在 GUI 选项里添加：
 
-	Module Text Color (Enabled)：启用的模块的文本的颜色。可以填写R;G;B或#开头的十六进制颜色码或者颜色预设名。
+	Module Text Color (Enabled)：启用的模块的文本的颜色。可以填写R: G: B或#开头的十六进制颜色码或者颜色预设名。
 	
 	Menu Enable Sound: 菜单打开时的音效。
 	Menu Disable Sound: 菜单关闭时的音效。
@@ -2514,7 +2614,7 @@ v0.4c
 	
 5. 在 GUI 选项卡添加：
 
-	Tab Theme Color: 标签默认的主题颜色（默认是灰色）。请用分号分隔RGB，写成R;G;B的形式（或者R;G;B;A）。你可以在输入的时候按下 Ctrl + G 直接在弹出的面板中选择一种颜色。
+	Tab Theme Color: 标签默认的主题颜色（默认是灰色）。请用分号分隔RGB，写成R: G: B的形式（或者R: G: B: A）。你可以在输入的时候按下 Ctrl + G 直接在弹出的面板中选择一种颜色。
 	
 	Module Text Color: 模块文本颜色
 	Module Text Color (Unavailable): 不可用的模块的文本颜色
@@ -2659,7 +2759,7 @@ v0.4c
 		` All: 所有磁盘。
 		` Custom: 自定义。
 		
-	Custom Missing Drives: 自定义的驱动器列表，你需要用分号分隔盘符字母。例如：C;D;E
+	Custom Missing Drives: 自定义的驱动器列表，你需要用分号分隔盘符字母。例如：C: D: E
 
 22. 为模块 Volume 添加配置：
 
@@ -2907,7 +3007,7 @@ v0.4b
 	Ctrl + T: 弹出一个输入框，可以方便地输入。
 	Ctrl + O: 选择一个文件取它的路径。
 	Ctrl + Shift + O: 选择一个目录取它的路径。
-	Ctrl + G: 选择一种颜色，返回"R;G;B"形式的字符串。
+	Ctrl + G: 选择一种颜色，返回"R: G: B"形式的字符串。
 	
 24. 为程序添加了图标资源，现在控制台都有图标了。
 25. 现在模块列表HUD支持靠左了。
@@ -2986,7 +3086,7 @@ v0.4a
 		` Wormwake
 		
 	Chatter Remote Execution Username Whitelist (Sep with Semicolon):
-		允许使用弹幕远程执行的用户名清单。例如：bishi;EPCDIY
+		允许使用弹幕远程执行的用户名清单。例如：bishi: EPCDIY
 		
 	Chatter Remote Execution Display: 是否显示远程执行弹幕。
 	Chatter Remote Execution Notify: 是否在远程执行弹幕执行命令的时候通知相关信息。
@@ -3084,7 +3184,7 @@ v0.4a
 	` IDCard Valid Year Max: 身份证号码年份最大值。
 	` Person Name Character Max Count: 人名最大字数。不能超过 10。最小字数是 2，不能改。
 	` Filter File Extensions: 是否过滤文件扩展名。
-	` Included File Extensions: 文件扩展名筛选器，只有这些扩展名的文件会被识别和统计。用逗号分隔，扩展名要带前面的点。例如：.txt;.doc;.ppt;.xls;.docx;.pptx;.xlsx;.wps;.zip;.rar;.7z;.gz;.c;.cpp;.java;.cs;.exe;.jpg;.png;.bmp
+	` Included File Extensions: 文件扩展名筛选器，只有这些扩展名的文件会被识别和统计。用逗号分隔，扩展名要带前面的点。例如：.txt: .doc: .ppt: .xls: .docx: .pptx: .xlsx: .wps: .zip: .rar: .7z: .gz: .c: .cpp: .java: .cs: .exe: .jpg: .png: .bmp
 
 32. 由于发现计算机具有账户密码错误最大次数，试多了会锁定，对 CrackPassword 破解密码模块做出更改：
 
@@ -3287,7 +3387,7 @@ v0.3b
 6. 为 Snap Tap 添加了自定义键对：
 
 	Custom Keys: 是否开启自定义键对。
-	Custom Key Pairs (e.g. Z&X;J&K): 自定义键对。各用分号分隔，对内用与间隔。可以填键名或键码。
+	Custom Key Pairs (e.g. Z&X: J&K): 自定义键对。各用分号分隔，对内用与间隔。可以填键名或键码。
 
 7. 现在如果客户端窗口不是前端窗口，滚轮将不会有反应。
 8. 为已启用的模块的背景颜色添加GUI选项：Enabled Module Color。颜色可选：
@@ -3349,7 +3449,7 @@ v0.3a
 	Arrow Keys
 	A, W, S, D Opposite Stop: 按下方向键的反向键后，前一个方向键释放。
 	Arrow Keys Opposite Stop: 按下方向键的反向键后，前一个方向键释放。
-	Additional Custom Keys (Code Sep with Semicolon): 额外的自定义按键。你需要把键值数字用分号隔开。例如：32;64
+	Additional Custom Keys (Code Sep with Semicolon): 额外的自定义按键。你需要把键值数字用分号隔开。例如：32: 64
 
 5. 为模块 Shader 添加配置：
 
@@ -3666,7 +3766,7 @@ Stop When Menu On: 打开菜单时是否中止。
 	Exclude Client Files: 排除客户端目录中的信息。
 	Exclude Recent: 排除“最近使用的项目”文件夹。
 	Exclude Prefetch: 排除系统Prefetch文件夹。
-	Ext Blacklist: 排除的文件扩展名。多个扩展名以分号分隔。例如.db;.tmp;.pf
+	Ext Blacklist: 排除的文件扩展名。多个扩展名以分号分隔。例如.db: .tmp: .pf
 	Cooldown: 读取文件变化的冷却时间（毫秒）。
 
 5. 修改了 AntiRickroll 模块。现在的配置项：
