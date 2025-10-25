@@ -10,8 +10,109 @@ CopyRight(C) 2025 - Wormwake Tech
 All Rights Reserved
 
 ------------------------------------------------
+v0.7c
+2025/10/22
+
+1. 为 GUI 选项添加配置：
+
+	Anti Aliasing: 抗锯齿。需要重启客户端生效
+	Font Reload Cooldown (ms): 字体重载冷却（毫秒），并修复频繁加载中文字体时导致的严重卡顿的问题
+	
+	Chat Box Font Size: 聊天框字号
+	Chat Box Opacity (0~1): 聊天框不透明度 (0~1)
+	Chat Box Font Name: 聊天框字体名称
+	Chat Box Y Rate: 聊天框纵坐标比例
+	Chat Box Animation: 聊天框动画
+	Chat Box Animation Duration (ms): 聊天框动画时长（毫秒）
+	Chat Box Animation FPS: 聊天框动画帧率
+	
+	Menu Cancel Focus In Minecraft: 我的世界中取消菜单焦点
+	Menu Auto Focus When Open: 打开菜单时自动获取焦点（默认开启）
+	
+	Window Display Mode: 窗口显示模式。
+	
+		` Undecorated: 无装饰
+		` Borderless: 无边框		
+		
+	Chinese Translation Buffer: 中文翻译使用缓冲区
+	Chinese Translation Cooldown (ms): 中文翻译冷却（毫秒）
+	
+2. 现在模块搜索可以匹配中文了。你如果要输入中文，你需要按下Ctrl+T弹出输入框中输入。
+3. 客户端启动时前五秒的托盘消息将会被吞掉。而不是报错。
+4. 修复中文错误码乱码的问题。
+5. 为 IRC 添加配置：
+
+	Async While Getting Username：异步获取用户名
+	Notify My Mentions: 通知对我的@
+	
+6. 为 Sound 添加配置：
+
+	Tray Tip Sound：是否启用托盘提示的音效。
+	
+7. 将 No Realtime Protect 模块更名为 No Defender
+8. 将 Crash Key 从 Combat 改到 Registry 下。
+9. 现在用 /irc send 命令（没有其他参数）或者输入 ## 就可以打开一个输入框输入了
+10. 添加命令：
+
+	/string3
+	/showir
+	/bili contribution
+	
+11. 试图修复 BetterLyrics AI 推断语言准确性问题。
+12. 添加注册表模块：NoHibernate, NoFastStartup, NoRemoteDesktop
+13. 为 Config 选项添加配置：
+	
+	Exception Filter Minidump Enabled: 异常过滤器是否启用迷你转储
+	Exception Filter Export Crash Log: 异常过滤器是否导出崩溃日志
+	Exception Filter Open Crash Log: 异常过滤器是否打开崩溃日志
+	
+	很明显，添加了更详细的崩溃信息。
+	
+	Backup Records Cache: 备份记录缓存，将会在记录时同时记录一个 Records_Backup.json 防止意外发生
+	
+14. 改良了移除 Markdown 格式的函数，包括修复无法移除标题标记/代码块处理失败的问题。
+15. 更好的 Minecraft 窗口检测。
+16. 修复在 Minecraft Java 版中启动GUI造成 Minecraft 崩溃的问题。
+
+	在此进行说明：
+	
+		如果在 Minecraft 有焦点时给客户端焦点， Minecraft 就会崩溃。你可以满足下面任意一项就可以避免崩溃：
+		
+		1. 将 GUI 选项中的 Menu Cancel Focus In Minecraft 开启。在游戏中按下菜单键，GUI 将不会获得焦点。
+		2. 将 GUI 选项中的 Change Focus Before Open GUI 保持为 FocusWindow（这也是默认值）。客户端在获取焦点前先给任务栏一个焦点，以避免崩溃。之前的版本中虽然有这一项，但是没有修好，仍会崩溃，现在以及修复。
+		
+17. 为 Background, Night, GUIBlur 添加了无焦点时隐藏的配置项。
+18. 改良了 Fancy Text 的 FTL_MARQUEE 布局的文字的属性。
+19. 修复 Hidden 模块中 Auto Hide Client When Close GUI 的无限间接递归导致栈溢出崩溃的问题。
+20. 修复 BiliSettings 在生成二维码时失败后未能关闭模块的问题。
+21. 为 PrivateWindow 添加配置：
+
+	WeChat New：新版电脑微信
+
+22. 修复打开 GUI 时被隐藏的控制台未被显示出来的问题。
+23. 修复 Island 灵动岛的 Hide When Idle 特性
+24. HUD 选项中的 Notify Right/Bottom Margin 被重命名为 Notify Horizontal/Vertical Margin
+
+25. 试图用缓冲区改善简繁转换带来的瞬间卡顿问题。
+26. 为 HUD 添加配置：
+
+	Notify MessageBox Random Position: 通知对话框随机位置
+	Notify MessageBox Set as Foreground: 通知对话框设为前台
+	
+27. 添加模块：Quick Command，快速命令。允许你按一个快捷键打开输入框输入命令后立即执行。
+
+	Async: 是否异步。
+	Single Instance: 只允许单个该模块的命令执行。
+	Input Method: 输入方法。
+	
+		` Input Box: 输入框
+		` Chat Box: 聊天框
+		
+	
+
+------------------------------------------------
 v0.7b
-2025/10/9
+2025/10/20
 
 1. 添加命令：
 
@@ -173,6 +274,8 @@ v0.7b
 17. 为 GUI 选项添加配置：
 
 	Font Import Size：字体的导入大小。这个值调大会使文本更加清晰，但是会显著增大占用的内存。重启客户端生效。
+	Module Option Help Font Size: 模块配置帮助文本字号
+	Module Option Editing Mask Alpha (0~1): 模块配置编辑时遮罩不透明度 (0~1)
 	
 18. 为 WeatherInfo 添加配置：
 
@@ -255,6 +358,13 @@ v0.7b
 37. 给 TesseractOCR 识别函数添加了自动扫描路径（在Program Files /Program Files (x86)中自动查找）
 38. 添加模块：NoDwm，通过修改注册表禁用DWM。 
 39. 将 Island 的 Use Normal Icon 改为 Show Icon
+40. 移除 Config 选项中的 Support High DPI 配置项。
+41. 修改模块配置帮助文本的次序。
+42. 移除没什么好处的 Block Module Options 和 Lock Module Options 配置项。
+43. 修改网络连通测试的网站默认值。
+44. 修改模块配置时现在会有一个遮罩效果。以及添加了一些模块配置的丝滑动画。
+45. 添加开发人员模块。
+46. 添加了更多的 Metasploit Logo。
 
 ------------------------------------------------
 v0.7a
