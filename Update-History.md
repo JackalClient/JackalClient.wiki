@@ -10,6 +10,768 @@ CopyRight(C) 2025 - Wormwake Tech
 All Rights Reserved
 
 ------------------------------------------------
+v0.8d
+2025/12/13
+
+1. 修复了 Music Overlay 在歌名与上一首相同时，封面不刷新的问题。（添加对艺人的判断）
+2. 为 Target HUD 添加配置：
+
+	HUD Shadow Opacity (0~1)：HUD 阴影不透明度 (0~1)
+	
+3. 为 Time Display 添加配置：
+
+	Background（删除原先的 Text Background）
+	Background Color
+	Background Round Corners
+	Background Roundness
+	Background Opacity (0~1)
+	Background Shadow
+	Background Shadow Color
+	Background Shadow Thickness
+	Background Shadow Opacity (0~1)
+	
+3. 添加命令：
+
+	/ncm elog
+	
+4. 为 LiveStream 添加配置：
+
+	HUD Online Audience Background Round Corners: HUD 在线观众背景开启圆角
+	HUD Online Audience Background Roundness: HUD 在线观众背景圆滑程度
+	HUD Online Audience Background Color: HUD 在线观众背景颜色
+	HUD Online Audience Background Shadow: HUD 在线观众背景开启阴影
+	HUD Online Audience Background Shadow Color: HUD 在线观众背景阴影颜色
+	HUD Online Audience Background Shadow Thickness: HUD 在线观众背景阴影厚度
+	HUD Online Audience Background Shadow Opacity (0~1): HUD 在线观众背景阴影不透明度 (0~1)
+	
+5. 为 Target HUD 添加配置：
+
+	HUD Roundness：HUD 圆滑程度
+	
+6. 使用 MCI 播放 mp3 时出错时，会输出文件路径了。
+
+------------------------------------------------
+v0.8c
+2025/12/6
+
+1. 为 GUI 添加配置：
+
+	NL User Icon: 【PRO】NL用户图标
+	NL Roundness Global Scale: 【PRO】NL圆角全局比例
+	NL Window Shadow: 【PRO】NL窗口阴影
+	NL Window Shadow Thickness: 【PRO】NL窗口阴影厚度
+	NL Window Shadow Opacity (0~1): 【PRO】NL窗口阴影不透明度 (0~1)
+	NL Window Shadow Color: 【PRO】NL 窗口阴影颜色
+	
+	Scroll Text Speed：滚动文本速度
+	
+2. 添加命令:
+
+	/forget
+	/progress
+	/bands
+	/getband
+	/setband【PRO】
+	/debugstr 
+	/ncm songraw
+	/ncm getid
+	/ncm clearcache
+	/ncm songdetails/songinfo
+	
+3. 为 Island 添加配置：
+
+	Idle Icon Type: 空闲图标类型
+	
+		` Off: 关闭
+		` Character: 用字符代替
+		` Normal: 使用贴图
+		
+	Icon Scale：图标缩放
+	Icon Color: 图标颜色
+	Diversify Notify Icons: 多样化通知图标（仅限灵动岛的通知同步）
+	
+4. 给 Island 灵动岛的图标添加了贴图图标。
+5. 把 Target HUD 的 Give Way to Mouse 改成坐标让位。
+6. 给 Keystrokes2 添加配置：
+
+	Key Display Order: 按键显示顺序。
+	Multi Row Mode: 多排模式
+	Multi Row Row Gap: 排间距
+	Multi Row Offset (-1~1): 排偏移(-1~1)
+	Multi Row Vertical Sort (PRO): 【PRO】排纵向排序（专业版）
+	Multi Row Fog Enabled: 多排是否启用迷雾
+	Multi Row Fog Intensity (0~1): 多排迷雾强度
+	
+7. 修复 /calc 命令把 rad() deg() 弄反的问题。
+8. 【PRO】增加了 Neverlose 模块上侧的间距，以防止模块卡片从圆角矩形超出去。
+9. /mcprofile 命令添加对黑卡玩家名称的基本检查。
+10. 增添了对基岩版 Minecraft 的检查。
+11. 为 Island 灵动岛的 Outline Color 轮廓线颜色添加 Transparent 透明选项。
+12. 修复 Island 灵动岛在关闭 Background Image 后重新打开后图片不能正常显示的问题。
+13. 修复 MinecraftUtils 的 Log Parser Utilities 尝试对基岩版启动解析的问题。
+14. 修复 Island 灵动岛的 Background Image Scale 选项。
+15. 修复注入命令中是否检查DLL路径逻辑写反的问题。
+16. 为 Better Lyrics 添加配置：
+
+	Basic Mode: 基本模式。
+	
+		` OCR: 光学识别，以前就是这种方式
+		` Hook Render: 注入并挂钩渲染，仅限网易云音乐
+		
+17. 新建 JDLyrics64.dll，用于注入获取网易云歌词
+18. 使 /listmodules 命令可以接收一个参数。
+19. 修复 /uninject 系列命令卸载DLL结果判断逻辑相反的问题。
+20. 【PRO】添加模块：SuperTopmost，动态设置客户端窗口为 UIAccess
+
+	Main Window: 对主窗口进行操作。
+	Console Window: 对客户端控制台窗口进行操作。
+	
+21. 【PRO】添加模块：BandSetter，动态设置窗口Z序段。
+
+	Target: 目标窗口。 
+	
+		` Foreground: 前端窗口。
+		` PointAt: 鼠标指向的窗口。
+		
+	Operation: 操作。
+	
+		` Auto: 如果窗口的 Z-Order Band 原来就为 ZBID_DESKTOP，就设置为 Z-Order Band 指定的值，否则设为 ZBID_DESKTOP。
+		` Set: 设置为 Z-Order Band 指定的值。
+		` Reset: 设为 ZBID_DESKTOP
+		
+	Sync Topmost Status：同步置顶状态。当设为 ZBID_DESKTOP 以外的值时，自动开启窗口置顶；否则自动关闭。
+	
+	Z-Order Band: 窗口Z序段。可以使用 /bands 命令查看所有的Z序段。
+	
+22. 为 Title 添加配置：
+
+	Mask Enabled: 启用遮罩
+	Mask Fade Speed (0~1): 遮罩淡入速率 (0~1)
+	Mask Alpha (0~1): 遮罩不透明度 (0~1)
+	
+23. 修复 BetterLyrics 在 Display Mode 为 Island 且启用 Exclude Non-lyrics Content 时在检查失败时显示空文本的问题。
+24. 修复 LiveStream 直播间弹幕利用命令绕过非法字符的问题。例如 /title %p
+25. 添加模块：Debug ESP，捕获并显示应用程序的调试信息，就跟 Debugview 一样。
+
+	Capture Win32: 捕获 Win32
+	Capture Global Win32 (Admin Required): 捕获全局 Win32（需要管理员）
+	
+	Display Mode：显示模式。
+	
+	Show Process Source: 显示进程来源
+	
+		` Off
+		` PID
+		` Process Name
+		` Both: 进程ID和名称都显示。
+		
+	Show Namespace Source: 显示命名空间来源。显示 Win32 还是 Global
+
+	Anti Spam: 反刷屏。
+	Chatter Type：弹幕模式。
+	
+26. 添加模块：Music Overlay，显示当前播放的音乐信息。目前只有网易云。需联网。
+
+	X Rate
+	Y Rate
+	Easing：是否开启缓动动画
+	Easing Speed (0~1)：动画速率
+	Hide When Menu On
+	Give Way to Mouse
+	
+	Cover Image Scale: 封面图片缩放
+	Cover Image Opacity (0~1)：封面图片不透明度（0~1）
+	Background：是否绘制背景。
+	Background Color：背景颜色
+	Background Opacity (0~1)：背景不透明度。
+	Background Round Corners：背景是否圆角。
+	Background Roundness：背景圆角值。
+	Background Shadow：背景是否阴影。
+	Background Shadow Thickness：背景阴影厚度。
+	Background Shadow Opacity (0~1)：背景阴影不透明度。
+	Background Shadow Color：背景阴影颜色。
+	
+	Text Font Size：文本字号
+	Text Color：文本颜色
+	
+	Progress Bar：进度条显示
+	Progress Bar Easing
+	Progress Bar Easing Speed (0~1)
+	Progress Bar Update Cooldown (ms)：进度条更新冷却（毫秒）
+	Progress Bar Height
+	Progress Bar Opacity (0~1)
+	Progress Bar Color
+	
+	Time Info：是否显示时间信息
+	Time Info Font Size：时间信息字号
+	Time Info Color：时间信息颜色
+	
+	Auto Clean Cache：切歌的时候是否自动定期清除缓存
+	
+27. 为 Bili Fans 添加配置项：
+
+	Fans Change Event：粉丝数变化事件。
+	
+		` Off
+		` Sound: 播放音效（之前就是这种）
+		` Command: 运行一条客户端命令。
+		
+	Custom Fans Increase Command：自定义涨粉命令
+	Custom Fans Decrease Command：自定义掉粉命令
+	
+28. /music 命令如果参数为目录，则随机选取目录中的一首mp3/wav播放。
+29. 为 Speaker 添加配置：
+
+	Voice: 音色
+	
+		` Default
+		` Auto：根据内容语言自动选择。
+		` Custom
+		
+	Custom Voice Name: 自定义音色名称
+	
+	Rate: 速率模式。
+	
+		` Default
+		` Auto：根据长度自动调节。
+		` Custom
+		
+	Custom Rate: 自定义速率。
+	Auto Rate Coefficient: 自动速率系数，这个值越大，自动速率整体越快。
+	
+	Pitch: 音高模式。
+	
+		` Default
+		` Auto：还没做好
+		` Custom
+		
+	Custom Pitch: 自定义音高。
+	
+30. 修复滚动文本函数，改成了连续滚动，且不会发生跳变现象。
+31. 为 HUD 添加配置：
+
+	Notify Texture Load：通知贴图加载（以前是默认开启的）
+	
+32. 添加模块：Audio Isolation，音频隔离，只让一个进程发出声音（不会影响系统总音量）。
+
+	Process Name (Empty For Any): 被高亮的进程名（多个可用分号分隔，不填表示任意）
+	Process Id (Zero For Any): 被高亮的进程ID（不填表示任意）
+	Set Highlight Process Volume: 是否设置高亮进程音量
+	Highlight Process Volume (%%): 高亮进程音量 (%%)
+	Other Process Volume (%%): 其他进程音量 (%%)
+	Fade Duration (ms): 淡入淡出时长（毫秒）
+	
+33. 实装了 HudEditor 的功能，打开后可以按住左Ctrl预览各 HUD 元素，默认按 Ctrl+鼠标中键 直接拖拽 HUD 元素。打开后，所有 Give Way to Mouse 选项将不生效。
+34. 修复了GUI选项的Close When No Focus启用时，左键托盘，ClickGUI打开又关闭的问题。
+35. 修复了泛光着色器因为过于频繁获取参数位置导致的时常未响应的问题。
+36. 为 Music 模块添加配置：
+
+	MCI Mp3 Volume：MCI Mp3 音量。将会影响 /music 或 /isomusic 命令对 mp3 文件播放的独立音量。 取值0 ~ 100
+	
+37. 新增模块：Mixer（进程音量可视化 HUD）
+	用于实时显示当前所有有音频会话的进程音量，每个进程占用一个音量条，支持方向、动画、颜色与拖拽定位。
+
+	Bar Direction：音量条方向。
+
+		` Right
+		` Up
+		` Left
+		` Down
+	
+	Bar Max Height：音量条最大长度。用于控制音量条在 100% 时的最大显示尺寸。
+
+	Bar Color：音量条颜色。支持所有命名颜色模式。
+
+	Bar Opacity (0~1)：音量条透明度。取值范围 0 ~ 1，值越小越透明。
+
+	Hide When Menu On：菜单打开时隐藏。开启后，当点击 GUI 菜单显示时自动隐藏 Mixer HUD。
+
+	Easing：缓动动画。
+
+		` On：启用缓动动画（推荐）
+		` Off：关闭缓动，数值立即变化
+	
+	Easing Speed (0~1)：缓动速度。数值越大，动画响应越快。
+
+	Text Font Size：文字字号。用于进程名称与音量百分比的显示。
+
+	Text Color：文字颜色。支持所有命名颜色模式。
+
+	Label Format：进程标签格式。
+
+		` PID：仅显示进程 PID
+		` Process Name：仅显示进程名
+		` Both：显示进程名 + PID
+	
+	Bar Thickness：音量条厚度。控制每个进程条目的视觉宽度。
+
+	Bar Gap：音量条间距。控制不同进程音量条之间的间隔。
+
+	Show Only Volume > 0：仅显示音量大于 0 的进程。开启后，仅显示当前音量不为 0 的进程（近似“正在发声”）。
+
+	Max Items：最大显示进程数量。用于限制 HUD 中最多显示的进程条数，防止界面拥挤。
+
+	Refresh Interval (ms)：音量刷新间隔（毫秒）。控制音频会话枚举频率，仅影响数据采样，不影响 UI 动画流畅度。
+
+	Base X Rate / Base Y Rate：HUD 基准位置比例。用于控制 Mixer HUD 在屏幕中的相对位置（支持拖拽）。
+
+	X Offset / Y Offset：HUD 像素偏移。在基准位置基础上的额外偏移量。
+	
+	HUD Mode: HUD 模式。
+	
+		` Always: 永远显示。
+		` Temp: 仅在有变化的时候临时显示。
+		
+	Temp HUD Duration (ms): 临时显示的时长（毫秒）。
+	Temp HUD Animation Duration (ms): 临时显示的淡入淡出动画时长（毫秒）。
+	
+38. 优化了灵动岛歌词动画效果启用时，显示歌词中的未加载字符时的加载速度。
+39. 灵动岛的通知显示和文本显示现在已支持内嵌图标。
+40. 将前端窗口的获取改为每帧缓存，而不是全部的实时调用
+41. 【PRO】修复 Neverlose 字符串编辑中的各BUG（例如Ctrl+T, Ctrl+O, Ctrl+G等）。
+42. 给 Arraylist 模块列表的额外信息加了限制长度，超出部分变成省略号。
+43. 修改 Audio Visualizer 在 Line Wave 模式下的绘制，改正了振幅的语义。
+44. 在 GUI 右下角添加 Hud Editor 的按钮。
+45. 新增几张图标贴图。
+46. 为档案界面添加新的按钮：打开原文件。添加 Neverlose 的档案各按钮的悬停文字
+47. 修复档案界面按下 Ctrl+D 取消输入后仍保存.json的问题
+
+------------------------------------------------
+v0.8b
+2025/12/5
+
+1. 修复 Hex Viewer 数字左对齐的问题。
+2. 修复 Quick Run 扫描 Program Files 始终找不到的问题。
+3. 添加了 Streamer 模块的更多的过滤项。
+4. 添加命令：
+
+	/lanzou
+	
+5. 为 Taskbar Icon 添加配置：
+
+	FORBID TASKBAR ICON：禁止任务栏图标，无论有没有启用模块。
+	
+6. 【PRO】添加后台版本更新检查。
+7. 修复 Imgui 风格的GUI的 ClickGUI Arrow Key Move Speed 忘记重命名的问题。
+8. 为 AntiInject 添加配置：
+
+	Exclude DLLs in Release：排除Release文件夹里的DLL
+	
+9. 为 GUI 添加配置：
+
+	NL Card Hover Fade Duration (ms): 【PRO】NL卡片悬停淡入时长（毫秒）
+	
+10. 更换了和添加了很多图标的样式。好看很多。添加灵动岛进度条的图标切换。
+11. 修复 /gui style 无参数的报错
+12. 【PRO】完善 Neverlose GUI 的各个标签页，动画
+13. 修复了原来的档案配置选择界面错位的问题
+
+------------------------------------------------
+v0.8a
+2025/11/19
+
+1. 为 GUI 选项添加配置：
+
+	Module Option Open Button: 打开模块配置可以使用按钮打开
+	Tab Expand Arrow: 每一列用箭头展开
+	Tab Icons: 每一列的图标
+	Tab Icon Color: 每一列的图标颜色
+	Module Keybind Display: 模块按键绑定显示
+	Module Keybind Color: 模块按键绑定颜色
+	Module Left Bar: 模块左侧矩形，以前默认是启用的
+	
+	ClickGUI Style (Restart to Apply) 添加 Neverlose (PRO)
+	
+	NL Module Option Max Items: 【PRO】NL模块配置最大项数
+	NL Tab Fade Duration (ms): 【PRO】NL栏目淡入时长（毫秒）
+	
+	ClickGUI Wheel Action: ClickGUI 滚轮行为
+	ClickGUI Wheel Move Speed: ClickGUI 滚轮移动速度
+	
+【因为意外，下面的v0.8a更新记录不完整，仅供参考】
+
+2. 为 Config 选项添加配置：
+
+	Mouse Wheel Detector: 鼠标滚轮检测器
+	
+		` Window: 使用 raylib 原生函数
+		` Raw Input: 原始输入（之前的方式）
+		
+	Top Level Windows Update Cooldown (ms): 顶层窗口更新冷却（毫秒）
+	Top Level Windows Update Async Mode: 顶层窗口更新异步模式
+		
+3. 【PRO】花了很久。。。添加 Neverlose GUI
+4.  【PRO】添加模块：Privacy Database 
+
+	Database Directory: 数据库路径
+	
+5. 【PRO】添加模块：B Hop
+
+	Trigger Key: 触发键
+	Jump Key: 跳跃键
+	Jump Custom Key: 自定义跳跃键
+	Basic Tap Cooldown (ms): 基本敲击冷却（毫秒）
+	Jump Custom Key Hold Interval (ms): 自定义跳跃键按住时间（毫秒）
+	Only In Game: 仅在游戏内
+	Repeat Times: 重复次数
+	Repeat Interval (ms): 重复间隙（毫秒）
+
+6. 添加模块：Streamer，打开这个模块后会自动隐藏一些隐私内容
+
+	Toggle LiveStream Module: 切换直播间模块
+	
+7. 将之前的 Minecraft 重命名为 MCDisplay
+8. 添加模块：MinecraftUtils，关于MC的合法功能
+
+	Auto Sprint (Forward): 自动疾跑 (前进)
+	Auto Sprint (Attack): 自动疾跑 (攻击)
+	
+	Input Method (Game): 输入法（游戏时）
+	Input Method (Chat): 输入法（聊天栏）
+	Log Parser Utilities: 日志解析功能
+	Log Parser Notify: 日志解析通知
+	Log Cache Max Lines: 日志缓存最大行数
+	Log Parser Update Cooldown (ms): 日志解析更新冷却（毫秒）
+	Log Game Chat Output Mode (PRO): 【PRO】日志游戏聊天输出模式
+	Log Game Chat Chatter Type: 【PRO】日志游戏聊天弹幕类型
+	Log Game Chat Chatter Color: 【PRO】日志游戏聊天弹幕颜色
+	Log Game Chat Speak Translator: 【PRO】日志游戏聊天讲述翻译
+	
+	Attack Key: 攻击键
+	Sprint Key: 疾跑键
+	Forward Key: 前进键
+
+9. 完善 GUI ，添加更多视觉，默认预设被改为 Vape，完善了 GUIStyler 的预设，添加预设：Future, Opai
+10. 修改了部分按键判定，使得响应更灵敏
+11. 删除了开头冗余的查找控制台窗口句柄，使得启动速度大大提升
+12. 为 Keystrokes2 添加配置：
+
+	Start Pos X Rate Min: 起始点横坐标比例最小值
+	Start Pos X Rate Max: 起始点横坐标比例最大值
+	Start Pos Y Rate Min: 起始点纵坐标比例最小值
+	Start Pos Y Rate Max: 起始点纵坐标比例最大值
+	
+13. 添加模块：Tracers，绘制从鼠标到顶层窗口的追踪线
+14. WindowESP 的顶层窗口更新现已和 Tracers 共用，更新冷却在 Config 设置
+15. 为 Screenshot 模块添加配置：
+
+	Save Image: 保存图片的位置。
+	
+		` Off
+		` Default: 之前的 output\Screenshot 文件夹
+		` Desktop: 桌面
+		` Custom
+		` Dialog: 始终在弹出的对话框中选择。
+		
+	Save Image Custom Path: 保存图片自定义路径
+	
+	Copy Image: 复制图片到剪贴板
+	
+		` Off
+		` All
+		` DIB
+		` DIBV5
+		
+	Extract Text (PRO): 【PRO】自动提取文本并复制。开启此项后，不要开启 Copy Image 复制到剪贴板。
+	
+		` Silent Copy: 静默复制。
+		` Console Output: 控制台输出。
+		
+	Extract Text Language (PRO): 【PRO】提取文本时使用的语言，和 TesseractOCR 中的语言类型的写法一致。
+	
+16. 为 Audio Visualizer 添加配置：
+
+	Bar Direction: 柱形图的方向。
+	
+		` Up
+		` Down
+		` Both: 竖直的双向。
+		
+17. 为 AI Settings 添加配置：
+
+	AI Type 添加 Local，可以选择本地安装的大模型
+	
+	Local Model: 本地模型
+	Local Port: 本地端口
+	Local Route: 本地路由
+	Local Route (Stream): 本地路由（流式）
+	
+18. 添加命令：
+
+	/ai
+	/mclog
+	/pdb
+	/irc block 【PRO】
+	/irc unblock 【PRO】
+	/multijackal
+	/multijackalinterrupt
+	
+19. 为 Background 的 Filter Type 添加：Shader Offline, Shader Online，支持离线或在线的着色器。
+20. 为 Background 添加配置：
+
+	Filter Shader Offline Path: 滤镜离线着色器路径
+	Filter Shader Online Name: 滤镜在线着色器名称
+	
+21. 移除 AudioVisualizer 的 Circle Spectrum 模式及其配置。
+22. 为 ClickGUI 添加右上角的关闭按钮，在摸不到键盘的情况下很有用。
+23. 为 LiveStream 添加配置：
+
+	Audience Level System Only Followers: 观众等级系统仅供粉丝
+	Wipe Audience Profile If Not Fans: 清除非粉丝观众档案
+	Audience Level Upgrade Congratulations: 观众等级升级恭喜
+	Audience Level Up Only When Host is Present: 观众等级系统仅在主播在场时工作
+	
+24. 完善某些命令在 hud 未开启时的警告。
+25. 添加关于界面的购买选项和激活码输入。
+26. 为 IRC 添加配置：
+
+	Blocked User Names (Sep With Semicolon) (PRO): 已屏蔽用户名称（用分号分隔）（专业版）
+	Underline Pro User Messages: 为专业版用户的消息添加下划线
+	Speak Max Length: 讲述消息时的最大长度。
+	
+27. 为 /calc 数学计算命令添加更多的支持函数：abs, sign, max, min, round, trunc, deg, rad, rand, randf, log, 
+ 以及常量 pi, e
+ 
+28. 为 IRC 添加了更多的维护类型
+29. 为 IRC 添加了自定义称号（也就是前缀），颜色也可以自定义
+30. 修复 IRC 的 Quick Send 快捷键无效的问题。
+31. 为 Better Lyrics 的 AI Decide 添加自动重新猜测语言类型。
+32. 完善 /quickrun ，先扫描 Program Files，如果无结果再扫描全盘。
+33. 为 Anti Spy 添加配置：
+
+	Anti Prefetch (PRO): 【PRO】反预取。开启后会自动删除指定的 Prefetch 文件（位于 C:\Windows\Prefetch，会暴露你最近的活动踪迹），开启后需要管理员。
+	Anti Prefetch Deletion Notify: 【PRO】反预取删除通知
+	Anti Prefetch Whitelist Processes Enabled: 【PRO】反预取启用进程白名单
+	Anti Prefetch Whitelist Processes (Sep With Semicolon): 【PRO】反预取进程白名单（用分号分隔）
+	Anti Prefetch Blacklist Processes Enabled: 【PRO】反预取启用进程黑名单
+	Anti Prefetch Blacklist Processes (Sep With Semicolon): 【PRO】反预取进程黑名单（用分号分隔）
+	
+34. 完善 /set 环境变量的输出。
+35. 为 Hex Viewer 添加了更多的类目自定义颜色。支持对 Unicode 字符的解析了。
+36. 完善客户端首次运行的提示文本。
+37. 修复启动时的一个重大崩溃 BUG。
+38. 修复 Keystrokes2 透明度选项失效的问题。
+
+------------------------------------------------
+v0.7d
+2025/11/7
+
+1. 添加命令：
+
+	/record
+	/ocr windowex
+	/clientreg
+	/exitsync
+	/bili live levelsystem 
+	/bili live leetchatter
+	/bili live go
+	/bili live link
+	/msgbox2
+	/bili dynamic likes
+	/bili dynamic unlikes
+	/bili live likeauds
+	
+2. 为 Better Lyrics 添加配置：
+
+	将 AI Decide Language Choices (Sep With Semicolon) 改名为 Language Candidates (Sep With Semicolon)
+	
+3. 现在 Arraylist 的 Global Position 为窗口模式时，将不会以任务栏为目标窗口。
+4. 为 Audio Visualizer 添加配置：
+
+	Menu On Alpha
+	Menu Off Alpha
+	Visualizer Mode: 可视化模式。
+	
+		` Bar Graph: 柱状图。
+		` Line Wave: 折线波。
+		` Circle Spectrum: 圆形频谱。
+		
+	Bar Easing Speed (0~1): 柱缓动速率。
+	Line Thickness
+	Line Amplitude: 线条振幅
+	Line Color
+	Line Opacity (0~1)
+	
+	Circle Radius: 圆半径
+	Circle Thickness: 圆线宽。
+	Circlr Scale: 圆缩放。
+	Circle Color
+	Circle Opacity (0~1)
+	
+5. 修复获取在线文本数据库函数的重大漏洞导致的 IRC 爆炸的问题。
+6. 添加模块： Lyrics Physics
+7. 添加模块：Target ESP
+8. 为 Force Topmost 添加配置：
+
+	Not While 
+	Screenshot：检测到截图软件时临时禁用。
+	
+现在客户端隐藏时将不会触发反复置顶防止客户端窗口再次出现。
+9. 现在打开选择文件的对话框时将会把客户端窗口放到最底。以免选择窗口出不来。
+10. 完善了托盘右键菜单。并将托盘菜单/命令执行等窗口消息响应改成异步。
+11. 为 HUD 选项添加配置：
+	
+	Notify Device Changes: 是否通知设备变化
+		` All: 所有
+		` Audio Device: 仅音频设备
+		` Off: 关闭
+		
+12. 改良了比较字符串函数的算法。		
+13. 为 Shader 模块添加配置：
+
+	Flow Text Theme Period (s)：流动文本主题切换周期（秒）
+	Flow Text Speed: 流动文本速率
+	Flow Text Scale: 流动文本缩放
+	Flow Text Noise Amount: 流动文本噪音数量
+	Flow Text Brightness: 流动文本亮度
+	Flow Text Depth: 流动文本深度
+	
+14. 为 Island 添加配置：
+
+	Lyrics Flow Color：歌词流动颜色
+	
+15. 为 Target HUD 添加配置：
+
+	Flow Color：流动颜色
+	HUD Background Opacity (0~1): HUD 背景不透明度 (0~1)
+	
+16. 为很多的模块的文本添加 "Flow" 流动文本颜色选项。你可以在 Shader 模块调主题周期。
+17. 为 GUI 选项添加配置：
+
+	Tab Theme Color Mode：栏目主题色模式
+	
+		` Single: 使用 Tab Theme Color 的单个颜色值
+		` Rainbow: 取代之前的 Rainbow GUI
+		` Flow
+		
+	移除之前的 Rainbow GUI 选项。
+	
+	Module Option Background Color: 模块配置背景颜色
+	Module Option Background Darkness (0~1): 模块配置背景黑暗程度 (0~1)
+	Module Option Background Opacity Min (0~1): 模块配置背景最小不透明度 (0~1)
+	Module Option Background Opacity Max (0~1): 模块配置背景最大不透明度 (0~1)
+	
+18. 为 Window Highlight 添加配置：
+
+	Color: 框的颜色。支持 Flow
+	
+19. 修复通知样式为 Old 时彩虹色矩形绘制错位的问题。
+20. 现在不允许 Console ESP 监视自己的控制台，防止客户端卡死。
+21. 修复灵动岛进度条太长的问题。
+22. 为 Title 添加配置：
+
+	Title Easing Speed (0~1): 标题缓动速率 (0~1)
+	Subtitle Easing Speed (0~1): 副标题缓动速率 (0~1)
+	Animation Type (Enter): 动画类型 (进入)
+	Animation Type (Exit): 动画类型 (离开)
+	Random Rotation: 随机旋转角
+	Random Rotation Max Value: 随机旋转角最大值
+	Animation Slide Fade: 滑动动画淡入淡出
+	Text Stroke: 文本描边
+	Blur Effect: 模糊效果
+	Blur Strength Max: 模糊力度最大值
+	Blur Samples Max: 模糊最大取样数
+	Shake Enabled: 启用抖动
+	Shake Amplitude: 抖动振幅
+	Shake Speed: 抖动速率
+	Force Previous Fade Out: 强制先前的淡出
+	
+23. 为 Time Display 添加配置：
+
+	Opacity (0~1): 不透明度
+	
+24. 补充部分汉化。
+25. 现在 Auto Title 每次调用 Title 将不会出现通知。
+26. 修复 Screenshot 模块的 GUIBlur 保留问题，以及屏幕贴图大小错误的问题。
+27. 为 Screenshot 模块添加配置：
+
+	HUD Font Size: HUD 字号
+	Preview Brightness (0~1): 预览亮度 (0~1)
+	
+28. 为 Screenshot 添加按 Shift 截方形图的功能。
+29. 为模块配置GUI添加了悬停配置项的高亮框。带有缓动动画。
+30. 修复 Auto Speak 模块在打开 Speak Actionbar 时误念 Title 的问题。
+31. 为 Bili Notifier 添加配置：
+
+	Show Reply Content: 显示回复具体内容。
+	
+32. 添加模块：Quake Warning，提供地震预警
+
+	Async
+	Connect Timeout (s): 连接超时事件（秒）
+	Check Cooldown (ms): 检查冷却时间（毫秒）
+	Clear Events When Disabled: 禁用时清空上一次的事件
+	Quake Query Source: 查询源
+	
+		` Auto: 自动根据你现在的位置进行选择。
+		` JMA: 日本
+		` Sichuan
+		` Fujian
+		` CENC
+		` CWA
+		
+	Warning Filter: 预警过滤器。
+	
+		` Global: 接收全球的预警。
+		` Domestic: 接收国内预警。
+		` Province: 接收同一省份的预警。
+		` City: 接收同一城市的预警。
+		
+	Min Warning Intensity: 最低警告烈度
+	Min Warning Magnitude: 最低警告震级
+	Max Warning Event Age (hour): 最大警告事件间隔 (小时)
+	AI Location Validation: 人工智能位置校验
+
+33. 移除 Island 配置：
+	Location Update Cooldown (ms)
+	
+34. 为 IP Address 模块添加配置：
+
+	Location Cache Update Cooldown (ms)：位置缓存更新冷却（毫秒）
+	客户端更新位置缓存时，将会从这里读取，无论 IP Address 模块是否开启。
+
+35. 为读取 PPLControl.exe 的输出的函数添加了1秒的超时时间，防止卡死
+36. 修改所有的 _wsystem 调用改为自定义的 CreateProcess，其中 bInheritHandle为FALSE，避免自保护下的拒绝访问。
+37. 添加 Live Stream 模块 HUD 对观众的相互关系的颜色标注。
+38. 将 GUI 选项中的 Custom Font Path 默认值改为 C:\Windows\Fonts\seguisb.ttf
+39. 添加模块：QQBot，但是还没搞好
+40. 添加独占模式下某些命令的警告。
+41. 现在客户端有 --shell 参数时，不仅开启独占模式，还将不创建窗口。如果需要窗口了，你需要重新启动客户端且不指定该参数。该模式下会避免运行任何需要客户端窗口的代码。
+42. 客户端的注册表项已从 HKLM 改到 HKCU。修改了 start.exe 的实现
+43. 为 Config 选项添加配置：
+
+	Init Client Registry On Start：启动时初始化客户端注册表项。
+	
+44. 现在启动控制台时，如果托盘未初始化成功，将会再次尝试初始化，并以控制台窗口为目标窗口。
+45. 将 /exit 命令改为异步。防止一些多线程上的崩溃。同步可以用 /exitsync
+46. 为 LiveStream 添加配置：
+
+	HUD Online Audience Query Source: HUD 在线观众查询源
+	
+		` Front-end: 前端（以前的方法）
+		` API: 使用贡献榜 API
+	
+	HUD Online Audience Query API Host UID: HUD 在线观众查询API主播UID
+	HUD Online Audience Time Mode:HUD 在线观众时长模式
+	
+		` Absolute: 绝对时长。
+		` Relative: 相对时长（相对于当日的直播时长）
+		` Level System: 等级系统，在线时间越长经验/等级越高,将会存储在文件
+		
+	HUD Online Audience Max Absolute Time (min): HUD 在线观众最大绝对时长（分钟）
+	
+47. 修复 Better Animation 的 Color Transition 模式矩形绘制不全的问题。
+48. 为 AutoSpeak 添加配置：
+
+	Translator (Except Main Mode): 翻译器 (除主模式外)
+	
+		` Chinese
+		` English
+		` Exchange
+		
+49. 添加手绘的对话框系统，将最开始的欢迎改为几个对话框。
+
+------------------------------------------------
 v0.7c
 2025/10/22
 
@@ -36,7 +798,7 @@ v0.7c
 		
 	Chinese Translation Buffer: 中文翻译使用缓冲区
 	Chinese Translation Cooldown (ms): 中文翻译冷却（毫秒）
-	
+	Tab Limit Coords: 列是否限制坐标。
 2. 现在模块搜索可以匹配中文了。你如果要输入中文，你需要按下Ctrl+T弹出输入框中输入。
 3. 客户端启动时前五秒的托盘消息将会被吞掉。而不是报错。
 4. 修复中文错误码乱码的问题。
@@ -57,6 +819,10 @@ v0.7c
 	/string3
 	/showir
 	/bili contribution
+	/meme
+	/texture
+	/jackalspeak
+	/runspeak
 	
 11. 试图修复 BetterLyrics AI 推断语言准确性问题。
 12. 添加注册表模块：NoHibernate, NoFastStartup, NoRemoteDesktop
@@ -79,7 +845,7 @@ v0.7c
 		如果在 Minecraft 有焦点时给客户端焦点， Minecraft 就会崩溃。你可以满足下面任意一项就可以避免崩溃：
 		
 		1. 将 GUI 选项中的 Menu Cancel Focus In Minecraft 开启。在游戏中按下菜单键，GUI 将不会获得焦点。
-		2. 将 GUI 选项中的 Change Focus Before Open GUI 保持为 FocusWindow（这也是默认值）。客户端在获取焦点前先给任务栏一个焦点，以避免崩溃。之前的版本中虽然有这一项，但是没有修好，仍会崩溃，现在以及修复。
+		2. 将 GUI 选项中的 Change Focus Before Open GUI 保持为 FocusWindow（这也是默认值）。客户端在获取焦点前先给任务栏一个焦点，以避免崩溃。之前的版本中虽然有这一项，但是没有修好，仍会崩溃，现在已经修复。
 		
 17. 为 Background, Night, GUIBlur 添加了无焦点时隐藏的配置项。
 18. 改良了 Fancy Text 的 FTL_MARQUEE 布局的文字的属性。
@@ -108,7 +874,117 @@ v0.7c
 		` Input Box: 输入框
 		` Chat Box: 聊天框
 		
+28. 为 LiveStream 添加配置：
+
+	Chatter AI Response Contexts Enabled: 弹幕人工智能回复使用上下文
 	
+29. 为 AI Settings 添加配置：
+
+	Chat History Default Storage Policy: 聊天记录默认存储方案。
+	
+		` Temporary: 临时存储，客户端退出后清空。
+		` Records: 存在客户端缓存中。
+		` Files: 单独放到一个文件中存储（将会放到config/chat_history中）
+		
+	Chat History Sessions Saved in Records (Sep With Semicolon): 保存到缓存记录中的聊天记录会话名（用分号分隔）
+	Chat History Sessions Saved in Files (Sep With Semicolon): 保存到文件中的聊天记录会话名（用分号分隔）
+	
+	ChatAnywhere Use EnvVar ApiKey: CHATANYWHERE_API_KEY: ChatAnywhere 使用环境变量作为 ApiKey: CHATANYWHERE_API_KEY
+	ChatAnywhere Model: ChatAnywhere 模型
+	
+	Custom AI Use EnvVar ApiKey: 自定义人工智能使用环境变量作为ApiKey
+	Custom AI Use EnvVar ApiKey Name: 自定义人工智能ApiKey环境变量名称
+	Custom AI API Key: 自定义人工智能ApiKey
+	Custom AI Model: 自定义人工智能模型
+	Custom AI Base URL: 自定义人工智能基础链接
+	
+30. 改良了 Motion Blur 模块：
+
+	使用一个新的线程显著提升流畅性。
+	
+	Apply Model: 应用模型
+	
+		` Gaussian: 高斯
+		` Exponential: 指数 (默认)
+		
+	Gaussian Darken Amount (0~1): 高斯变暗大小 (0~1)
+	Gaussian Sigma: 高斯西格玛
+	Exponential Darken Amount (0~1): 指数变暗大小 (0~1)
+	Exponential Lambda: 指数拉姆达
+	
+	Blur Enabled: 是否启用旧帧模糊
+	Blur Strength: 模糊强度
+	Blur Samples: 模糊取样数
+	
+31. 为 Shader 模块添加配置：
+
+	Blur Strength: 模糊强度
+	Blur Samples: 模糊取样数
+	Bloom Samples: 泛光采样数
+	Bloom Quality: 泛光质量
+	
+32. 将 Meme Trigger 整合进客户端本体。添加了多个配置项，你可以为不同的梗分开分配快捷键
+
+	hyw Folder Path
+	zmq Folder Path
+	
+33. 添加三种加密方案：crc32, md5, sha1。使用 /encrypt <method> <content...> 加密你的内容
+34. 模块配置界面现在按 Ctrl+空格 可以直接切换模块开关状态，按 Ctrl+R 可以直接重置模块配置。
+35. 为 Crosshair 添加配置：
+
+	Advanced Mode: 高级模式
+	
+36. 追加了一些汉化。
+37. 为所有的 curl_easy_perform_error 错误提示添加了函数名。
+38. 为 Island 灵动岛添加配置：
+
+	Show Location: 显示当前IP地理位置。
+	
+		` Off
+		` Short: 简短，一般情况下只显示省。如果不是国内则显示国家名
+		` Details: 详细信息
+		
+	Location Update Cooldown (ms): 方位更新冷却（毫秒）
+		
+39. 完善了 Hacked Module Names （挂端模块名称），几乎给每个模块都分配了一个外桂风格的模块名称。看不懂就关掉，千万别误触。
+40. 开启 Hacked Module Names 选项（在GUI选项里），现在可以直接在搜索里使用外桂风格的模块名称来搜索了。
+41. 修复了 GUI 拖动列时按箭头键移动相机位置后拖动位置错位的问题。
+42. 为 Keystrokes 添加让步动画。添加配置项：
+
+	Easing Speed(0~1): 缓动速率
+	
+43. 将 AutoStart 开机自启默认项改为 Registry.
+44. 为 Keystrokes2 添加雨效果：
+
+	Rain Effect: 雨效果
+		` Off
+		` Rise: 上升
+		` Fall: 下降
+	Rain Effect Color: 雨效果颜色
+	Rain Effect Opacity (0~1): 雨效果不透明度 (0~1)
+	Rain Effect Whiteness (0~1): 雨效果变白程度 (0~1)
+	Rain Effect Height: 雨效果高度
+	Rain Effect Width Rate (0~1): 雨效果宽度比例 (0~1)
+	Rain Effect Speed: 雨效果速率
+	Rain Effect Fade Height: 雨效果淡出高度
+	
+	添加配置：
+	Give Way to Mouse Distance: 给鼠标让步的距离。
+	
+45. 新增OCR找不到语言模型的报错提示。
+46. 修复 Keystrokes2 的 Hide Mouse Buttons 和 Hide F13-F24 不能立即隐藏指定键的问题。
+47. 添加模块：Web Settings，将客户端联网设置集中在这里。
+
+	Output Curl Error: 是否输出 Curl 错误
+		
+			` Off: 从不
+			` Non Timeout: 非超时错误
+			` Always: 始终
+			
+48. 添加对各列模块重叠的自动展开。
+49. 修改了启动器的样式。以及进度条的逻辑。
+
+	Jackal, Neon, Matrix, Aurora, Random
 
 ------------------------------------------------
 v0.7b
