@@ -9,6 +9,1419 @@ Github: https://github.com/noexcept2005/JackalClient (开源了一点点)
 CopyRight(C) 2025 - Wormwake Tech
 All Rights Reserved
 
+
+v1.0.6
+2026/3/4
+----------------------------------
+
+1. 继续优化 ClickGUI 的绘制。
+2. 为 Notification 添加配置项：
+	Give Way to Mouse（类型布尔），启用时对于每一个通知消息矩形，鼠标落在里面的时候不透明度淡入为
+	Give Way to Mouse Opacity (0~1) 的值（默认为0.3f) 乘以原来的不透明度。鼠标移出去后，不透明度慢慢回到原来的值。
+3. 添加模块：KeyMapper，映射按键。
+
+	Mode: 模式。
+	
+		` Virtual: 使用系统的按键映射，但是无法使用组合键。修改时需要管理员权限。
+		` Simulation: 由客户端检测，并模拟按键。
+
+4. 修复 Console 的 Round Corners 选项写反的问题。
+5. 调整 Arraylist：
+	`Position` 重命名为 `Horizontal Position`，
+	新增 `Vertical Position (PRO)`（Top/Bottom/Half，Free 强制 Top）与 `Side Bar Position`（Outter/Inner）；
+	`Top` 重命名为 `Vertical Margin` 并同步 HudEditor 拖拽；
+	`Multi-Monitor Layout Rule` 改为 `Selected Monitor`/`Outermost Monitor`（Left 取最左屏，Right 取最右屏）。
+6. 添加命令：
+	
+	/report
+	/when
+	/font
+	/calendar
+	【PRO】/peparser
+	/filetime
+	/helprc
+	/key hold
+	/key repeat
+	/key clearinput
+	/console max
+	/console min
+	/text selected
+	/text copied
+
+7. 为 Target HUD 添加并实现以下配置项与渲染逻辑：
+`Hide Process Ext`、`Show Title`、`Show Class Name`、`Animation`（Off/Expand/Enlarge/Enlarge II/Shrink/Shrink II）、`Animation Duration (ms)`、`Mouse Click Feedback Color`、`Health Bar`、`Health Bar Style`（Off/Rectangle/Background）、`Health Bar Direction`（Left/Right）、`Health Bar Rectangle Height`、`Health Bar Rectangle Width`、`Health Source`（CPU Usage/GPU Usage）、`Health Source Update Cooldown (ms)`、`Health Source CPU Max`、`Health Source GPU Max`、`Health Source Reversed`、`Health Show Max`、`Health Show Number`、`Health Number Color`、`Health Bar Color`（Dynamic + 命名色）
+
+8. 将 UACBypass 的部分全部搬到新项目 JDUacBipass.dll 中，减少对客户端本体的报毒。
+9. 修复客户端启动后 IRC 获取数据卡住主线程的问题。
+10.【PRO】为 ChatBar 添加配置项：Sync Live Chatters，同步直播弹幕。开启后无论 LiveChatter直播弹幕 模块的展示模式是什么，都会在 ChatBar 输出一次。
+10. 【PRO】添加模块：PeParser，解析PE文件结构。
+11. 为 Shell 模块添加历史命令读取。
+12. 为 Web Settings 添加并调整网络连通检测配置项：
+	Network Check Mode（Custom / Default，默认 Default）。
+	其中 Default 会测试多个网站（不只 Apple），任意一个可连通即判定网络在线。
+13. 优化 Profiles 列表的配置有效性检查：先快速校验首尾大括号并从尾部查找 Version，减少周期性卡顿。
+14. IRC 被禁言或封禁时，Arraylist 模块额外信息显示为 Muted / Banned。
+15. /irc logout 主动清理本地登录缓存，避免重启后自动 Resume。
+16. 修正 /irc status 与 /irc list 的用户组显示与颜色：管理组红色 Mod，专业版粉色 PRO。
+17. IRC 连接增加 WS/WSS 备用地址回退，提升 Free 版连接成功率。
+18. WinHTTP 连接 WSS 时补充 TLS 协议并在证书错误时自动回退一次。
+19. WSS 连接遇到客户端证书要求时自动以无证书重试。
+20. IRC WS 升级失败时输出 HTTP 状态码，便于定位代理/网关问题。
+21. Realm WS 连接与关闭加锁，避免快速开关导致的句柄失效。
+	Network Check Website 重命名为 Network Check Custom Website。
+22. 为 Time Display 添加配置项：New Day Calendar (PRO)。
+	启用后，在触发 New Day Notification 时会同时输出当天日历（等效执行 /calendar）。
+23. 调整 AI / Web 设定与翻译接口：
+	- 新增模块 ApiHz Settings（翻译接口盒子设定），并将 AI Settings 中所有 ApiHz 相关配置迁移到该模块：
+	  ApiHz Model / ApiHz Custom ID / ApiHz Custom Key / ApiHz Use Custom。
+	- WebSettings 现与 AISettings 一样，作为配置模块处理：启用时提示并自动关闭。
+	- ApiHz Settings 作为配置模块处理：启用时提示并自动关闭。
+24. 为 Translator 新增模式：
+	ApiHz：调用 /api/zici/fanyiapihz.php（GET，参数 id/key/words/ytype/etype/htype=1）。
+	ApiHz 2：调用 /api/zici/fanyi.php（GET，参数 id/key/words/type）。
+	两种模式的 id/key 均读取 ApiHz Settings 配置项（兼容旧配置回退读取 AI Settings）。
+25. 修复 Realm 记录缓存敏感字段统一加解密，避免 IRC/验证流程上传密文。
+26. 修复免费版 IRC 连接失败时自动断开导致登录流程被打断的问题。
+27. 修复 Free 版在 IRC 关闭时执行 /irc 登录/注册/guest/恢复/邮箱发送导致 WS 连接被中断的问题。
+28. Realm WS 连接在疑似代理/证书拦截或 HTTP 530 时自动回退无代理连接，提高 Free 版 IRC 连接成功率。
+29. Phone Area 更换接口为 ApiHz 手机归属地接口：
+	/api/ip/shouji.php（GET，参数 id/key/phone），并新增手机号段、区号、邮编、行政区划代码字段输出，所有字段均为彩色输出。
+30. 调整 ApiHz 相关配置归属：
+	ApiHz Model 归回 AI Settings；
+	ApiHz Settings 保留 ApiHz Custom ID / ApiHz Custom Key / ApiHz Use Custom。
+31. 调整 Translator 在 Web 栏中的显示顺序：
+	移动到 Memeizer 上方。
+32. 修复 Translator 的 ApiHz / ApiHz 2 输出前缀乱码问题：
+	自动去除 UTF-8 BOM / U+FFFD 前缀。
+33. Translator 在 ApiHz / ApiHz 2 模式下支持 /translateto 指定语言：
+	当目标语言不在接口支持列表时，会直接报错并停止请求。
+34. Phone Area 默认手机号段调整为：1371111。
+35. /word（/dict /dictionary）新增 ApiHz 单词接口结果展示：
+	在原有英英释义前输出 ApiHz 单词信息（音标、词性、基本释义、网络释义、例子）。
+36. Memeizer 配置项调整：
+	删除 Experimental Meanings (AI)，改为 Mode（Standard / Classic / AI）。
+	Classic 保持原“英译中回译”流程；
+	AI 保持原 Experimental Meanings (AI) 的流程；
+	Standard 改为先转英文，再从 ApiHz 单词接口中文义项中去掉第一项后取其一作为生草结果。
+37. 添加命令：
+	/client memory：输出客户端内存占用（Working Set / Private Usage / Peak Working Set）。
+	/client cpu：输出客户端 CPU 占用率。
+	/client gpu：输出客户端 GPU 占用率。
+38. Music Overlay 背景颜色新增 Cover 选项：
+	可直接使用封面的模糊图作为背景，并保留封面切换时的淡入淡出逻辑。
+39. Audio Visualizer（Bar Graph）新增配置项：
+	Bar Graph Max Width Rate（控制柱形图总宽度占窗口宽度比例，默认 1.0）；
+	Bar Graph Horizontal Start Rate (0~1)（控制频谱起始位置，默认 0.0）。
+	
+40. 【PRO】为 Chat Bar 添加配置项：Give Way to Mouse，在鼠标经过时将不透明度改为原来的 30%，带有淡入淡出效果。
+41. 修复 Music Overlay 在 Background Color=Cover 时的背景裁剪：
+	封面模糊背景改为圆角裁剪，不再溢出圆角矩形外。
+42. 【PRO】新增模块：Blackout Sense（停电感知），放在 Misc 的 Power Saving 上方：
+	- Action：Off / Shutdown / Custom；
+	- Countdown (s)（默认300），断电后倒计时执行；
+	- Countdown HUD（含位置/字号/颜色/自定义文本）；
+	- Custom Command（默认 shutdown -s -t 300）；
+	- Notify Mode：Off / Console Output / Notify / Title / WinToast / Speak / Real Chatter；
+	- 倒计时期间恢复供电会自动取消；
+	- Arraylist Extra Info 显示剩余秒数（如 299s）。
+	
+43. 修复 BiliVideo 的报错问题。
+
+44. 为 Better Topmost 重构了代码实现：
+	- Better Topmost 不再检测 Win+D 和主动抢占焦点，改为使用 WinEvent 事件驱动。注册了 `EVENT_SYSTEM_FOREGROUND`、`EVENT_OBJECT_LOCATIONCHANGE`、`EVENT_SYSTEM_MOVESIZESTART/END`、`EVENT_OBJECT_HIDE/DESTROY` 等事件钩子来捕获桌面窗口的状态变更。
+	- 更新了 Better Topmost 以及客户端置顶的基础策略：
+	  `Better Topmost` 开启时才获取窗口 TOPMOST 样式；关闭时撤销样式（不再始终设置窗口置顶样式，不过 Better Topmost 模块是默认开启的）。
+
+	  判断桌面是否覆盖主要依赖于弹出式桌面窗口的检测（启用 `Better Topmost Detect WorkerW`），并提供扩展选项 `Better Topmost Detect Progman`、`Better Topmost Detect ShellDLL_DefView`、`Better Topmost Same Monitor Only` 以提高设备兼容性。
+	- 新增实验性功能的总开关：`Better Topmost Enable Experimental Features`。
+	  关闭该开关时，实验性功能子项会被隐藏并强制回退为 `false`。
+	- 实验性功能子项（受总开关控制）：
+	  `Better Topmost LivePreview PassThrough`、`Better Topmost ExplorerWinUI PassThrough`。
+	  触发 `LivePreview` （实时预览）或 `XamlExplorerHostIslandWindow` （任务视图/任务切换）时，会启动临时的 PassThrough 后台线程，将客户端的 Z 序段降低到 Desktop band 并在场景结束后恢复原 band 以及置顶状态（当前以 band 调整为主）。
+	- 新增 `Better Topmost ExplorerWinUI Auto Close Menu`（替代性稳定方案）：
+	  检测到 `XamlExplorerHostIslandWindow` 时自动关闭菜单；该模式与两个 PassThrough 选项互斥，开启后会自动关闭 PassThrough 并提示冲突。
+	- 新增的 `Force LivePreview Topmost` 作为 GUI 选项卡下面的独立选项给出：
+	  仅在菜单开启时调用 dwmapi ordinal 113（`DwmpActivateLivePreview`）进入/退出 LivePreview 会话，这会阻止其他实时预览窗口覆盖全屏。
+          此选项开启时，实验性选项 和 Better Topmost ExplorerWinUI Auto Close Menu 选项的配置不会变化，但实际会静默禁用这些选项对应的功能代码（很容易理解：强制将自身窗口设置为实时预览窗口，确实可以屏蔽其他窗口的预览操作。那么又为什么要谦让其他预览窗口而关闭自己或者取消置顶呢？所以我们会临时禁用冲突的功能）。
+	- 新增 `Better Topmost Debug Output`，用于输出前台窗口或最前端窗口的事件诊断信息。终端用户在绝大多数情况下都不应该开启此选项，因为该选项保留给开发者使用。
+	- 实验性功能 风险提示：
+	  `LivePreview PassThrough` / `ExplorerWinUI PassThrough` 在部分系统上下文窗口（任务切换、任务视图、实时预览）下可能导致系统短暂卡顿、延迟或瞬态冲突；
+           当前建议使用 `Better Topmost ExplorerWinUI Auto Close Menu` 作为低副作用替代方案。
+           我们将继续优化实验性功能，直至其始终可用，且无副作用（不建议使用实验性功能！！！它们可能造成卡顿）。
+
+45. 修复菜单选项文本滚动判定宽度错误：改为按文本实际渲染长度判断，避免边界场景下“应该滚动而不允许滚动”或滚动时末尾字符被截断。
+46. Music Overlay（Background Color=Cover）新增独立背景切换淡入淡出：
+	新增 Cover Background Fade Duration (ms)，封面背景在切歌时按设定时长平滑过渡。
+47. Island 新增缓动类型：
+	新增 Easing Type（Smooth / Elastic）；
+	Elastic 支持配置 Elastic Stiffness (0~1)、Elastic Damping (0~1)、Elastic Snap Threshold，
+	实现带轻微惯性且可收敛的弹性移动/尺寸动画。
+48. /word（/dict /dictionary）新增 Bing 词典源输出：
+	通过 BingService 接口获取词典结果，彩色输出放在 ApiHz 词典结果后面。
+49. Memeizer 模式调整：
+	当前 Standard 改为使用 Bing 词典的不常用义项；
+	原先 Standard 的 ApiHz 义项逻辑迁移为新模式 ApiHz（Mode: Standard / ApiHz / Classic / AI）。
+50. 新增 Window Manager 应用与模块：
+	窗口列表二维表、排序/列配置、右键操作、窗口属性与样式展示、异步图标加载、置顶/特殊 Z 序段置顶等。
+	添加两个配置项用于控制 Standard 模式的义项选择。
+51. Island / GUIBlur / BetterLyrics 更新：
+	- 修复 BiliFans 启动通知在自定义声音为绝对路径时可能触发命令解析模糊匹配的问题（`/music` 现对路径强制加引号）。
+	- 修复 GUIBlur 在部分设备上左右边缘出现未模糊缝隙的问题：调整 DWM 扩展边距与 Blur 区域边界，并补全 Accent 边缘标志。
+	- Island 新增配置 `Transition Type (PRO)`（Fade / Right / Left，默认 Fade），用于场景切换（如歌词与闲置）时的转场方向。
+	- Island 新增配置 `Transition Blur`（默认关闭），开启后场景切换时附加轻微动态模糊（开始淡入，结束淡出）。
+	- 修复 Island `Font Size` 在闲置态仅影响间距而不改变字号的问题（修正混合宽度缓存失效逻辑）。
+	- BetterLyrics（Driver 模式）在 Island 显示且翻译来源为 `Driver+ (PRO)` / `Manual` 时：
+	  若下一句无官方翻译且 BetterLyrics 翻译器非 Off，会提前异步预翻译下一句，减少译文晚到现象并带缓存去重以控制性能。
+52. 回退并修复本轮相关问题：
+	- 回退 GUIBlur 边缘扩展与 Accent 标志实验改动，恢复原先稳定模糊方案。
+	- 修复 Island 转场在闲置态闪烁问题：改为状态切换驱动的转场时序，不再由 `lastStatusUpdate` 反复触发。
+	- 修复 Island `Transition Type` 的方向与语义：`Right` / `Left` 均支持“同方向入场 + 同方向退场”。
+	- 修复 Music Overlay 在 `Background Color=Cover` 场景下封面贴图内存增长：增加内存封面纹理上限裁剪，下载与本地命中后都会执行清理。
+	- 修复 Dropdown GUI Integration 选项卡滚动值丢失：无论卡片是否展开均会写入 `Records.json`。
+	- 为 Dropdown GUI 的 Config / GUI / HUD / Sound 页面与 Old 样式模块配置页面增加滚动记忆并持久化到 `Records.json`（`Module Option Wheels`）。
+	- BetterLyrics 在 Island + Translation Source=Driver+ + BetterLyrics Driver 模式下，新增下一句异步预翻译预热，降低译文晚出现概率。
+	- 添加命令 `/client window`：等价于 `/window jc_hwnd` 后 `/it`，并更新 COMMANDS 文档。
+53. 修复 Island / Dropdown / MusicOverlay 回归问题：
+	- 修复 Island Idle 状态下可能出现的左右抖动（转场时间轴不再在切换中重复重置）。
+	- 修复 Island Notify -> Idle 时高度短暂塌陷导致“仅看见入场看不见退场”的问题。
+	- 调整 Island 转场为整岛生效（背景/描边/内容同步位移与淡变），并增强 `Transition Blur` 的可见效果。
+	- 修复 Dropdown 模式下模块配置滚动恢复时机错误导致的滚轮失效；改为仅在打开页面时恢复，并在滚动后实时回写缓存。
+	- 关闭 GUI 时立即保存配置与记录，避免 Integration 卡片滚动值在再次打开时丢失。
+	- MusicOverlay：模块关闭时自动释放 `blurred_cover` / `blurred_prev_cover`；非 Cover 背景时也会及时清理模糊纹理。
+
+54. Island 转场/模糊扩展优化：
+	- 新增 `Transition Blur Extension` 与 `Transition Blur Extension Threshold (0~1)`，允许在 Idle/Notify 文本变化时触发短暂动态模糊（按字符串相似度阈值判定）。
+55. Streamer / Live Chatter / Shell 更新：
+	- Streamer 新增 `Disconnection Warning`（断连警告）与 `Room Title (READONLY)`，并每分钟同步直播间标题。
+	- Streamer 启动时若设置分区与直播间分区一致则不再重复设置分区。
+	- Live Chatter：Chat Bar 同步支持彩色输出（时间戳灰色、用户名按 LiveStream HUD 颜色、消息按社交文本配色），并同步礼物投喂信息（正文黄、礼物粉、价值蓝）。
+	- 新增命令 `/filetime`：获取/设置文件时间（支持 it，PRO 可改时间），并更新 COMMANDS 文档。
+	
+56. 修复了 Apps 进入 RegManager 后客户端窗口顶端留出不恰当的空隙的问题。
+57. 修改了 Apps 的应用切换按钮样式。
+58. 为 RegManager 添加导出、知名键值译名及备注、子项数量显示等功能。
+59. Night 夜幕模块新增 Fluent 风格过渡效果：
+	- 新增 Effect Style：Classic / Fluent Radial / Fluent Corner Fill / Top Drop / Side Shutter / Fluent Ripple（水波扩散）。
+	- 新增 Origin：Screen Center / Mouse / Top Left / Top Right / Bottom Left / Bottom Right。
+	- 新增 Easing、Animation Duration (ms)、Feather (px)、Reverse On Disable。
+	- 新增 Boundary Shape（Circle / Superellipse）与 Superellipse Power。
+	- 新增 Ripple Strength / Ripple Frequency / Ripple Speed，用于调节波纹真实感。
+	- Top Drop 新增 Card Count / Wave Amplitude / Wave Cycles / Flow Speed。
+	- Side Shutter 新增 Feather / Overshoot。
+	- 支持启用时由起点向全屏扩散，关闭时反向收缩（或全屏渐隐）。
+	- Night 关闭后会继续渲染过渡尾帧，避免动画瞬间消失。
+
+60. 修正 Night Fluent 扩散视觉：
+	- Fluent 模式下提供更好的几何扩散视觉，不再与全局透明度同步渐变，源点扩散更加明显。
+	- 调整默认 Feather (px) 为 80，增强边界与扩散方向辨识度。
+
+61. Apps Night 联动 Night 动画优化：
+	- 为 Process Manager / File Manager / Reg Manager / Window Manager 新增 `Night Link Animation` 与 `Night Link Animation Duration (ms)` 配置。
+	- 新增配置 `Night Link Animation`（Off / Fast Fade / Use Night Effect）。
+	- 新增 `Night Link Animation Duration (ms)`（与 Fast Fade 配合使用）。
+        - 联动场景默认使用 Fast Fade 简化动画效果，避免在首次切换时因 shader 编译和复杂动画而带来延迟感。
+	- Apps 页面的 File / Process / Reg / Window 夜幕联动统一由同一状态机处理，避免重复启停导致抽搐。
+	- Apps 内切换应用时，若 Night 联动连续生效则不再重复播放开启动画，衔接更为平滑。
+	- 退出 Apps 或关闭菜单时，Night 关闭阶段会沿用最近一次联动动画配置，避免退出动画的风格出现突变。
+	- 修复 Night Link 的退出动画重复播放问题：过渡进行中锁定本次动画时长与样式，避免中途回到默认的 Night 时参数造成错误。解决了“先播放快速减淡退场动画又立即重复播放默认退场动画”的问题。
+
+62. Night 联动稳定性修复：
+	- 修复 Night 原本已开启时，进入/切换/退出 Apps 会被误关闭的问题：新增并统一使用 `Apps Night Owned` 状态，仅当 Night 由 Apps 联动主动开启时才会在联动结束后关闭。
+	- 清理 ProcessManager 内遗留的 Night 退出路径，并修正 Apps 页退出与 GUI 样式切换时的 Night 联动释放逻辑，避免重复关闭或误关闭。
+	- 补全 `assets/DICTIONARY.txt`：为 Night 新增效果与联动配置补齐中英文映射（Fluent、Ripple/Top Drop/Side Shutter 参数、Night Link Animation 等）。
+
+63. Window Manager 更新与交互优化：
+	- 首次枚举采用快速策略：优先加入前台窗口与鼠标指向窗口，再用 EnumWindows 快速拉取列表，随后后台逐项补全详细信息。
+	- 后续枚举改为 NtUserBuildHwndList 方案，提升窗口枚举完整性。
+	- 新增右键菜单项：跳转到进程、隐私模式（隐身/黑屏/取消）、重绘窗口、圆角/背景样式/不透明度子菜单、暗色模式切换等。
+	- Attributes 新增 Hidden 标签，背景色调更暗；不可见/Cloked 行图标与文本透明度细化。
+	- 进程名支持按 Rank 上色，进程ID改为渐变色；最后一列避免省略号并优先保证完整显示。
+	
+64. IRC 旧版功能独立为 IRC Legacy 模块（ClickGUI 隐藏），新版 IRC 接入 Realm WS；旧版命令保留为 /irclegacy。
+65. 新版 IRC WS 常连接；PRO 启动前强制登录/注册并支持激活码绑定。
+66. 修复 ClipboardTweaks / ClipboardESP 读取剪贴板导致卡顿的问题：缩短持锁时间并增加处理通知。
+67. 限制 ClipboardESP 图片预览贴图尺寸并避免重复加载，减少内存/显存占用，关闭或非图片时自动释放预览贴图。
+68. 添加 /encryptf /encryptfc /decryptf /decryptfc 文件加解密命令，支持批量文件与 it 解析。
+69. /encryptor /decryptor 使用 Encryptor 模块配置的 Method，修复首参数被当作方法的问题。
+70. /encrypt /decrypt 结果输出格式优化。
+71. 修复 ClipboardESP 文本显示未加载中文字符的问题。
+72. 修复新版 IRC mute/unmute 推送导致客户端崩溃的问题。
+73. IRC kick 时自动单次退出登录，PRO 版保存后退出客户端。
+74. IRC ban 时记录封禁并在启动时强制校验封禁状态。
+75. IRC # 前缀发送在模块未开启时给出明确提示。
+76. IRC 禁言到期后自动解除（本地基于 muteUntil）。
+77. IRC ban 通知后延迟 10 秒退出客户端。
+78. 封禁启动校验改为菜单交互（空格重试、Esc 退出、5s 冷却）。
+79. 封禁启动菜单输出优化（用户/原因/剩余时长）。
+80. [Hidden]
+81. PRO 登录界面提示当前用户名登录成功。
+82. 修复 BiliFans 自定义命令在启动阶段执行 /music 时可能被模块配置模糊匹配拦截的问题（命令库未加载时不走模块配置别名路由）。
+83. 修复 RecordIntegrationOptionsStatusData 在 record 非对象时的崩溃（Free 配置启动可能触发）。
+84. PRO 注册流程调整：邮箱必填并发送验证码（120秒冷却），验证码校验后注册；注册成功后输入激活码并兑换成功才能进入。
+85. Shell/IRC：FREE 新增 `/irc email send <email>` 发送验证码；/irc register 改为邮箱验证码并修正缺少验证码提示。
+86. Realm WS：客户端连续 10 次连接失败后进入 30 秒冷却。
+87. FileManager 右键菜单新增“More Options...（更多选项...）”子菜单。启动后会后台线程读取注册表 shell 自定义项（最少 1 分钟刷新一次），用于文件选择和目录空白处菜单扩展。
+88. WindowManager：调整置顶/隐藏排序规则，优化非置顶窗口进程名获取速度，新增手动刷新冷却配置项。
+89. Streamer/ConsoleESP/BetterLyrics/LiveChatter/MusicOverlay：修复译文过滤、目标进程退出提示与自动清理、Manual 翻译卡顿、粉丝身份识别、封面背景切歌内存增长问题。
+90. WindowManager/ProcessManager/PrivateWindow/Command System：修复图标回退、Pinned 上限、PrivateWindow 亲和检查与不持久化、Apps 启动空白、Fancy 歌词字符、补充新命令。
+91. LiveChatter/WindowManager/ProcessManager/GUI/Commands：修复弹幕分割前导斜杠、/helprc 前缀、LiveChatter 控制台样式、WindowManager 图标重试、Pinned 高度限制、下拉集成调试输出。
+92. GUI/Apps：修复 Neverlose 风格下未初始化 Apps 区域导致的空白显示，并修复 WindowManager 跳转进程后的 Apps 空白。
+93. Shell：修复 /key clearinput 仅删除一个字符的问题，改为基于 caret 稳定时间的循环清空。
+94. GUI：修复 Ctrl+G 选色后输入框与方向键等快捷键失效的问题（清理粘住的修饰键状态）。
+95. GUI：Ctrl+G 选色返回后强制恢复前景焦点，避免箭头键/Shift+滚轮/Home/End 失效。
+96. GUI：Ctrl+G 选色返回后主动发送修饰键 KEYUP，清理残留按键状态。
+97. MachineLock：密码输入支持符号/空格等非字母数字字符，并兼容新旧密码配置项。
+98. ProcessManager：动态列宽时进程名列最小宽度调大，避免过度省略。
+99. Realm WS/PRO 认证：优化 AUTH_* 响应兼容（容错 code/type/reqId 格式），避免验证码/注册“Invalid response”；认证界面退出不再保存配置，防止覆盖模块启用状态。
+100. Realm WS：新增 USER_REPORT 客户端封装接口
+101. WindowManager：动态列宽时 Attributes 列支持按当前页最小宽度收缩。
+102. WindowManager：新增 Anti Suicide 配置，隐藏对自身主窗口/控制台的 Close/EndTask/Kill/Freeze 菜单项。
+103. ProcessManager：新增 Anti Suicide 配置，隐藏对自身进程的 Kill/Suspend/模块注入等菜单项。
+104. WindowManager：隐私目标为自身进程时，改为直接启用 AntiCapture/BlackCapture 模块。
+105. ProcessManager：动态列宽时最后一列确保完整显示，不再出现省略号。
+106. GUI：关闭按钮与 HUD 编辑按钮置顶绘制，优先显示在最上层。
+107. CloudMusic：安装 version.dll 前先按架构安装 minhook.x32/.x64.dll，并输出源路径与步骤提示。
+108. 汉化：补充邮箱必填与验证码相关词条。
+109. IRC：新增 /irc report <type> [detail...] 举报命令，发送 USER_REPORT。
+110. Realm WS：断线自动重连；2 分钟内无法重连则自动关闭 IRC 模块；PRO 版断线自动退出客户端。
+111. Realm WS/PRO 认证：注册时区分邮箱已存在与用户名已存在；PRO 登录不再强制已激活账号，支持登录后输入激活码；启动检测到本地 free 未激活时直接提示激活码并在激活成功后进入。
+112. [Hidden]
+113. PRO 认证：管理组(2)登录不再要求激活码；[Hidden]；修复开始界面语言项方向键选择崩溃。
+114. IRC/Realm WS：Free 开启 IRC 时无账号自动访客登录并提示注册命令；访客禁止发送消息；[Hidden]；Free 仅在 IRC 打开时连接 WS；Pro 断线不退出并 5 分钟内重连；WinHTTP 错误提示改为可读描述。
+115. PRO 认证：自动登陆流程补充详细日志；自动恢复 Token 解码增强，提升含 Realm Token 的自动登录成功率。
+116. Records：记录启用模块列表，并在加载档案后按记录补齐启用状态。
+117. 启动提示：当 Arraylist 与 Notification 均关闭时，Actionbar 提示 ClickGUI 快捷键。
+118. Render：新增 PerformanceHUD，显示 CPU/GPU/内存/网络占用并提供完整配置项。
+119. IRC/Realm WS：断线/未鉴权时不再自动关闭 IRC 模块，避免重连失败触发自动登出。
+120. PerformanceHUD：优化数值格式/百分号/颜色与中文标签，新增标题与缓动坐标/背景尺寸。
+121. IRC：新增发送长度与频率限制、/irc login|resume 冷却、/irc report 权限限制、公告提示、Free 交互登录优化等。
+122. GUI/HUD：修复 ChatBar 百分号占位符显示问题，修复 ClickGUI 右上/右下按钮点击穿透。
+123. Streamer：开启并启用 Toggle Live Status (PRO) 时，立即同步状态并直接启动直播。
+124. Clipboard Tweaks：【PRO】新增 Filter IP Addresses（Strict）配置，严格识别并掩码 IPv4。 
+125. Performance HUD：设为 PRO 专有模块。
+126. IRC：/irc command 在 Streamer 开启时仅输出成功/失败，详细输出转写日志（避免泄露）。
+127. Live Chatter/Live Stream：新增 User Filter (PRO)、User Name Display、Audience Name Display，并应用到通知/控制台/文件/HUD 绘制等输出。
+128. Island：修复 Fade 转场在关闭 Transition Blur/Extension 时多闪的问题。
+129. Apps：修复 Apps 选项卡顶部区域点击穿透到后层窗口的问题。
+130. Audio Visualizer：修复 Bar Graph 拖拽区域计算不准确的问题，按实际绘制区域计算。
+131. LiveStream/LiveChatter：新增 /bili live switch/back（含 force/auto），检测冲突配置并可自动调整/备份恢复。
+132. LiveStream：切换直播间时自动同步 Host UID；非本人直播间时 Arraylist 额外信息显示房间号，并在切换时弹出标题提示。
+133. LiveChatter：新增 Prevent Others Room Chatter Sending，非本人直播间或未登录禁止发送弹幕。
+134. LiveStream HUD：舰长/提督/总督头像增加同色空心边框。
+135. IRC/Realm WS：新增 /irc list 在线人数/用户列表（PRO 显示完整列表）。
+136. Bili Live：/bili live setroom 仅在未设置房间号时可用，切换房间请使用 /bili live switch。
+137. LiveChatter：Prevent Others Room Chatter Sending 扩展到 enqueue/direct/命令通路，并对直发分段每次复核。
+138. LiveChatter：优化大量弹幕处理开销（观众信息缓存、减少重复查找与文件写入开关）。
+139. MusicOverlay：收紧封面缓存与停用时清理，降低内存占用与字体渲染失败风险。
+140. Performance HUD：标题补充“性能”，网络/显卡占比值修正（GPU 限制至 0-100%，客户端网速不再超过系统）。
+141. Apps：恢复 app switcher 箭头点击判定，Apps 状态更新常驻，关闭 GUI 后自动关闭 Window/Reg 等模块。
+142. Apps：修复从模块列表进入 Apps 时淡出/空白问题；Neverlose 下启用应用模块会自动切到 Apps 标签。
+143. ProcessManager：动态列宽下进程名列最小宽度调大并按内容自动扩展；最后一列强制完整显示且禁止手动调整宽度。
+144. IRC/Realm WS：断线不再立刻关闭 IRC 模块，断连 1 分钟后才自动关闭；“Reconnecting...” 仅输出控制台；断线时 Arraylist 显示 Disconnected。
+145. Config：新增 /config copy 与 /config paste，支持导入导出单个模块或 config/gui/hud/sound 的 JSON 配置。
+146. Config：新增 Only Save Profile Difference（默认开启），保存档案时仅写入与默认配置不同的项；禁用且无其他差异的模块不再写入；始终保留版本信息；读取差异配置时 ComboBox 自动补齐默认 Options。
+147. Profiles：Dropdown/Neverlose 界面新增版本与修改时间差显示（最新排序），并添加 Ctrl+B 打开配置文件夹提示。
+148. Neverlose：隐藏主窗口右上角关闭按钮；右下角缩放 grip 新增高亮与悬停 1 秒提示文案。
+149. Audio Visualizer：Bar Graph 在 Max Width Rate < 1 时，HudEditor 拖拽区域按实际宽度计算。
+150. Streamer：Toggle/Sync Live Status 统一使用当前登录账号的直播间号，不再受 Live Stream Room ID 影响。
+151. FileManager：滚轮改为平滑惯性滚动。
+152. Performance HUD：新增 Give Way to Mouse，鼠标经过时不透明度淡出为 20%。
+153. Profiles：default 档案不显示时间差；时间差每 5 秒刷新；Dropdown/Neverlose 的时间差与版本布局优化。
+154. HUD：FPS 与 Client Watermark 支持 HudEditor 拖拽，HudEditor 开启时强制显示。
+155. Custom HUD：新增 Exhibition/Adjust/Vape/LiquidBounce/SigmaJello/Rise/Jackal/Neverlose 预设绘制与配置同步，支持 Enabled 字段与 Elements 自动同步。
+156. Custom HUD：预设颜色新增 Flow；Rise/Jackal/Exhibition/Adjust 默认值调整；Rise Edition 位置与透明度修正；预设编辑时间改用 record 缓存；logo 预设使用 tex_logos。
+157. Clipboard Tweaks：新增 Filter Email (PRO) 过滤邮箱；Streamer 开启时 /irc command 输出改为过滤 IP/邮箱后显示。
+158. HWID：改为 TLV 打包+Base32 编码方案（3 字段：UUID/BoardSerial/DiskSerial），并新增 /test hwid-demo 输出与还原验证。
+159. IRC/Realm：新增 /irc password change|reset 命令，并为 PRO 登录界面增加忘记密码入口（60s 冷却）。
+160. IRC/Realm：/irc email send 支持 register/reset 目的参数，重置验证码单独区分。
+161. IRC：新增 /irc block|unblock 屏蔽用户（与 IRC Legacy 同款，按模块配置生效）。
+162. 退出流程：IRC 启用时改为先主动断开 Realm 连接并清理鉴权，再在保存配置后关闭 IRC 运行态；避免把“IRC 启用状态”写成关闭。
+163. 修复退出崩溃：AppLeave/AppLeaveSimply 在非主线程仅请求退出，不再直接执行 raylib/OpenGL 关闭，避免 _rlglClose 触发 0xc0000005。
+
+------------------------------------------------
+v1.0.5
+2026/3/3
+
+1. 修复按键绑定在客户端窗口无焦点时无法触发的严重问题。
+2. 【PRO】添加模块 RegManager，内置在客户端里的更高级的注册表编辑器，具有多个标签页。
+3. 修复 LiveStream HUD 舰长/提督/总督 的观众颜色高亮。
+
+------------------------------------------------
+v1.0.4
+2026/2/22
+
+1. 修复了 HudEditor 启用时帧率低下的问题。
+2. 为 LiveStream 添加配置项：
+
+	Notify Audience Enter Filter (PRO)：【PRO】通知观众进入的筛选器。
+	Notify Audience Leave Filter (PRO)：【PRO】通知观众离开的筛选器。
+	
+		` All：所有观众
+		` Fans：粉丝观众
+		` Paid Fans: 带有粉丝勋章的粉丝
+		` Guard: 舰长/提督/总督
+		
+3. Ambience（天气系统）重构与完善：
+
+	- Weather 新增 Snowy（雪天）。
+	- 将原先大量 Precipitation 配置拆分为 Rain / Snow 两套独立配置（例如 Display Position、Amount Scale、Fall Speed、Angle、Jitter、Mouse Circle、Sound Volume 等），可分别控制雨天和雪天参数。
+	- 新增 Rain Preset，选项为：
+		` Normal（蓝色雨点）
+		` Midnight（黑色暴雨风格）
+		` Blood（血雨风格）
+	- Weather Cycle (PRO) 的间隔单位改为秒：
+		` Weather Cycle Interval Min (s) (PRO)
+		` Weather Cycle Interval Max (s) (PRO)
+	  并限制最小间隔为 300 秒（5 分钟）。
+	- Weather Cycle (PRO) 逻辑增强：
+		` 切换天气时自动同步 Weather 配置项。
+		` 支持 Snowy 参与循环（含 Weather Cycle Snow Chance (0~1) (PRO)）。
+	- 新增 Lightning Opacity (0~1)：控制闪电覆盖层总不透明度，避免过亮。
+	- 新增 Precipitation Vignette (PRO)：控制降水暗角强度，数值越大越靠近屏幕边缘越暗。
+	- Fog 改回 Ambience 共享配置（不再区分 Rain Fog / Snow Fog）。
+	- 修复 Snow 无声音问题：按天气读取对应音量（Snow Sound Volume / Rain Sound Volume）。
+	- 兼容旧配置：为旧版 Precipitation 键提供存在性回退读取，避免 Invalid KeyName / Invalid ComboBox 刷屏。
+
+4. 调整 Ambience 雪天音效策略：Snowy 天气不再播放降水环境音（即雪天静音）。
+
+5. 【PRO】为 Ambience 添加窗口顶部积雪系统（仅顶层且可见窗口）：
+
+	- Window Top Snow Accumulation (PRO)：启用窗口顶部积雪。
+	- Window Top Snow Accumulation Rate (PRO)：积雪累积速率倍数。
+	- Window Top Snow Melt Rate Non-Snow (PRO)：非雪天积雪融化速率。
+	- Window Top Snow Shake Loss Rate (PRO)：窗口移动时积雪抖落速率。
+	- Window Top Snow Max Thickness (PRO)：顶部积雪最大厚度。
+	- 机制说明：窗口位置发生变化时会抖落积雪；雪越大覆盖率和厚度越高；非雪天会逐渐融化。
+
+6. 修复窗口顶部积雪在部分环境下不可见的问题：改进窗口坐标适配、可见性判定与覆盖绘制，并放宽积雪速率上限（支持更高累积速率）。
+
+7. 优化窗口顶部积雪交互与表现：
+
+	- 修复积雪断续线每帧随机抖动的问题，改为稳定分段（同窗口同位置图案保持一致）。
+	- 积雪段改为圆角矩形并增强明暗层次（上亮下灰），提升观感。
+	- 增加遮挡判定：仅在窗口顶部实际暴露区域绘制积雪，避免被上层窗口完全遮挡时仍显示。
+	- 积雪清除规则完善：
+		` 关闭 Ambience 或关闭积雪开关时清空全部积雪。
+		` 窗口最小化/最大化/ShowCmd 状态变化时清空该窗口积雪。
+		
+8. ---分割线--- 切换到 lyalex-dev-integrate 分支，将支持 raylib 多窗口
+9. 为 Config 添加配置项：
+
+	Check Module Toggle When Startup：启动时是否检查部分模块的启用状态。
+	Backup Profile Config：是否保存 *.backup.json 备份
+    Load Profile Backup On Main Read Failure：主配置读取失败时是否回退读备份
+    Notify When Profile Backup Loaded：从备份回退加载时是否弹通知
+    Profile Backup Cooldown (ms)：备份最小间隔（默认 90000）
+	
+10. 将托盘右键菜单改为异步处理，防止卡死客户端。
+11. 为 AntiClose 添加控制台conhost保护。
+12. Minecraft Utils 日志输出增强：支持将单行内拼接的多条日志（如重复 [Render thread/INFO]）自动拆分；支持将 `\n` / `\r` 转义为换行并逐条输出到所有输出模式。
+13. Live Stream 新增 `Gift Trigger Default Command Cooldown (ms)`，默认命令触发加入冷却控制；冷却期间自动进入队列并按时间异步处理。
+14. 重构 Bili 直播弹幕发送为统一异步队列，新增 `/bili live clcq` 与 `/bili live cq` 子命令（list/show/display/clear/pause/resume/add/direct），并支持队列持久化恢复。
+15. Chat Queue HUD 支持显示 Minecraft 队列 / Bili 直播弹幕队列 / 双队列，新增双列左右布局配置；HUD X/Y 现以中心锚点定位，双队列显隐切换带坐标缓动动画。
+16. 修复 Language/语言 改为其他繁体后GUI翻译十分卡顿的问题。
+17. 优化 Dropdown ClickGUI / 灵动岛渲染。
+18. 添加 /<moduleName> <keyName> <rawValue...> 修改模块配置的命令快捷写法。
+19. 修复 Dropdown Integration 下 ComboBox 未展开文本不翻译的问题。
+20. 修复 Keystrokes 的 Box Opacity 无法控制下面鼠标按键的不透明度的问题。
+21. 为 Keystrokes 添加配置项：
+
+	Pressed Box Opacity (0~1)：按下的框的不透明度
+	Outline Opacity (0~1)
+	Outline Opacity (0~1)
+	Text Opacity (0~1)
+	
+22. 修复 BetterLyrics 从其他模式切换到 Hook Render 时不注入的问题。
+23. 添加布尔型数据项的直接切换命令：/<moduleName> <keyName>
+24. 添加模块：Power Saving，节能模式。
+
+	Forbid Some Modules 开启时会拦截：MotionBlur / Shader(Shaders) / WarpUI / HUDBlur / GUIBlur。
+    Weak Rendering 开启时禁用阴影渲染和 Flow 流动着色。
+    Limit FPS 生效逻辑：忽略 Config 的 Max FPS 作为上限来源，按该值限帧；若该值大于 Config.Max FPS，则自动降为 Config.Max FPS 的一半。
+    
+25. 给 Ambience 补上雨声淡入淡出。
+26. 开启 Lyrics Physics 将自动准备 BetterLyrics + Audio Visualizer
+27. Console 个性化关键项（字体、背景样式、标题栏颜色等）改动后会立即重应用。Console 开着时检测到控制台被销毁，会自动关闭模块并通知。用户再开启 Console 时，若控制台已销毁，会自动重新创建（对齐 Existence 行为）。
+28. Dropdown ClickGUI 新增底部横向滚动条（可拖动）。ClickGUI Wheel Action = Vertical Move / Old 时，按住 Shift + Wheel 会横向滚动。
+29. 左下角提示新增 Shift + Wheel: Horizontal Move。
+30. 为配置项的 Ctrl+G / Ctrl+T / Ctrl+O / Ctrl+Shift+O 的对话框都加上了顶置，防止找不到。
+31. 修复 Ctrl+G 打开颜色选择框并完成操作后，在客户端无焦点时按键无法打开GUI的问题。
+32. 修复 /gui /gui toggle 命令崩溃的问题。
+33. 【PRO】将自动感谢看门狗放在了自动嘲讽的前面。
+34. 修复字符串输入框Ctrl+C, Ctrl+V会有额外字符输入的问题。
+35. 现在 BetterLyrics 启用后如果 Display Mode = Island 时自动启用灵动岛。
+36. 【PRO】修复了 AutoL 玩家名带中括号自动跳过的问题。
+37. 修复了 Dropdown Integration 模块卡片中按上下箭头无反应的问题。
+38. 修复 ChatQueue 发送聊天时 KeyDisabler 在超时分支可能无法正确恢复的问题，避免 A/W/S/D/Space/Shift 长时间被禁用。
+39. 为 Developer 添加配置项：MC Send Chat（默认关闭）。开启后会输出发送聊天流程的 DebugInfo，并让 MinecraftUtils 的模块列表额外信息在处于游戏 GUI 时显示 `GUI`。
+40. 为 Chat Queue 添加配置项：Clear Clipboard After Sending（默认开启），可控制发送后是否清空剪贴板。
+41. IRC 登录流程增强：启用 IRC 时若未设置有效名称，将弹出输入框要求输入用户名；输入取消或校验失败将自动回退并保持 IRC 关闭。
+42. IRC 新增上下线日志机制：启用时自动发送上线消息，关闭 IRC 或客户端退出时发送离线消息；消息协议新增兼容字段（旧版本仍可正常接收显示）。
+43. IRC 上下线日志支持冷却与限次保护：新增 `Presence Log Cooldown (s)`（默认 300 秒）；当文本数据库当日更新额度耗尽时自动停止发送上下线日志。
+44. 为 Developer 添加配置项：`Disable IRC Log Message`（默认关闭）。开启且 Developer 模块启用时，IRC 不再发送上下线日志。
+45. IRC 消息拉取新增上下线事件显示：识别上下线事件后自动显示 `{username} joined.` / `{username} left.`，并支持字典汉化。
+46. IRC 新增在线列表能力：`/irc list`（需启用 Developer 模块）可查看当前在线用户名与在线时长；使用全局在线表以减少文本数据库请求次数，并补充异常与脏数据清理。
+47. 调整 MinecraftUtils 输入法控制：Input Method (Game)=Off 时，进入 MC 窗口改为静默触发 DisableIME；并新增 Input Method (Command)（Ignore/Off），仅在命令键触发且 GUI 刚打开时处理输入法。
+48. 修复 ChatQueue 发送偶发“打开聊天栏后数秒才粘贴”的卡顿：为设置剪贴板增加快速重试与超时失败保护；并将 Block Keyboard Duration (ms) 改为独立超时强制关闭。
+49. 调整 Console 在 Module Toggle Mode=Visibility 下的启动行为：若 Console 模块默认关闭，则客户端启动时自动隐藏控制台窗口。
+50. 为 Arraylist 添加配置项 Preset（默认 Custom，含示例预设框架）；切换到非 Custom 预设时会自动应用对应配置。为 Mouse Teleport 添加配置项 Sound Path 与 Sound Volume，并完善路径回退与错误提示。
+51. 修复 Arraylist Preset 切换后不生效的问题：支持从 ComboBox/字符串两种值来源应用预设，并在无效预设时给出提示。
+52. 为 Arraylist 添加配置项 Extra Info Style（Off / - / () / [] / <>），用于控制模块额外信息显示样式（例如 `Module [Info]`）。
+53. 修复 AudioVisualizer 无法正常显示的问题。
+54. 修复 MinecraftUtils 在前方因为模组出现的时间戳被识别为玩家发言的问题。现在会自动去除时间戳。
+55. 更新 HUD 与歌词：Custom HUD 每个 Text 元素现支持 HudEditor 独立拖拽；Better Lyrics 新增 `Karaoke (PRO)` 显示模式并自动启用 `Karaoke` 模块；新增 `Karaoke`（PRO）模块，支持 Single/Double、已读/未读颜色（含 Flow）、双排间距/高低差、入场/退场动画、翻译显示及 HudEditor 锚点拖拽。
+56. 修复在系统通知栏上下文菜单中，点击 Open ClickGUI 选项时造成客户端崩溃的问题。
+57. 修复在每次快捷键激活 ClickGUI 或系统通知栏激活 GUI 时，鼠标光标异常（变成忙碌/转圈 状态）的问题。
+58. 在主线项目以外尝试实现 IPC 和插件市场系统，目前还在内部原型开发和测试阶段。
+59. 调整 AI 的 PearAPI 接口适配：`https://api.pearktrue.cn/api/xfai` 改为 GET 方式，且仅传递 `message` 参数；不再对 PearAPI 发送 OpenAI 兼容格式的 JSON 请求。并将 PearAPI 模型纠正为 `SparkLite`。
+60. AI Settings 新增类型 `ApiHz`，并新增配置项：`ApiHz Model`（默认 `BaiduLite`）、`ApiHz Custom ID`、`ApiHz Custom Key`。支持模型：`BaiduTiny` / `BaiduLite` / `BaiduSpeed` / `SparkLite`，均使用 GET 参数 `id`、`key`、`words` 请求，不使用 OpenAI 兼容格式。
+61. 补充上述 AI 相关配置与模型的字典汉化。
+62. 修复 AISettings=Local 且 `/chat` 走流式时偶发 `{"text":""}` 导致 `GetAIResponse extract data failed: content not found` 的问题：流式回调现在会累计正文并作为最终文本返回。
+63. 为 Developer 添加配置项：`ApiHz Error Debug Output`（默认关闭）。开启后当 ApiHz 返回非 200 且包含 `msg` 字段时，会自动提取 `msg` 并 `DebugWarning` 输出；同时适配 PearAPI 新响应结构，优先读取 `data.answer`。
+64. Live Chatter 兼容性限制：当 AI Settings 选择不支持 OpenAI 格式的 AI（如 PearAPI / ApiHz）时，`AI Response Contexts Enabled` 将自动关闭，并弹出警告提示。
+65. Agent 兼容性限制：当 AI Settings 选择不支持 OpenAI 格式的 AI（如 PearAPI / ApiHz）时，`/agent` 相关功能将直接拒绝执行并输出错误信息。
+66. 给 FileManager 添加了扩展菜单，读取系统注册表。
+67. 修复 FileManager 按大小排序和按修改时间排序搞反的问题。
+68. 新增模块 Nick Generator，并放入 ClickGUI 的 Misc 栏，位置在 Encryptor 下方。
+69. Nick Generator 增加命令：/nickgenerator <mode>（支持 english / neteasemc / normalrandom / japaneserandom）。
+70. COMMANDS.txt 补充 /nickgenerator 命令用法说明。
+	
+------------------------------------------------
+v1.0.3
+2026/2/14
+
+1. 添加命令：
+
+	/findwindow
+	/selectwindow
+	/time set
+	/time setonce
+	/time sync
+	/time restore
+	/time offset
+	/time offsetonce
+	/time memory
+	/time accel
+	/time speed
+	
+2. 尝试修复 TimeManager 模块设置时间有时会发生错误的问题。添加时间修改数据的持久化。
+3. 为 TimeManager 的 Mode 模式添加：Accelerated，仅加速模式。
+4. 修复按 Ctrl+F 进入搜索界面可能会留一个f字符的问题。
+5. 【PRO】为 Island 的 Lyrics Effect 添加更多的入场特效。修改现有的特效。更加优雅了。
+6. 【PRO】添加 MusicOverlay 的假连接状态判断，会自动重连。
+7. 修复 Arraylist 在开启 Side Bar 时偶现不显示的问题，优化了背景/阴影绘制对齐。
+8. 为 Arraylist 添加配置：
+
+	Side Bar Text Gap：控制侧边条与文字最右侧距离
+	Side Bar Style：侧边条样式（Disconnected / Continuous）
+	Background Horizontal Padding：控制背景左右留白
+	Background Height Mode：背景高度模式（字号+行距 / 仅字号）
+	
+9. 允许 HudEditor 下将 Arraylist 拖出屏幕一部分（Side Margin 允许为负值）。
+10. 修复 Arraylist 文本颜色为 Flow 时，Side Bar 未使用流光着色器的问题。
+11. 为 Arraylist Text Color 新增动态配色：Aurora / Ocean Breeze / Peach Bloom / Mint Dream / Sunset。
+12. 修复 Arraylist 在大 Line Gap 下文本、背景、Side Bar 的纵向错位问题；修复 Background Height Mode=Font Size 时高度异常。
+13. GUI Shadow Rendering Method 新增 Outdated / New（并保留 Old）；并将 Arraylist 背景阴影统一接入全局阴影渲染策略。
+14. Arraylist 新增 Entry Exit Animation：Off / Normal / Elastic / Back；优化 Elastic 回弹强度，Back 为更自然的单次回弹收敛。
+15. 修复 New 阴影与 Island 背景图相关渲染问题：阴影改为低开销且内深外淡的渐变方案，并补充 Island 背景图的 Wrap/Scissor 状态隔离，避免影响其他 HUD 绘制。
+16. 进一步修复 New 阴影与 MusicOverlay 波形：New 改为低层数圆角描边渐变（圆角/非圆角都为柔和角），修复 Simple Wave 强度输入与插值算法，恢复动态起伏效果。
+17. 优化 New 阴影观感与交互体验：改为无缝填充分层阴影，新增 Music Overlay 封面切换动画（Loading/Fade），并为 ClickGUI 滑动条加入释放冷却防误触。
+18. 继续修复阴影与滑动条交互：New 阴影改为高密度重叠圆角描边环（减少缝隙且不压暗内部），并将滑动条释放冷却统一接入 Dropdown（Old/Integration）与 Neverlose 的左键交互路径。
+19. 加宽了部分 UI 的滚动条，方便用户操作。
+20. 【PRO】修复了 MusicOverlay 封面切换淡入淡出时出现 wormwaker.png 的问题。
+21. 修复 Keystrokes2 的 Rain Effect 长按某一个按键时该键原有的矩形停止运动的问题。
+22. 修复了 Arraylist 在客户端启动时的强制刷新。
+23. 修复了通知正文超长时，控制台不输出完整文本的问题。
+24. 为 Keystrokes2 添加配置项：
+
+	Rain Effect Coordinate Mode: 雨效果坐标模式。
+	
+		` Follow Key Box
+		` Independent
+		
+25. 修复了 Keystrokes2 的 Rain Effect 长按某一个键时定长截断的问题。
+26. 【PRO】为 AutoL 添加配置项：
+
+	Player Blacklist Keywords (Sep With Semicolon)：玩家黑名单关键词（用分号分隔）。玩家名只要包含一个关键词，就不会嘲讽他。
+	
+27. 【PRO】为 AutoL 的摔落嘲讽补上“从 梯子/藤蔓 等摔了下来”的中文检测。
+28. 【PRO】为 AutoL Preset 添加新预设： Normal English
+29. 【PRO】修复 AutoL 无法嘲讽 Bed Destruction / Team Elimination 的问题。
+30. 修复 AutoText 未启用时仍 Auto Thank Watchdog 的问题。
+31. 【PRO】添加 AutoL 对烧死/岩浆烫死的嘲讽。添加配置项：
+
+	Includes Burnt
+	Includes Lava
+	
+32. 修复开机时网易云自动重连导致消息刷屏的问题。
+33. 修复 Island 在双行文本场景下的宽度计算错误，避免首行文本被截断。
+34. 【PRO】添加 CompileESP 模块：监控常见编译器进程（Java / C / C++，支持 MSVC/GCC/Clang），在编译开始和结束时发送通知。
+35. 【PRO】为 CompileESP 添加可配置项：开始/结束通知模式、PID/命令行/耗时显示、编译器进程白名单/黑名单、检查间隔。以及各种HUD配置项。
+36. 为 Quick Run 添加配置项：Unknown Command Auto Resolve，可以给 命令行的未知命令用 Everything 自动检查一遍，如果有搜索结果则采用结果中的文件进行运行。如果有多个结果，则会让用户进行选择并存入记忆。
+37. 为 Config 添加配置项：
+
+	Limit FPS When Minecraft Focused：我的世界聚焦时限制帧率
+	Minecraft Focus Max FPS：我的世界聚焦时最大帧率
+	Lightweight Draw When Minecraft Focused：我的世界聚焦时轻量绘制
+	
+38. 【PRO】略微修改 MinecraftUtils 的 SaveMoveKeys 逻辑。防止一直占用。且默认值改为 false。
+39. 为 Typewriter 添加配置项：
+
+	Auto Send Method: 自动发送的方式。
+	
+		` Simulation: 模拟按键，之前的方式。
+		` WMessage: 窗口消息。
+		
+40. 为 ClipboardESP / SecurityESP 添加众多配置项，整改视觉，可以高度定制。支持 HudEditor 拖曳。添加为鼠标让位。
+41. 为 ClipboardESP 添加图像预览功能。以及丝滑的缓动动画。
+42. 完善了 LiveStream HUD 的动画。添加横向缓动。
+43. 修复了客户端启动 LiveStream 模块时仍会通知一遍直播间观众入场信息的问题。
+44. 修复了灵动岛因为圆角程度大导致遮挡部分文本的问题。
+45. 【PRO】修复 AutoL 因为多实例导致的冲突问题。
+46. 添加模块：ProcessManager 进程管理器，成为第二个 App。
+47. 让 AntiSpy 的 AntiMicrophone 为 Mute 时禁用模块自动给麦克风取消静音。
+48. 修复 ClipboardTweaks 的 Punctuation Changes=Random 时会造成内容重复的严重问题。
+49. ClipboardTweaks 的 Chinese Traditionalization 改为简繁转换 Combobox，取名 Chinese Conversion
+
+	` Off
+	` Traditional
+	` Simplified
+	` Japanese: 和氏汉字
+	
+50. 【PRO】为 Clipboard Tweaks 添加新配置项：
+
+	Prefix Mode (PRO)
+		` Custom / Random Normal / Random Japanese
+	Suffix Mode (PRO)
+		` Custom / Random Normal / Random Japanese
+    Prefix Custom (Sep With Semicolon)
+    Suffix Custom (Sep With Semicolon)
+    Prefix Random Length Rate
+    Suffix Random Length Rate
+    
+    Invisible Obfuscation (PRO)
+    
+		` Off
+		` Average: 每个字符间插入随机零宽字符
+		` Random: 随机间隔插入随机数量零宽字符	
+		
+	Second Round Chinese Simplification (PRO)：中文二简字转换。将会在 Chinese Conversion 操作之前转换。
+	注意！二简字由于编码特殊，大多数字都无法在移动设备上显示，请谨慎开启。
+
+
+51. 为 Island 添加配置项：
+
+	Show Lyrics Translation: 是否显示译文。
+	Translation Source: 翻译源。
+	
+		` Basic: 对于 BetterLyrics 模式=OCR时，取正文的下一行作为译文；模式=HookRender时，取接收的接下来的一句作为译文。
+		` Driver (PRO): 用DLL直接获取译文，无论桌面歌词是否开启译文显示都可以获取。
+		` Manual: 客户端自己对原歌词进行翻译。即用 Translator 翻译器模块。如果启用这个选项，则会自动打开 BetterLyrics 的 Translation，你可以自行选择语言。
+		
+	Translation Position: 译文放在哪里。
+	
+		` Below
+		` Above
+		` Override: 直接替代原文的位置。
+		
+	Translation Gap: 原文和译文的间隙。
+	Translation Font Size Rate: 译文字号相较于原文的比例。
+	Translation Opacity Rate (0~1): 译文不透明度比例。注意改为1时还是会比原文深一点。
+	Center Main Lyric With Translation：开启后，会在正文的另一侧留下空白，让正文在灵动岛垂直方向上居中。
+	Smooth Lyrics Interrupt (PRO): 【PRO】更丝滑的歌词打断动画（专业版）
+	
+	Lyric Per-Char State (PRO): 【PRO】逐字歌词模式。
+	
+		` Off
+		` Animation: 控制入场动画。
+		` Tint: 染色。
+		` Fade: 控制不透明度。
+		
+	Lyric Per-Char Update Interval (ms) (PRO): 【PRO】逐字歌词更新间隔（毫秒）
+	Lyric Per-Char Unread Opacity (0~1) (PRO): 【PRO】逐字歌词未读部分不透明度 (0~1)。注意这个仅对 Fade 模式有效。
+	Lyric Per-Char Tint Color (PRO)：【PRO】染色逐字歌词的颜色。
+	Per-Char State Affects Translation (PRO)：【PRO】逐字歌词是否影响译文。
+	
+	
+52. 为灵动岛添加栈结构，使得某一状态在被打断后可以恢复。
+	
+53. 为 Config 添加配置项：
+
+	Client Display Region (Restart to Apply)：客户端展示区域（重启生效）
+	
+		` Single Monitor: 单块显示器。
+		` Virtual Desktop (All Monitors): 虚拟桌面，所有的显示器拼接起来的矩形。由系统设置决定。
+		
+54. 为 Arraylist 添加配置项：
+
+	GUI Integration Performance Mode：GUI打开时，降低功耗。有助于提高帧率。
+
+55. 优化了 ClickGUI/Arraylist/Notification 的绘制，提高了很多帧数。
+56. 为 Notification 添加新的 Metro 风格：Lite
+
+
+------------------------------------------------
+v1.0.2
+2026/2/12
+
+1. 修复了 Island 在空闲的时候仍折叠字符串导致图片插入失败的问题。
+2. 添加 /bili live setarea 的分区名称模糊匹配支持。有歧义时将不会自动匹配并输出错误信息。
+3. 将 Streamer 模块的额外信息改为当前的分区名称。
+4. 修复 BetterLyrics 展示模式为 Island 时有时候会出现不透明度持续过低导致无法显示的问题。
+5. 现在使用 /bili live setarea 设置分区时，将会一同修改 Streamer 模块的模块配置，防止分区被立即改回去。
+6. 修复 Island 的 Sync Title Status / Sync Actionbar Status 的闪烁现象。
+7. 添加命令：
+
+	/arraylist
+	/module hide
+	/module show
+	/module showall
+	/module hidden
+	/module query
+	/module list
+	
+8. 为 LiveStream 的 g.live_stream_info 添加互斥锁防止崩溃
+9. 为 OpacityChanger 模块的不透明度设置添加窗口属性（Prop），以实现重启客户端仍能获取不透明度。
+10. 为命令行添加更智能的补全，例如 /config set autoc<Tab> 就能补全出AutoClicker，后面的配置项也能补全。还有很多 <hprocess> <hwnd> <path...> 都可以补全了。
+11. 略微优化渲染。
+
+------------------------------------------------
+v1.0.1 [only Pro]
+2026/2/12
+
+1. 为 Keystrokes2 添加配置项：
+
+	Show Exit Animation：展示退场动画
+	Exit Animation Duration (ms)：退场动画时长（毫秒）
+	
+2. 如果通知消息内容包含换行符，现在只会取第一行并添加省略号。
+3. 为 Notification 添加配置项：
+
+	Notify Max Length: 通知最大长度
+	
+4. 进一步完善 BetterLyrics 注入/卸载DLL的逻辑。
+	
+------------------------------------------------
+v1.0.0 [only Pro]
+2026/2/12
+
+1. 延长了 CloudMusic 等待启动的时间且改为异步。
+2. 修改 CloudMusic 查找网易云路径的逻辑，先考虑 Custom Directory 配置项再进行搜索。并接入 Everything。
+3. 修复了 BetterLyrics 注入网易云时的短路径判断逻辑。
+
+------------------------------------------------
+v0.9d
+2026/2/2
+
+1. 现在 ClickGUI 风格从 Imgui 换成其他的时，会自动重新启动客户端，防止无法开启 Restart 模块
+2. 添加命令：
+
+	/config ui
+	/mclog test
+	/privatewindow check
+	/privatewindow why
+	/privatewindow diagnose
+	【PRO】/bili comment recv
+	【PRO】/bili comment recvui
+	
+3. 为 GUI 选项添加配置项：
+
+	Anti Aliasing Intensity (0~1): 抗锯齿强度。
+	Sliders: 滑动条模式。
+	
+		` Always: 数值类型都配有一个滑动条。最大最小值仅供参考，并非专门设置的。
+		` Some: 仅对有明显最大最小值的数值做滑动条。
+		` Off: 不做滑动条。
+		
+	Slider Only Editing: 是否仅在编辑值的时候显示滑动条。
+	Module Option Scroll Bar: 模块配置是否启用滚动条。不过无论是否开启，你都可以使用鼠标滚轮进行滚动。
+	Tab Expand Animation Duration (ms)
+	Tab Animation Expansion: 每一列在播放动画时是否播放展开动画。
+	Chat Box Max Count: 聊天框最大数量。
+	
+4. 开始给 GUI 的数值配置项添加滑动条。对于同时具有最大值最小值的模块配置，调节过程会始终保持最小值<=最大值。
+5. 【PRO】修复了 AutoText 没有启用的情况下启用 Auto Login / Auto Register 仍会触发的问题。
+6. 【PRO】多次完善了 AutoL 的相关词库。
+7. 修复 TimeDisplay 的新日子提示 New Day Notification 失效的问题，并保证在00:00报时之后而不是同时。
+8. 为 Sound 音效配置添加配置项，添加了非常多的音效：
+
+	Option Sound Enabled：启用选项各种音效，会在配置项编辑、修改等的时候播放。
+	Top Tab Sound：顶部选项卡音效
+	Profiles Page Sound：档案页面音效
+	About Page Sound：关于页面音效
+	Startup Sound (PRO): 【PRO】客户端启动音效（专业版）
+	
+9. 修改了部分 Sound 音效配置的默认值。
+10. 为 Screenshot 添加截图音效。
+11. 修复 Combobox 没有折叠动画的问题。
+12. 修改 LiveStream 的弹幕接收最大允许延迟的默认值为60秒，防止B站时间和本地时间差的太大导致无法接收弹幕。
+13. 【PRO】为 AutoL 添加配置项：
+
+	Includes Spear Penetration：包括长矛穿刺嘲讽
+	Includes Mace Smashing：包括重锤压扁嘲讽
+	
+14. 阻止了 ClipboardTweaks 和 AISettings 的间接递归会导致死循环的问题。
+15. 现在文本编辑框支持使用左右箭头/Home/End移动光标了，也支持使用Delete删除光标后面的字符了。
+16. 为 Speaker 添加配置项：
+
+	Japanese Transformation：日语转换，自动将日语转换成罗马音使得不支持日语朗读的系统讲述人也可以以英文方式朗读日语。注意：汉字目前无法使用日语方式朗读。
+	
+17. 为 Dropdown 下拉式 GUI 的模块分类的展开和折叠添加了动画。
+18. 修复了偶尔发作的一个 MeasureTextEx 导致的崩溃漏洞。
+19. 修复了 SessionHUD 在 HudEditor 启用时仍能为鼠标让位的问题。
+20. 为 Dropdown GUI 整体/模块配置卡片，以及 Config/GUI/HUD/Sound/Profiles UI 的滚动条，以及 Neverlose GUI 的左侧Tab的滚动，右侧区域的滚动条，以及 FileManager 的滚动条。
+21. 修复 FileManager 图标风格不为字符时无法正常显示图标的问题。
+22. 将 Dropdown 老式配置界面在编辑框编辑时点击外面的行为从“放弃编辑”改为“完成编辑”。
+23. 修复 Dropdown Integration 配置界面没有的编辑框编辑时点击外面没有任何行为的问题。
+24. 给 FileManager 文件管理器 UI 的路径的每一段都添加了点击逻辑，可以快速跳转文件夹。
+25. 为 Dropdown Profiles UI 的各个操作按钮添加悬浮文字。
+26. 为 FileManager 添加配置项：
+
+	Open Selected With Single Click: 单击打开选中文件。打开后，鼠标悬浮在选中文件时会出现下划线，点击一次即可打开。该选项默认关闭，即需要双击才能打开。
+	
+	【PRO】
+	File Time Colorful Highlight (PRO): 文件时间彩色高亮（专业版）
+	Show File Time Difference (PRO): 显示文件时间差（专业版）
+	
+27. 为 MinecraftUtils 添加了更多的非法词汇检测。
+28. 将 IRC 的 Taboo Filter 改成屏蔽词库的高级过滤。
+29. 修复 FileManager 中以 Ctrl 开头的快捷键失效的问题。
+30. 修复 FileManager 右键菜单中强制删除文件失效的问题。
+31. 修复 Arraylist 在启动时对齐失败的问题。
+32. FileManager 在切换标签页时，首先将使用以前的缓存，而不是等待刷新一次。
+33. 修复 FileManager 在同一文件夹中复制文件粘贴导致源路径和目标路径相同的问题。现在会加编号，和资源管理器行为相似。
+34. 修复 ChatBox 的动画等问题。
+35. 将 AutoLiveChatter 模块重命名为 LiveChatter，并将 LiveStream 模块的弹幕部分分到 LiveChatter 模块。重命名部分配置项。
+36. 为 Config 添加配置项：
+
+	Remove Outdated Module Options：移除过时的模块配置项。如果一个模块配置项key在默认配置里面没有，则表示已过时。
+	
+37. 现在在使用 BiliSettings 登陆B站以后，会自动填写 LiveStream 的房间号，主播ID以及 BiliFans 的自己的UID并提示。
+38. 修复 QuickCommand 单例模式下 Chat Box 创建一次后无法再次创建的问题；单例模式关闭时无限创建的问题。
+39. 修复 DisableConsoleModes 函数
+40. 修复 ChatBox 在回车时需要等待动画结束后才返回的问题。
+41. 修复控制台快速编辑等模式禁用失败的问题。
+42. 【PRO】暂时删除了 WarpUI 的 Camera Roll，因为交互映射修不好。
+43. 【PRO】为 WarpUI 的 Projection 重新添加了两种曲面，并修改视觉参数使得效果让人满意。
+44. 为 PrivateWindow 添加了对特殊窗口的判定，如果是则跳过，尝试防止在关闭模块后出现白色幽灵窗口
+45. 修复 BetterLyrics 注入DLL失败始终提示DLL找不到的神秘问题。
+46. 【PRO】修复 NL GUI 左侧滚动后顶部和底部有重合的问题。
+47. 【PRO】修复 NL GUI Settings 里的卡片标题没有汉化的问题。
+48. 完善 /config 命令，添加了模糊匹配、交互子命令等高级功能。使用 /config ui 命令体验。
+49. 【PRO】修复 NL GUI 无法按 Ctrl+S 保存的问题。
+50. 纠正 AutoClicker 的一个配置项拼写错误：TargetKey Hold Threshould Time → TargetKey Hold Threshold Time
+51. 为两种GUI的搜索界面添加搜索模式按钮，可以搜索模块配置项了。
+52. 为 LiveStream 添加配置项：
+
+	Auto Toggle LiveChatter Module：自动联动直播弹幕模块
+	
+53. 修复因客户端重启导致 Bili Fans 无法获取新增粉丝昵称的问题。采用 Record 临时存储缓存。
+54. 修复 Keystrokes2 的 Rain Effect 开启时某一个键持续按住的时候矩形不受高度限制的问题。
+55.【PRO】为 AutoL 的 Preset预设 添加：Normal Chinese
+56. 修复 /music 播放.wav 音频的部分路径编码错误问题。
+57. 将 AntiCapture 的 HUD 默认值改为 false。
+58. 尝试修复客户端任务栏图标时常无法加载的问题。
+59. 修复 GUIBlur 在模式调为 Acrylic 时关闭GUI仍模糊的问题。
+60. 修复 Keystrokes/Keystrokes2 在 Give Way to Mouse 关闭时鼠标经过仍消失的问题。
+61. 修复 Dropdown GUI 老版配置界面的纵坐标错位问题。
+62. 修复 Keystrokes2 在 Hud Editor 启用后拖拽无效的问题。
+63. 给 Dropdown GUI 老版配置界面添加了高度适配，防止过高超出屏幕。
+64. 为 Island 添加配置项：
+
+	Max Width Rate (0~1)：最大宽度占比，防止太宽超出屏幕
+	
+65. 修复 CaretBrowser, HoverFocus, NoAnimation, MouseTrails 的开关超时问题。
+66. 为 HoverFocus 模块添加配置项：
+
+	Bring to Top: 是否将窗口带到顶部（修改了Z序）
+	
+	修复超时时间的同步错误。
+	
+67. 为 Mouse Trails 添加配置项：
+
+	Trails：轨迹数量，范围2~16。
+	
+68. 删除 NoAnimation & MouseTrails 之前无意义的配置项。
+69. 实装 Reminder，提供简单的每日/节日祝福。可以自行探索。
+
+------------------------------------------------
+v0.9c [only Pro]
+2026/1/17
+
+1. 将 BetterLyrics 的模块切换改为异步。
+2. 修复了 Shell 开启时可以关闭 Console 的问题。由于 Shell 采用了 replxx 新版终端方式，关闭控制台再打开会导致问题，所以直接禁用关闭控制台。需要先输入 /break 关闭 Shell 才行。
+3. 对 IRC 用户名新增了无效字符和长度判定。以及同一计算机的用户不得创建多个用户昵称。
+4. 为 Arraylist 添加配置项：
+
+	Language：可以单独调整 Arraylist 的语言了
+	
+	` Follow Global: 跟随全局语言
+	` English
+	` 简体中文
+	
+5. Minecraft Utils 新增对 IDEA runClient 的实例的判定。
+6. 为 Streamer 的 Bili Live Area 分区添加更多预设：
+
+	Minecraft, Terraria, Science, Console Games, Virtual 等。
+	
+7. 在 Streamer 模块开启时，添加在修改分区选项时自动调用 API 更新分区。
+8. 添加命令：
+
+	【PRO】/everything
+	/findfile
+	/findfileb
+	/bili fans
+	/bili live chat
+	/bili live getarea
+	/bili live gettitle
+	/encryptor
+	/decryptor
+	【PRO】/what is
+	【PRO】/wiki
+	【PRO】/word
+	【PRO】/mccolor
+	【PRO】/mccolorcopy
+	
+	修改了下面命令的用法：
+	/bili live addchatter/chatter/leetchatter
+	
+9. 添加模块： Everything ，对接软件 Everything。使用 /everything 命令查看更多。
+10. 【PRO】修改自动嘲讽和检测发言的调用顺序，可以规避一些特殊情况。
+11. 【PRO】修复 <Player> Text 句式中如果Player含空格则不会被当成发言的问题。
+12. 【PRO】修复自动登陆重复密码的问题。
+13. 【PRO】为 AutoL 添加配置项：
+
+	Detect Speak：检测发言方式。
+	
+		` Pattern: 传统的文本样式检测。
+		` AI: 使用人工智能进行提取和判断。（注意：如果你配置的AI不是很聪明，就不要使用，请使用上面的Pattern模式）
+		` Mixed: 使用人工智能判断是否为发言，用传统文本样式提取文本。
+		
+	为自动嘲讽添加摔死的嘲讽。
+	Includes Falling: 包括坠落（原版的摔死提示，包括被石笋刺穿）
+		
+14. 为 Console 控制台添加配置项：
+
+	Module Toggle Mode：模块切换模式。
+	
+		` Visibility: 可见性（已改为默认项）。切换控制台模块，切换的是控制台的可见性。这意味着客户端启动时就会创建控制台。
+		` Existence: 存在性（之前的选项）。启用控制台模块就会创建一个控制台，禁用控制台模块就会销毁控制台。
+		
+15. 为了兼容 Windows 7，将 IsProcessCritical 和 IsImmersiveProcess 函数的调用改成了动态调用。
+16. 【WIP】添加模块：CaretBrowser，但是可能效果不明显，应该是对旧版系统或应用有效
+17. 【WIP】添加模块：HoverFocus，和 Auto Focus效果一样但是是 Windows 自带的。会同步系统的设置。
+
+	Hover Timeout (ms): 悬停多久才会切换焦点（毫秒）。
+	
+18. 为 Config 添加配置项：
+
+	Volume: 客户端音量。(0~100）是 Windows 层面真实的进程音量。
+	
+19. 修复了复制文件后在模块配置粘贴的时候崩溃的问题。
+20. 修复 TypingEffects 显示的 % 占位符注入导致崩溃的问题。
+21. 修复 LiveStream 的 Gift Check。意味着可以检测直播间礼物了，【PRO】版可以使用自定义的礼物触发器。
+22. 完善了替代词库，加入了更多的中国方言、网络用语、英文缩略语等。
+23. 【PRO】添加模块：WarpUI，实现三维界面，并修正鼠标坐标的映射关系。启用前最好绑定一个快捷键。注意启用后托盘右键菜单将会出现一个选项叫“禁用空间变形 Disable WarpUI”。
+24. 为 Clipboard Tweaks 添加配置项：
+
+	Notify: 是否通知开始和完成。
+	Update Cooldown (ms): 监视剪贴板的冷却时间。
+	AI Transformation: 人工智能变换。注意这层变换会最先进行。将当前文本加上提示词交给AI处理，变为AI的回复。
+	AI Transformation Prompt: 人工智能变换提示词
+	Encryptor：将结果再交给加密器加密一次。该操作为最后进行。加密选项请在 Encryptor 模块设置。
+	
+25. 修复其他模块调用 Clipboard Tweaks 的文本加密仍会复制到剪贴板的问题。
+26. 为托盘菜单添加 Disable WarpUI, Disable Streamer
+27. 为 /timestamp 命令添加时间差显示。
+28. 为 ClipboardTweaks 处理函数添加灵动岛进度条信息。
+29. 修复 /help 对于有子命令的命令只输出第一块帮助信息的问题。
+30. 修复命令行在没有输入子命令的情况下对子命令无法按Tab补全的问题。
+31. 为 NoScreenSaver 添加对相关系统参数的设置。
+32. 修复无管理员权限时在别的高权限窗口下按下后 ClickGUI 开启又关闭的问题。引入了强制冷却时间。
+33. 为 Shell 添加配置项：
+
+	【PRO】为 Theme 添加新的主题：Jackal Pro，专为Pro用户使用。
+	
+	Jackal Pro Subtheme: 【PRO】Jackal Pro 主题的子主题。
+	
+34. 修复 ParseColor 对于 &十六色 的十六进制字母无法解析的问题。
+35. 为 ChatQueue 在 Minecraft 聊天栏发送消息时的复制添加了一层判定，防止崩溃。
+36. 为 BiliFans 添加配置项：
+
+	Show Fans Nickname (PRO)：【PRO】显示粉丝昵称（专业版）
+	
+		` Off
+		` Only Self: 目前只能显示自己的粉丝增加的具体昵称。
+		
+37. 为启动器添加 tar 命令检查。
+38. 修复 LiveStream 的 Max Allowed Chatter Delay (s) 失效的问题。
+39. 貌似修复了透明度叠加导致出现异常透明区域的问题。
+40. 为 WarpUI 添加了变化时的淡入淡出。
+
+------------------------------------------------
+v0.9b
+2026/1/9
+
+1. 添加模块：Session HUD，显示当前 Windows 用户信息，模仿挂端设计。还会有当前的游玩时间，实际是开机时间。
+
+	X Rate
+	Y Rate
+	Hide When Menu On
+	Give Way to Mouse
+	Avatar Scale: 头像缩放。
+	Avatar Circle: 是否使用圆形头像
+	Avatar Opacity (0~1): 头像不透明度
+	Width
+	Background
+	Background Opacity (0~1)
+	Background Round Corners
+	Background Roundness
+	Background Shadow
+	Background Shadow Thickness
+	Background Shadow Opacity (0~1)
+	Background Color
+	Background Shadow Color
+	Text Font Size
+	Text Color
+	Time Info: 是否显示游玩时间信息。
+	
+2. 为 Minecraft Utils 添加对 Lunar Client 的支持（因为日志和游戏目录是分开的，之前的代码不生效）。
+3. 为 Minecraft Utils 添加单人世界进入世界后对玩家游戏名的自动更新。
+4. 为 Minecraft Utils 添加配置项：
+
+	In Game Detection: 游戏中检测方式
+	
+		` Auto: 自动
+		` Cursor Visibility: 光标可见性（高版本）
+		` Mouse Capture: 鼠标捕获 (GLFW)
+		` Window Center: 窗口中心（低版本）
+		
+	Window Center Radius: 窗口中心半径
+	
+	Log Game Chat Output Filter Mode：日志游戏聊天输出过滤模式（针对非法词汇）
+	
+		` Block: 静默阻止。
+		` Replace: 替换词汇为星号。
+		` Warn: 警告。仍输出完整内容。注意警告的时候会显示那个词汇的第一个字符，后面是星号。
+		` Warn & Block: 警告并阻止。
+		
+	Command Key: 输入命令的绑定按键。
+	Inventory Key：背包键
+		
+5. 修复对 Minecraft 玩家名的校验允许非汉字的 utf-8 三字节字符的问题。
+6. 修复 Key Disabler 模式为 Locker (Press End to escape) 时 End 键不敏感的问题。
+7. 为 Key Disabler 模式添加 A,W,S,D,Space,Shift
+8. 为 Chat Queue 添加配置项：
+
+	Block Keyboard While Sending：发送时屏蔽键盘（其实只屏蔽AWSD,Space,Shift），防止你不小心修改消息。
+	
+9. 完善了发送聊天消息的函数，并改为异步。
+10. 【PRO】修复 NL Settings 的卡片按住 Ctrl 点击重置仍报错的问题。
+11. 【PRO】修复 Auto Login / Auto Register 在尖括号的时候检测不到的问题。
+12. Minecraft Utils 同步游戏的按键绑定现已支持低版本的整数按键表示。
+13. Minecraft Utils 添加对游戏真实版本的推断。
+14. 为自动疾跑添加背包打断，指令打断，聊天栏打断，ESC打断
+15. 【PRO】 为 SaveMoveKeys 添加背包按键检测，在低版本很有用
+16. 修复了 Island 电量显示在台式机上数值显示为 255 的问题。
+17. 为加密解密方式添加新方法，请使用 /encrypt /decrypt 命令：
+
+	beast: 兽语
+	abracadabra: 魔曰。由于开源协议影响，该方法需要你外部下载魔曰加密器并配置好 Encryptor 模块的路径。我已经尝试将原仓库移植为C++，点击链接查看仓库：https://github.com/noexcept2005/AbracadabraCpp 编译后将moyue.exe的绝对路径输入到 Encryptor 的 Abracadabra Encryptor Path 中。
+	
+18. 修复了命令行在输入字符后向上滚动到达提示时间时，被直接拉到最底部的问题。以及没有输入时，仍会触发提示的问题。
+19. 为 Target HUD 添加配置项：
+
+	Avatar Circle：圆形头像
+	
+20. 【PRO】为 GUI 选项添加配置项：
+
+	NL User Icon Circle：NL用户图标圆圈
+	
+21. 添加模块：Encryptor 加密器。加密或解密文本然后输出。
+
+	Source: 来源。
+	
+		` Fixed: 固定。
+		` Clipboard: 剪贴板。
+		
+	Fixed Content
+	
+	Operation: 操作。
+	
+		` Encrypt: 加密。
+		` Decrypt: 解密。
+		
+	Method: 加密/解密手段。
+	Copy to Clipboard: 如果成功，是否将结果复制到剪贴板。
+	Abracadabra Encryptor Path：魔曰加密器路径。由于开源协议，无法将加密器整合到客户端中。你需要外部连接指定的加密器。
+	
+	
+22. 修改了 /encrypt 和 /decrypt 文本参数为空的默认行为：先获取剪贴板文本，如果为空才让用户输入。
+23. 添加命令：
+
+	/abracadabra
+	/abracadabracopy
+	/encryptcopy
+	/decryptcopy
+	/bili live create
+	/bili live info
+	/bili live host
+	/bili live setroom
+	/bili live area
+	/bili live areas
+	/bili live settitle【PRO】
+	/bili live start【PRO】: 开播
+	/bili live startsilent【PRO】
+	/bili live stop【PRO】: 关播
+	
+24. 删除了 cross_hatching, mvp 着色器。因为太丑了。
+25. 为 GUI Styler 添加新预设：Old，还原旧版本GUI视觉。以及一种【PRO】专业版用户的视觉：Modern，为GUI提供局部毛玻璃背景。
+26. 现在 Streamer 主播模式 开启后，将会过滤一些字符串的违禁词。包括 Island, Title, Actionbar 等。
+27. 为 Bili Notifier 添加配置项：
+
+	Reply Content Max Length：回复内容最大长度，太长会截断并添加省略号
+	
+28. 【PRO】添加模块：Reminder，会在特定场景下弹出一些通知。
+29. 为 Translator 模式添加：PearAPI，可能不是很稳定，有时候会报 500 错误
+30. 为 Dropdown 下拉式UI的字符串配置项自动反转义，也就是说不需要你手动考虑转义了。同时去除Ctrl+E,Ctrl+U,Ctrl+Q的提示（但是你还是能用）
+31. 为 Dropdown 下拉式UI的模块悬停高亮添加淡出效果。
+32. 为 Notification 的 Prefix Style 添加新预设：
+
+	Simple
+	
+33. 为 MC Display 添加配置：
+
+	【已废弃】Hand 3D Mode：手部三维模式
+	
+34. 为 GUI 添加配置项：
+
+	Module Option Style：模块配置风格，默认值已改为 Integration，可以体验一下新版的 UI。
+	
+		` Old: 旧版，独立页面
+		` Integration: 合并到UI中
+		
+	Module Option Integration Item Max Count：模块配置集成项目最大数量（防止过长，越小越短）
+	Save Integration Options Status Data：保存集成选项状态数据
+	Reset Button Confirmation: 重置按钮确认（取代之前的NL Reset Button Confirmation）
+	
+35. 为 HUD Blur 添加配置项：
+
+	Dropdown GUI Background (PRO)：下拉式 GUI 背景（专业版）
+	
+36. 修复 Tab Animation Delay 较高时 GUI 关闭动画被提前掐断的问题。
+37. 将 Time Display 的 Half Hour Notification 有关的配置项都改名为 Time Announcement，因为不一定是每半小时了。
+添加配置项：
+	Time Annoucement Mode: 报时时间模式。
+	
+		` Half Hour: 跟以前一样，半个小时
+		` Hour: 整点报时
+		` Custom: 自定义规则。
+		
+	Time Announcement Custom Rules (Sep With Semicolon)：报时自定义规则（用分号分隔）
+	你可以使用通配符*匹配一位数字。例如：**:**, **:20, 1*:30
+	
+38. 为 Minecraft Utils 游戏日志提示添加对 '\n' '\r' 的删除。（有些服务器的漏洞）
+39. 为 Streamer 添加配置项：
+
+	Async: 是否异步检查。
+	Update Cooldown (ms): 更新冷却（毫秒）。
+	Sync Bili Live Status：同步B站直播状态。就比如说你在外部关播，客户端会自动关闭这个模块。
+	Toggle Bili Live Status (PRO)：【PRO】切换B站直播状态（专业版），启用模块自动开播，关闭模块自动关播。
+	Bili Live Platform: 【PRO】开播时使用的平台标识。
+	Param version: 【PRO】参数 version
+	Param build: 【PRO】参数 build
+	
+	Bili Live Stream Key Output：【PRO】哔哩直播密钥输出模式。开启模块开播成功后，你需要将密钥粘贴到OBS的密钥栏中。
+	
+		` Off
+		` Copy: 复制到剪贴板。
+		` Console Output: 输出到控制台，请保证控制台提前开启。
+		` Both: 上述两者。
+	
+	一旦你得到了串流密钥，	
+	无需直播姬，如何使用OBS开播？参考：https://www.bilibili.com/video/BV1eH4y1r7r1?t=541.1
+	【PRO】注意你也可以使用新添加的 /bili start 或 /bili stop 命令开关播。使用 /bili host 查阅主播信息，使用 /bili info 查看直播间信息，使用 /bili create 创建自己的直播间。
+	
+40. 添加了初始化时对 loader 的存在性校验。
+41. 为启动器的收尾阶段的批处理添加 @ECHO OFF，以及修改了启动器的部分其他内容。
+42. 加密了：PPLControl.exe, WindowTopMost.dll
+43. 为 Speaker 添加配置项：
+
+	Volume: 音量。
+
+------------------------------------------------
+v0.9a
+2025/12/25
+
+1. 修复了 GUI 选项中 Disable DPI Scaling 打开时在屏幕缩放 > 100% 时无法显示完整的问题。
+2. 修复了 Music Overlay 在网易云未启动时封面仍在转圈的问题。
+3. 为 Force Topmost 添加配置：
+
+	Not While Using IME：使用输入法时禁用
+	
+4. 修复选择 Apps 选项卡后关闭 GUI 时未恢复置顶的问题。
+5. 修复客户端命令行参数的严重冲突问题，以及 --command 参数无法使用的问题。
+6. 修复 Shell 的 Allow Terminate Shell Thread 禁用时没有起到实质作用的问题。禁用后，你需要通过 /break 命令退出命令行，无法自动退出。
+7. 修复 DownloadHUD 背景颜色为 Flow 时无效的问题。
+8. 为 Shell 命令行的补全添加模块名称。
+9. 为 Shell 添加配置项：
+
+	Command Completion: 命令补全
+	Command Hints: 命令提示
+	Command Highlighter: 命令高亮器
+	Save Command History：保存命令历史（到文件：config/shell_history.txt）
+	
+10. 大大加强了命令行的补全和高亮系统，包括多参数自动补全，参数循环着色，修复命令提示等。
+11. 修复 MusicOverlay 模式为 Hook 时开启后再开启网易云时不能立即打开 Cloud Music 模块的问题。
+12. 修复 Better Lyrics 选择非 OCR 模式仍判断歌名语言的问题。
+13. 添加模块：Color Picker 取色器。
+
+	Exclude Client: 是否排除客户端窗口。
+	HUD: 是否显示HUD。
+	Mode: 模式。
+	
+		` Instant: 启用模块后瞬间取色并复制。
+		` Tool: 工具模式，显示HUD，按快捷键复制。
+		
+	Copy Hotkey: 复制颜色的快捷键
+	Copy Hotkey (Inverted Color): 快捷键，按下后可以复制反转色
+	
+	Format: 复制的格式。
+	
+		` R,G,B
+		` H,S,V
+		` H,L,S
+		` HEX
+		` RGB()
+		` R,G,B (float)
+		
+14. 添加模块: Tint，为客户端整个贴图施加颜色滤镜。
+15. 为 Title 模块的 Text Stroke 添加选项：Glow 发光。
+16. 为 Title 模块添加配置项：
+
+	Text Glow Size Rate: 文本发光大小比例
+	Text Glow Amount: 文本发光数量
+	
+17. 改进了 Title 模块的 Text Stroke 为 Shadow 时的绘制，提高了阴影距离。
+18. 【PRO】加入模块：Memeizer，生草机。目前有一个BUG：提供的文本不能过长，否则容易出现奇怪的编码问题导致生成失败。
+
+	Cut Words: 分词方式。推荐用 API。
+	Exclude Words: 不翻译的词汇，一般是一些虚词，如果翻译可能会很别扭。
+	
+19. 给 AI Settings 添加配置：
+
+	Memeizer Processor (PRO)：生草机处理器
+	
+20. 添加模块：Typing Effects，打字特效
+
+	IME Indicator: 输入法指示器
+	IME Indicator Size: 输入法指示器大小
+	Caret Indicator Temp Duration (ms): 插入符指示器临时时长（毫秒）
+	IME Indicator Temp Duration (ms): 输入法指示器临时时长（毫秒）
+	
+	Caret Indicator: 插入符指示器
+	
+	Caret Indicator Style: 插入符指示器风格
+	
+		` Arrow
+		` Box
+		` Crosshair
+		` Capture
+		
+	Caret Indicator Arrow Style: 插入符指示器箭头风格
+	Caret Indicator Capture Scale: 插入符指示器捕获缩放
+	Caret Indicator Size: 插入符指示器大小
+	Caret Indicator Color: 插入符指示器颜色
+	Caret Indicator Opacity (0~1): 插入符指示器不透明度 (0~1)
+	
+	Area Indicator: 区域指示器
+	Area Indicator Easing: 区域指示器缓动
+	Area Indicator Easing Speed (0~1): 区域指示器缓动速率 (0~1)
+	
+	Selected Text Indicator Size: 选中文本指示器大小
+	Selected Text Indicator Mode: 选中文本指示器模式
+	Selected Text Indicator Color: 选中文本指示器颜色
+	Selected Text Indicator Translation Exclude Characters: 选中文本指示器翻译排除字符
+	Selected Text Indicator Translation Max Length: 选中文本指示器翻译最大长度
+	Selected Text Indicator Temp Duration (ms): 选中文本指示器临时时长（毫秒）
+	Selected Text Indicator Opacity (0~1): 选中文本指示器不透明度 (0~1)
+	
+21. 为 Minecraft Utils 添加配置项：
+
+	Key Input Method：按键输入方式
+	
+		` SendInput
+		` WMessage
+		` Simulation
+		
+	Auto Read Keybinds: 自动读取按键绑定，读取 options.txt，目前是实验性功能
+	Auto Read Cooldown (ms): 自动读取冷却（毫秒）
+
+	Log Parser UTF-8：日志解析使用UTF-8编码
+	
+	Chat Send Cooldown (ms): 聊天发送冷却（毫秒）
+	Chat Send Required Idle Time (ms): 聊天发送要求的空闲时间（毫秒）
+	Use Key: 使用键
+	
+22. 为 Speaker / Typing Effects 添加配置项：
+
+	Not As Debuggee：被调试时禁用。在被调试时调用会遭到失败。
+	
+23. 为 Download HUD, Chat Bar, Clipboard ESP, Security ESP, Letter Graph 添加 HUD Editor 拖曳。
+24. 修复 Tab Name Case Style / Module Name Case Style 在改为其他选项、中文开启后篡改中文utf-8字符的某字节导致的乱码问题。
+25. 把 HUD 选项中关于 Notify 通知的全部挪到新模块 Notification （位于Misc分类下）中。
+26. 为 Notification 的 Notify Metro Style 添加配置项：
+
+	` Naven
+	` Nexus
+	` Acid
+	
+27. 添加模块：Translator，翻译器及设定。
+28. 为 Shaders 和 Background 添加配置项：
+
+	Screen Mode Redraw Client Texture：屏幕模式重绘客户端贴图
+	
+29. 将屏幕捕获线程单独放到新的模块：Screen Capture，支持DXGI方法
+30. 在 2025 最后一天才发现 Time Display 模块的 New Day Notification 少了1.
+31. 为 Download HUD 添加配置：
+
+	Progress Bar Easing：进度条缓动
+	Progress Bar Easing Speed (0~1): 进度条缓动速率 (0~1)
+	
+32. 修复 Download HUD 进度条缓动在绘制时有概率不生效的问题。
+33. 修复 Chat Bar 在背景关闭时文本超出范围的问题。
+34. 修复了 Target HUD 的窗口信息能被百分号注入导致异常的问题。例如：%n
+35. 修复了 Island 能被百分号注入导致异常的问题。例如：%n
+36. 修复了 MsgBox 能被百分号注入导致异常的问题。例如：%n
+37. 修复了 Music Overlay 的信息能被百分号注入导致异常的问题。例如：%n
+38. 修复了 Title 能被百分号注入导致异常的问题。例如：%n
+39. 修改了 Night 和 Background 的部分绘制。
+40. 【PRO】为 UAC Bypass 添加新的绕过方式：PCA，可绕过最高级别的 UAC，可能会被杀软拦截
+41. 修复 AntiCapture 和 Black Capture 在打开后重新启动后没有重新生效的问题。
+42. 为 Tasklist 模块的 Style 添加配置项：Pathes
+43. 为 Tasklist 添加配置项：
+
+	Verify Signature：校验签名。校验失败的将会显示为红色。
+	
+44. 为 Auto Clicker 添加配置项：
+
+	Only In Minecraft Window: 只在MC窗口触发
+	Only When Mouse Hidden: 只在鼠标隐藏时触发
+	Assist Mode CPS Threshold：【PRO】辅助模式 CPS 阈值（选择辅助模式时，你手动点目标键到这个阈值及以上时就会触发连点）
+	Assist Interrupt Cooldown (ms)：【PRO】辅助模式中断冷却（毫秒）。连点时按下中断键，要多久才能启动下一次连点。
+	CPS Transition Speed：CPS 过渡速度
+	CPS Fast Stop：CPS 快速停止
+	
+	为左键和右键的模式添加：TargetKey Hold, TargetKey Toggle, Assist (PRO) 三种模式
+	为 Click Method 添加 SendInput 方法
+	
+45. 为 Config 添加选项：
+
+	C++ Exception Catcher：是否接住C++异常，会降低崩溃概率，但是无法定位错误位置，且容易刷屏。如果打开了这个选项，如果错误信息开始刷屏时，大概率是刚刚的操作导致的，你可以撤回刚刚的操作；如果还不行，则关闭该选项诱发崩溃，把崩溃日志发给作者。
+	
+46. 完善了 Notification 的 Notify AntiSpam 机制，如果完全相同的消息现在会加上累计数量（xN）
+47. 现在 Notification 的 Notify AntiSpam 已默认开启，作用是防止通知刷屏。
+48. 为 Vape 模块添加配置项：
+
+	Easing Speed (0~1)
+	X Offset
+    Y Offset
+    
+49. 将 CPS 检测的频率从 1 Hz 提高到 20 Hz，并更换算法为滑动窗口。
+50. 为 Notification 添加配置项：
+
+	Prefix Timestamp：前缀时间戳
+	Prefix Style: 前缀风格预设。
+	
+51. 修复了 Vape 模块的贴图和 Arraylist 无法水平对齐的问题，如果仍对不齐，可以用 X/Y Offset 手动调节。
+52. 修复 AutoClicker 的额外键设为 鼠标侧键 时非模拟方法的点击手段失败的问题。
+53. 修复了一个客户端退出时 RawInputProc 可能会崩溃的问题。    
+54. 为 Minecraft Utils 的自动疾跑添加了潜行键检测，按住时不疾跑。
+55. 为 Auto L 的内容选项添加了：Preset。可选择预设风格（不同语言）。
+56. 完善了 RemoveMinecraftColorFormat 函数，现在可去除十六进制的 Minecraft 颜色代码。
+57. 修复 Minecraft 在前台时按 Win+D 回到桌面时仍自动获取焦点诱发游戏崩溃的问题。
+58. 添加 HUD Blur 模块，为 HUD 背景添加模糊或者【PRO】液体玻璃效果。需要实时屏幕捕获，会降低性能，但是可以调低频率。
+
+	Style: 风格。
+	
+		` Blur: 普通模糊。
+		` Liquid Glass (PRO): 液体玻璃（专业版）。
+		
+	Screen Capture Cooldown (ms): 屏幕捕获冷却（毫秒）。越低截图越频繁，越卡顿。
+	Opacity (0~1)：绘制的不透明度。
+	Blur Strength：模糊强度
+	Blur Taps：模糊采样数
+	
+	Liquid Edge Width Rate: 液体边缘宽度占比
+	Liquid Distortion (px): 液体扭曲（像素）
+	Liquid Highlight: 液体高光
+	Liquid Flow Strength: 液体流动强度
+	Liquid Flow Scale: 液体流动比例
+	Liquid Corner Roundness Rate: 液体角落圆角率
+	Liquid Thickness Rate: 液体厚度占比
+	Liquid Speed: 液体速率
+	Liquid Blur: 是否开启液体模糊
+	Liquid Brightness: 液体亮度
+	Liquid IOR: 液体折射率（值为1时没有效果）
+	Liquid Scatter Size (px): 液体散射大小（像素）
+	Liquid Scatter Directions: 液体散射方向数
+	Liquid Scatter Quality: 液体散射质量
+	
+59. 为 Keystrokes 和 Keystrokes2 添加配置项：
+
+	Roundness：圆滑程度
+	Background Color
+	
+60. 修复了 Anti Capture 和 Black Capture 不能随客户端启动自动应用的问题。
+61. 修复了颜色预设为“流动”时的文本阴影为白色的问题。
+62. 添加模块：ChatQueueHUD，聊天队列显示，显示自动发送文本队列的情况。
+63. 将 GUI 选项的抗锯齿 Anti Aliasing 改成 FXAA 着色器，但是效果不怎么好
+64. 为 Music Overlay 添加配置项：
+
+	Hide When Idle：空闲时隐藏。仅当播放状态改变/歌曲改变/一开始时出现，并且具有动画。
+	Temp HUD Duration (ms): 临时HUD持续时间(毫秒)
+	
+65. 为 Live Stream 基本信息数字添加缓慢变化效果。
+66. 为 Time Display 添加配置项：
+
+	Style: 风格。
+	
+		` Classic: 经典风格，以前的风格
+		` Flip: 翻动，每位数字独立翻动
+		
+	Flip Duration (ms): 翻动时长（毫秒）
+	Tick Sound (PRO): 滴答声（专业版）
+	
+		` Off
+		` Always：始终播放
+		` Silence：只有在寂静的时候播放
+		` Dynamic: 动态调节音量，声音越小，滴答声越大
+		` Music Stopped: 音乐停止时
+		
+	Tick Sound Volume: 滴答声音量 (0~100)
+	Tick Sound Pitch: 滴答声音高
+	
+		` Normal
+		` Binary: 高一声低一声
+		` Vary: 随机值。
+		
+	Tick Sound Pan: 滴答声声像
+	
+		` Normal
+		` Binary: 左一个右一个
+		` Surround: 环绕音
+		
+	Tick Sound Silence Threshold: 滴答声寂静阈值，值越大越容易发出声音
+	
+67. 为 Cloud Music 添加配置项：
+
+	Start App When Enabled：启用时如果云音乐没打开，则自动打开
+	Custom Directory：指定目录。如果客户端无法自动获取路径，则可以在这里指定路径。
+	
+68. 【PRO】添加模块：Auto L，在 Minecraft 中自动嘲讽你的敌人。建议打开 ChatQueue 模块实时查看待发送消息队列。
+69. 添加模块：Auto Text，包括 AutoGG, AutoThankWatchdog, AutoLogin, AutoRegister 等，在 Minecraft 自动发送文本。建议打开 ChatQueue 模块实时查看待发送消息队列。
+70. 添加模块：Chat Queue，管理 Minecraft 消息发送队列，并提供一个 HUD，可以显示每条消息的剩余时间以及发送冷却的情况。
+    
 ------------------------------------------------
 v0.8d
 2025/12/13
@@ -17,6 +1430,9 @@ v0.8d
 2. 为 Target HUD 添加配置：
 
 	HUD Shadow Opacity (0~1)：HUD 阴影不透明度 (0~1)
+	
+	Mouse Click Feedback: 鼠标点击反馈（变红收缩特效）
+	Mouse Click Feedback Particles: 鼠标点击反馈粒子（向外扩散）
 	
 3. 为 Time Display 添加配置：
 
@@ -33,6 +1449,12 @@ v0.8d
 3. 添加命令：
 
 	/ncm elog
+	/ncm checkdll
+	/chatbar 
+	/download
+	/bili live mute
+	/bili live muted
+	/bili live unmute
 	
 4. 为 LiveStream 添加配置：
 
@@ -43,12 +1465,437 @@ v0.8d
 	HUD Online Audience Background Shadow Color: HUD 在线观众背景阴影颜色
 	HUD Online Audience Background Shadow Thickness: HUD 在线观众背景阴影厚度
 	HUD Online Audience Background Shadow Opacity (0~1): HUD 在线观众背景阴影不透明度 (0~1)
+	HUD Online Audience Face Circle：HUD在线观众头像圆形
+	
+	Gift Check: 是否启用礼物检查。【注意，该功能暂未测试成功，请不要贸然使用】
+	Gift Update Cooldown (ms): 礼物更新冷却（毫秒）
+	Gift Notify Mode: 礼物通知模式
+	
+		` Off
+		` Notify
+		` Chatter
+		` Title
+		` Speak
+		` Actionbar
+		` WinToast
+	
+	Gift Value Display: 礼物价值显示
+	
+		` Off
+		` Gold: 金瓜子
+		` Hamster: 金仓鼠
+		` Silver: 银瓜子
+		
+	Gift Title Color: 礼物标题颜色
+	Gift Triggers Enabled (PRO): 【PRO】是否启用礼物触发器。
+	Gift Triggers Config Path: 礼物触发器配置路径
+	Gift Trigger Default Command: 礼物触发器默认命令。用{{nickname}}表示用户名，用{{gift}}表示礼物名，用{{value}}表示价值字符串
 	
 5. 为 Target HUD 添加配置：
 
 	HUD Roundness：HUD 圆滑程度
 	
 6. 使用 MCI 播放 mp3 时出错时，会输出文件路径了。
+7. 【PRO】为 MusicOverlay 添加配置：
+
+	Show Playing Status：显示播放状态
+	Show Simple Wave: 显示简易波
+	Simple Wave Height: 简易波高度
+	Simple Wave Opacity (0~1): 简易波不透明度 (0~1)
+	Simple Wave Color: 简易波颜色
+	Simple Wave Easing Speed (0~1): 简易波缓动速率 (0~1)
+	Simple Wave Bar Width: 简易波柱子宽
+	Simple Wave Bar Gap: 简易波柱子间距
+	Simple Wave Rise Speed: 简易波上升速率
+	Simple Wave Fall Speed: 简易波下降速率
+	Simple Wave Bar Jitter: 简易波柱子抖动
+	
+	Cover Image Circle： 圆形封面图片
+	Cover Image Rotation: 封面图片旋转
+	Cover Image Rotation Speed: 封面图片旋转速率
+	
+	Detect Mode 添加：Hook 模式，需要使用 DLL hijacking，打开后会自动启用 Cloud Music 模块
+	
+	Title: HUD的标题。
+	
+		` Off
+		` Now Playing
+		` Music Overlay
+	
+8. 修复禁用原神启动时直接崩溃的问题。
+9. 为 Config 添加配置：
+
+	Not Responding Problem Fix：无响应问题修复。如果检测到无响应，自动给客户端窗口设置焦点，然后再设回原来的窗口。
+	
+		` Off
+		` Null Message: 定期发送 WM_NULL 消息
+		` Auto Focus: 无响应时自动给予焦点
+	
+10. 为 Audio Visualizer 的 Bar Color 添加 Flow。选择 Flow 模式后， 由于无法同时应用渐变色，Bar Color (Top) 会自动改为 Same
+11. 为 Fancy Text 的 Color 添加 Flow
+12. 为 GUI 添加配置：
+
+	Shadow Rendering Method：阴影渲染方式
+	
+		` Old: 旧方式，无法绘制圆角阴影，一次到位
+		` New: 新方式，用多次线条绘制代替一次到位，可以绘制圆角阴影
+		
+	NL Reset Button Confirmation：NL 重置按钮确认，按住Ctrl再点击才可以重置。
+	Text Shadow Mode: 文本阴影模式
+	
+		` Disabled: 禁用文本阴影。
+		` Fade: 阴影为原颜色的 Text Shadow Fade Opacity (0~1) * 不透明度。
+		` Dark: 阴影为原颜色向黑色的一半过渡颜色。
+		` Black: 阴影为黑色。
+		
+	Text Shadow Fade Opacity (0~1): 文本阴影淡化不透明度 (0~1)
+		
+13. 为 Arraylist 添加配置：
+
+	Background Roundness：背景圆滑程度
+	Background Shadow Opacity (0~1): 背景阴影不透明度 (0~1)
+	
+	Text Glow (PRO): 【PRO】文本发光（专业版）
+	Text Glow Radius Rate: 文本发光半径占比
+	Text Glow Alpha (0~1): 文本发光不透明度 (0~1)
+	
+14. 为 Island 添加配置：
+
+	Brand Icon (PRO): 【PRO】自定义牌子图标名称。必须是客户端加载的贴图。
+	Brand Name (PRO)： 【PRO】自定义牌子名称（专业版）
+	Brand Edition： 牌子版本
+	Brand Version： 牌子版本号
+
+	Show Battery: 显示电池状态。
+	
+		` Off
+		` Icon: 仅绘制图标。
+		` Status: 图标和状态。
+		` Level: 图标和电量。
+		` Level & Status: 图标，电量和状态。
+		
+	Shadow Opacity (0~1)：阴影不透明度 (0~1)
+	
+	Text Glow (PRO): 【PRO】文本发光（专业版）
+	Text Glow Radius Rate: 文本发光半径占比
+	Text Glow Alpha (0~1): 文本发光不透明度 (0~1)
+	
+15. 为 Volume 和 Opacity Changer 添加配置：
+
+	Wheel Detect Only If Cursor Visible：仅在光标可见时检测滚轮
+	
+16. 修复了 Island 的位置信息在非中文情况下汉化前后的字符串反复横跳的问题。
+17. 为 Bili Video 添加配置：
+
+	Video: 视频。
+	
+		` Latest: 指定用户的最新视频。
+		` Custom: 指定视频。
+		
+	User ID: 指定的用户ID。
+	Notify Prefix: 通知前缀
+	
+		` Off
+		` Module Name
+		` Title: 视频标题
+		` BVID
+	
+18. 添加了更多的图标。
+19. 完善了原先的文件强制删除函数 DeleteFileSupreme。
+20. 将 Apps 选项卡添加到 Neverlose 中。添加自动适配 App 的矩形大小。
+21. 移除命令：/hudregistry
+22. 改良了 Neverlose GUI 的阴影。
+23. 为 File Manager 添加配置：
+
+	Menu Shadow Opacity (0~1): 菜单阴影不透明度 (0~1)
+	Menu Round Corners: 菜单圆角
+	Menu Roundness：菜单圆滑程度
+	
+	Menu Icons：菜单图标（右键菜单有图标了）
+	
+	Tab Font Size: 标签页字号
+	Tab Height: 标签页高度
+	
+	Tab Switcher Font Size: 标签页切换器字号
+	Tab Switcher Round Corners: 标签页切换器启用圆角
+	Tab Switcher Roundness: 标签页切换器圆滑程度
+	Tab Switcher Shadow: 标签页切换器启用阴影
+	Tab Switcher Shadow Thickness: 标签页切换器阴影厚度
+	Tab Switcher Shadow Opacity (0~1): 标签页切换器阴影不透明度 (0~1）
+	Tab Switcher Opacity (0~1): 标签页切换器不透明度 (0~1)
+	
+	Apply Multifile Attributes: 应用多文件属性
+	
+		` Unify: 少数服从多数
+		` Toggle: 对于每一项，切换其该属性
+		
+	Apply Folder Attributes: 应用目录属性
+	
+		` Only Folder: 仅文件夹
+		` Recursive: 递归，应用到所有子文件和子文件夹
+	
+24. 修复了 ComboBox 弹出的时候按下 Reset 按钮依旧重置的情况。
+25. 修复了 Override Notify When Hidden 为 WinToast 时不弹托盘通知的问题。
+26. 添加了纯命令行模式下输入 /exclusive 的警告提示。
+27. 为 Volume 添加配置：
+
+	Process Volume Smart ID Infer：进程音量智能ID推断。对于一些应用程序，发出音频的进程并不是前端的进程。打开这个选项后，将自动选择相关的发出声音的进程。包括 UWP 应用。
+	
+28. 为 Mouse ESP 添加配置：
+
+	Particles: 粒子
+	
+		` Off
+		` Click: 点击后产生粒子
+		` Continuous: 持续产生
+		` Both：都使用
+		
+	Particles Amount (Continuous): 粒子数量（持续性）
+	Particles Amount (Click): 粒子数量（点击）
+	Particles Color (Continuous): 粒子颜色（持续性）
+	Particles Color (Click): 粒子颜色（点击）（
+	Particles Color Jitter: 粒子颜色抖动
+	
+29. 修复 LetterGraph 中的配置项 Text Opacity (0~1) 无效的问题。
+30. 为 Shell 添加配置：
+
+	Max History Length：最大历史长度
+	
+31. 为命令行初步添加自动补全/自动高亮/自动提示系统。
+32. 修复 QuickRun 扫到 Program Files 后路径选中文件夹而不是 EXE 的问题。
+33. 将 File Manager 的 Enable Night Module 的自动开关夜间模块改为静默，不再弹出通知。
+34. 为 File Manager 添加新的菜单项：
+
+	Copy Dir Path
+	Edit With Notepad
+	Enable/Disable Read Only
+	Hide/Show File
+	Apply/Remove System Attributes
+	Force Delete
+	等等。
+
+35. 为 Music Overlay HUD 封面添加加载动画。
+36. 为 Island 的 Lyrics Decoration Type 添加默认项：Classic
+37. 现在开启 PrivateWindow 时如果遇到错误且错误码为0，则不会弹出通知。
+38. 将 File Monitor 改为宽字符形式，以修复监视路径非ASCII字符报错的问题。
+39. 修复 File Monitor 输出非ASCII时乱码的问题。
+40. 为 Arraylist 添加配置：
+
+	Background Shadow Old Rendering：背景阴影使用旧渲染。因为新渲染会大幅度掉帧。
+	
+41. 优化了 Arraylist 的渲染，大大提高帧率。
+42. 为 Better Lyrics 添加配置：
+
+	Unload DLL When Quit：退出时自动卸载DLL（也就是自动关闭该模块）
+	
+43. 灵动岛现在会在开启 Music Overlay 以及音乐不在播放时，不再显示当前歌词。
+44. 添加模块：Caps Guard，保持大写锁定键状态。
+
+	Caps Lock Operation: 大写锁定操作
+	
+		` Ignore: 忽略。
+		` Enable: 保持启用。
+		` Disable: 保持禁用。
+		
+	Caps Lock When: 大写锁定何时
+	
+		` Always: 始终。
+		` Chinese Input Method: 中文输入法开启时。
+		` Non-chinese Input Method: 中文输入法未开启时。
+		
+45. 给 Target HUD 的窗口刷新添加冷却。
+46. 为 Target HUD 添加配置：
+
+	UWP Show Original Process：UWP 应用显示原始进程
+	Command Line Getter: 命令行获取器。按下快捷键后自动获取这个窗口对应的进程的命令行。
+	
+		` Off
+		` Console Output: 控制台输出。
+		` Copy: 复制到剪贴板。
+		
+	Command Line Getter Hotkey: 命令行获取器快捷键
+	
+47. 为 File Manager 添加标签页以及 Ctrl+Tab 快捷键。
+48. 为 Minecraft 是否在前台的函数添加 新版基岩版(非UWP应用) 检测。
+49. 连点器将在基岩版 Minecraft 强制将模式改为 Simulation 模拟 模式。因为窗口消息模式不工作。
+50. 为 Screenshot 添加配置：
+
+	Countdown：倒计时
+	Countdown Duration (ms)：倒计时时长（毫秒）
+	
+51. 为 Mouse Watcher 添加配置：
+
+	Strict Check Threshold：严格检查阈值，越低越严格
+	
+52. 为 Minecraft Utils 添加配置：
+
+	Save Move Keys (PRO)：【PRO】保存移动按键（专业版）。原版基岩版如果你在按住移动键时打开GUI再关上，移动键输入会消失，需要你松开再按下
+	Backward Key: 后退键
+	Left Key: 向左键
+	Right Key: 向右键
+	Jump Key: 跳跃键
+	Sneak Key: 潜行键
+	
+53. 略调整 Screenshot 在 Tool 模式下的逻辑顺序，改为先截图再打开编辑界面
+54. 修复 Screenshot 的 Copy Image 复制截图 复制有错误的问题，废弃 DIBV5 格式，添加 PNG+DIB 格式
+55. 添加模块：Quick IME，按一个键切换输入法。有些窗口由于本身限制可能无法灵敏检测。
+
+	Basic Mode: 基础模式。
+	
+		` Once: 启用模块切换一次后禁用。
+		` Tool: 当作工具使用。保持模块开启。
+		
+	Toggle Mode: 怎样切换输入法。
+	
+		` Next: 下一个输入法。
+		` Single: 单次中英切换。
+		
+	Toggle Hotkey: 默认为 CapsLock，基础模式为Tool时开启模块，按下就会触发。
+	
+56. 尽力修复了检测输入法是否开启以及开启输入法的函数。成功率提升了不少。
+57. 将所有之前的 IMC 重命名为 IME (Input Method Editor) "输入法"。
+58. 添加了客户端名称错误时的警告对话框。
+59. 添加自动复制模块：Auto Copy
+
+	Source Mode: 源模式
+	
+		` Fixed: 固定文本。
+		` File Content: 文件内容。
+		` File Random Line: 文件中随机的行。
+		
+	Fixed Text: 固定文本。
+	File Path: 文件路径。
+	Only Update When Holding Ctrl: 仅在按下Ctrl的时候更新，可以有效降低占用
+	Include Items With Keywords (Sep With Semicolon): 包含带有关键词的项目 (用分号分隔)。对于多个关键词，之间是逻辑与的关系。
+	Exclude Items With Keywords (Sep With Semicolon): 排除带有关键词的项目 (用分号分隔)。对于多个关键词，之间是逻辑或的关系。
+	Ignore Empty Item：忽略空项目
+	
+60. 修复 MC Display 模块名称少了一个空格导致无法访问配置的问题。
+61. 为 Anti Capture 和 Black Capture 添加配置：
+
+	Console: 是否对控制台窗口进行操作。
+	
+62. 修复 Window Master 中隐私窗口设置时如果窗口为客户端窗口，则仍会注入导致崩溃的问题
+63. 【PRO】添加模块：Chat Bar，模拟游戏的聊天栏。
+
+	Background
+	Background Size: 背景大小模式。
+	
+		` Static: 静态大小。
+		` Dynamic: 动态调整。
+		
+	Background Round Corners
+	Background Roundness
+	Background Shadow
+	Background Shadow Thickness
+	Background Opacity (0~1)
+	Background Shadow Opacity (0~1)
+	Hide When Menu On
+	Text Opacity (0~1)
+	Text Font Size
+	Text Margin
+	Text Line Gap
+	Text Shadow
+	Auto Stick Bottom
+	Max Lines：最大允许的行数。
+	Max Allowed Burst Lines：最大允许的一帧内进入的行数。
+	Sync Console: 是否同步控制台。
+	Sync Console Update Cooldown (ms)：控制台同步冷却（毫秒）。越小越卡。
+	Message Inflow Rate (ms)：消息涌入间隔（毫秒）
+	Console Read Tail Lines：读取控制台底部行数，越小越快。
+	Easing Horizontal：横向是否缓动。
+	Easing Vertical：纵向是否缓动。
+	Easing Speed (0~1)：缓动速率。
+	Horizontal Fade Duration (ms)：横向淡入时长（毫秒）
+	Background Color
+	Background Shadow Color
+	X Rate
+	Y Rate
+	Max Width Rate
+	Max Height Rate
+	
+64. 添加模块：Download HUD，显示客户端文件下载进度。
+
+	Hide When Menu On
+	X Rate
+	Y Rate
+	Title: 是否显示标题。
+	Item Width
+	Item Height
+	Item Width Strict: 是否严格遵守宽度，超出则裁剪。
+	Item Gap
+	Item Easing
+	Item Easing Speed (0~1)
+	Item Fade Duration (ms)
+	Item Max Count：最大显示的项数。
+	Text Font Size
+	Text Opacity (0~1)
+	Background
+	Background Round Corners
+	Background Roundness
+	Background Opacity (0~1)
+	Background Shadow
+	Background Shadow Thickness
+	Background Shadow Opacity (0~1)
+	
+	Background Color
+	Background Shadow Color
+	
+	Progress Bar Height：进度条高度。
+	Completed Task Show Time (ms)：完成的任务显示的时长（毫秒）。
+	
+	
+65. 【PRO】为 NL 的 Settings 的卡片添加重置按钮。
+66. 添加一个新的下载管理器，所有下载任务都会注册。
+67. 修复 Audio Isolation 在程序启动时启用后无法恢复原来音量的问题。
+68. 禁用了 IRC 发现全局数据为空时的调试输出。
+69. 为 IRC 在查询消息时获取当前用户名这一操作添加一分钟的冷却。
+70. 把 Music Overlay 歌曲ID和封面获取在 Detect Mode 模式为 Hook 时改为从 NeteaseHookSDK 获取。
+71. 为 Music Overlay 进度条添加圆圈。
+72. 为 AI Settings 添加配置项：
+
+	Translation：自动翻译。
+	Filter (PRO): 【PRO】筛选器。
+	
+		` Off
+		` Block：阻止。
+		` Filtered：显示“Filtered”
+		` Replace: 替换。
+		
+	Filter Keywords (Sep With Semicolon)：筛选器关键词（用分号分隔）
+	
+	Clipboard Tweaks Module Text Processor： 剪贴板功能模块文本处理器
+	
+73. 将 Config 中的 Use Client Exception Filter 默认值改为 false, 首次启动后的最后一个对话框点击后，才会设为 true。当 Release 文件夹存在 noexcept.txt 时，将强制禁用该选项。
+74. 修复 Island 在空闲时如果将图标模式改为 Character，会有图标插值失败的问题。
+75. 修复 Island 在系统静音状态下音量显示的图标不为静音图标的问题。
+76. 【PRO】修复 NL 界面搜索框无焦点时仍显示结果数量的问题。
+77. 让 ClickGUI 切换键在客户端窗口有焦点时变得更加灵敏。
+78. 为模块添加常驻属性 "hidden" ，表示是否在 Arraylist 中隐藏。
+79. 为 Anti Spy 添加配置项：
+
+	Clear Recent File History：清空近期文件历史
+	Clear Recent Office History: 清空近期Office历史
+	Clear Recent Activity Timeline (PRO): 【PRO】清空最近活动时间轴
+	Clear Run History (PRO): 【PRO】清空运行历史（专业版）
+	Clear Explorer Search History (PRO): 【PRO】清空资源管理器搜索历史（专业版）
+	
+80. 重置了 GUI Blur 的一些选项的叫法，改的更合理了。
+
+	Blur Color Alpha (0~1): 模糊颜色不透明度 (0~1)
+	Blur Color: 模糊颜色（注意只有将 Style 设为 Blur (Tinted) 才能应用颜色）
+	Not When Power Saving： 节电模式下不应用。节电模式下强制应用，大概率会得到一个纯黑色背景。
+	
+81. 现在 GUI Blur 配置发生变化后，会自动重新应用效果。
+82. 修复客户端无管理员权限时在别的高权限窗口下按下后 ClickGUI 开启又关闭的问题（引入了一个冷却）
+83. 【PRO】修复 NL ComboBox 配置项在开启汉化后没有翻译的问题。
+84. 添加模块：Cloud Music
+
+	Delete DLL When Disabled: 禁用模块时从网易云目录删除 version.dll
+	
+85. 客户端主窗口支持输入法了。单次输入法输入不得超过255字符。
+86. 修复编辑字符串时退格键删除一个字节而不是一个单独字符的问题。
+87. 修复编辑字符串时无法使用小键盘输入数字的问题。
 
 ------------------------------------------------
 v0.8c
@@ -139,7 +1986,7 @@ v0.8c
 		` Set: 设置为 Z-Order Band 指定的值。
 		` Reset: 设为 ZBID_DESKTOP
 		
-	Sync Topmost Status：同步置顶状态。当设为 ZBID_DESKTOP 以外的值时，自动开启窗口置顶；否则自动关闭。
+	Sync Topmost Status：同步置顶状态。当设为 ZBID_DESKTOP 以外的值时，自动开启窗口置顶: 否则自动关闭。
 	
 	Z-Order Band: 窗口Z序段。可以使用 /bands 命令查看所有的Z序段。
 	
@@ -1222,7 +3069,7 @@ v0.7b
 	Step: 步长
 	Gravity: 重力
 
-35. 改良 Fancy Text 的渲染，添加了三种新布局；阻止元素超出屏幕范围
+35. 改良 Fancy Text 的渲染，添加了三种新布局: 阻止元素超出屏幕范围
 36. 为 Fancy Text 添加配置：
 
 	Random Rotation Start Coefficient: 随机角度起始系数
@@ -2442,7 +4289,7 @@ v0.6a
 19. 修复了 Window Master 内默认按键冲突的问题。
 20. 为 Typewriter 打字机添加配置：
 
-	Keep Disabling IMC: 保持禁用输入法，以免中文输入法对打字的干扰。
+	Keep Disabling IME: 保持禁用输入法，以免中文输入法对打字的干扰。
 	Init/Stop Hotkey: 初始化/停止快捷键（默认 LAlt+1）
 	Pause/Resume Hotkey: 暂停/继续快捷键（默认 LAlt+2）
 	HUD Progress Style: 进度条 HUD 风格
@@ -3375,7 +5222,7 @@ v0.5a
 	Output Configs Saving: 是否在保存配置的时候输出。默认值调成 false.
 	
 42. 修复了不能保存 Shell 开启状态的 bug.
-43. 添加模块：DisableIMC，单次禁用输入法。（NoIMC是保持禁用）
+43. 添加模块：DisableIME，单次禁用输入法。（NoIME是保持禁用）
 44. 为 PrivateWindow 隐私窗口添加新窗口，你可以在配置中设置开关：
 
 	Steam: Steam 游戏平台的窗口。
@@ -3795,7 +5642,7 @@ v0.4c
 	Subtitle Font Size
 	Password Font Size
 	Mute: 开启静音
-	Disable IMC: 禁用输入法
+	Disable IME: 禁用输入法
 	Keep Active: 保持激活状态
 	Force Topmost: 保持置顶
 	Hide Taskbar: 隐藏任务栏
@@ -4658,7 +6505,7 @@ Exclude Self: 排除客户端自身进程。
 
 注意，模块配置界面快捷键依旧生效，不要误触了。
 
-15. 改良自定义异常筛选器报错的对话框：延长超时时间为十秒；错误码改为十六进制显示，并正常解析错误原因。
+15. 改良自定义异常筛选器报错的对话框：延长超时时间为十秒: 错误码改为十六进制显示，并正常解析错误原因。
 16. 现在配置或者搜索的输入支持Ctrl+V粘贴了（支持粘贴文本和文件路径）。按下Shift+Delete可以清空当前输入框。
 17. 将 Volume 模块的三个按键改成自定义。
 18. 将 GetProcessMitigationPolicy 函数的使用改成动态调用，然后在客户端初始化时导入。如果导入失败则发出警告而不是直接崩溃，一定程度上提高了对win8以下电脑的兼容。
@@ -5089,6 +6936,7 @@ Notify Steps: 提示当前步骤。如果关闭此项，将会尽量减少通知
 	Boot Sound: 是否开启门酱专属原神启动音效。
 
 注意：卸载还没有做呢。
+
 ------------------------------------------------
 
 之前的更新没记录喵
